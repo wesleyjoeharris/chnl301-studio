@@ -93,7 +93,15 @@ export class MemStorage implements IStorage {
 
     defaultArtists.forEach(artist => {
       const id = this.currentArtistId++;
-      this.artists.set(id, { ...artist, id });
+      const artistWithId: Artist = { 
+        ...artist, 
+        id,
+        imageUrl: artist.imageUrl || null,
+        instagramUrl: artist.instagramUrl || null,
+        twitterUrl: artist.twitterUrl || null,
+        soundcloudUrl: artist.soundcloudUrl || null
+      };
+      this.artists.set(id, artistWithId);
     });
 
     // Initialize default songs
@@ -144,7 +152,12 @@ export class MemStorage implements IStorage {
 
     defaultSongs.forEach(song => {
       const id = this.currentSongId++;
-      this.songs.set(id, { ...song, id });
+      const songWithId: Song = { 
+        ...song, 
+        id,
+        artworkUrl: song.artworkUrl || null
+      };
+      this.songs.set(id, songWithId);
     });
 
     // Initialize default beats
@@ -189,7 +202,14 @@ export class MemStorage implements IStorage {
 
     defaultBeats.forEach(beat => {
       const id = this.currentBeatId++;
-      this.beats.set(id, { ...beat, id });
+      const beatWithId: Beat = { 
+        ...beat, 
+        id,
+        previewUrl: beat.previewUrl || null,
+        price: beat.price || null,
+        isExclusive: beat.isExclusive ?? null
+      };
+      this.beats.set(id, beatWithId);
     });
 
     // Initialize subscription plans
@@ -219,7 +239,12 @@ export class MemStorage implements IStorage {
 
     defaultPlans.forEach(plan => {
       const id = this.currentPlanId++;
-      this.subscriptionPlans.set(id, { ...plan, id });
+      const planWithId: SubscriptionPlan = { 
+        ...plan, 
+        id,
+        isPopular: plan.isPopular ?? null
+      };
+      this.subscriptionPlans.set(id, planWithId);
     });
   }
 
@@ -233,7 +258,14 @@ export class MemStorage implements IStorage {
 
   async createArtist(insertArtist: InsertArtist): Promise<Artist> {
     const id = this.currentArtistId++;
-    const artist: Artist = { ...insertArtist, id };
+    const artist: Artist = { 
+      ...insertArtist, 
+      id,
+      imageUrl: insertArtist.imageUrl || null,
+      instagramUrl: insertArtist.instagramUrl || null,
+      twitterUrl: insertArtist.twitterUrl || null,
+      soundcloudUrl: insertArtist.soundcloudUrl || null
+    };
     this.artists.set(id, artist);
     return artist;
   }
@@ -257,7 +289,11 @@ export class MemStorage implements IStorage {
 
   async createSong(insertSong: InsertSong): Promise<Song> {
     const id = this.currentSongId++;
-    const song: Song = { ...insertSong, id };
+    const song: Song = { 
+      ...insertSong, 
+      id,
+      artworkUrl: insertSong.artworkUrl || null
+    };
     this.songs.set(id, song);
     return song;
   }
@@ -276,7 +312,13 @@ export class MemStorage implements IStorage {
 
   async createBeat(insertBeat: InsertBeat): Promise<Beat> {
     const id = this.currentBeatId++;
-    const beat: Beat = { ...insertBeat, id };
+    const beat: Beat = { 
+      ...insertBeat, 
+      id,
+      previewUrl: insertBeat.previewUrl || null,
+      price: insertBeat.price || null,
+      isExclusive: insertBeat.isExclusive ?? null
+    };
     this.beats.set(id, beat);
     return beat;
   }
@@ -287,7 +329,11 @@ export class MemStorage implements IStorage {
 
   async createSubscriptionPlan(insertPlan: InsertSubscriptionPlan): Promise<SubscriptionPlan> {
     const id = this.currentPlanId++;
-    const plan: SubscriptionPlan = { ...insertPlan, id };
+    const plan: SubscriptionPlan = { 
+      ...insertPlan, 
+      id,
+      isPopular: insertPlan.isPopular ?? null
+    };
     this.subscriptionPlans.set(id, plan);
     return plan;
   }
