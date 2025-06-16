@@ -51,23 +51,28 @@ export default function HeroSection() {
       {/* Light overlay for better contrast */}
       <div className="absolute inset-0 bg-black bg-opacity-10"></div>
 
-      {/* Action buttons positioned over video */}
-      <div className="relative z-10 text-center px-6">
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      {/* Action buttons positioned strategically over video without blocking content */}
+      <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+        {/* Left side button - positioned to avoid video text */}
+        <div className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
-            className="bg-spotify-green hover:bg-spotify-green/80 text-black font-semibold px-8 py-4 rounded-full transition-all transform hover:scale-105"
+            className="bg-spotify-green hover:bg-spotify-green/90 text-black font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg"
             onClick={() => window.open('https://open.spotify.com/artist/chnl301', '_blank')}
           >
-            <Music2 className="mr-2 h-5 w-5" />
-            Listen on Spotify
+            <Music2 className="mr-2 h-4 w-4" />
+            Spotify
           </Button>
+        </div>
+        
+        {/* Right side button - positioned to avoid video text */}
+        <div className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
             variant="outline" 
-            className="border-2 border-white hover:bg-white hover:text-black text-white font-semibold px-8 py-4 rounded-full transition-all"
+            className="border-2 border-white hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
             onClick={() => scrollToSection('beats')}
           >
-            <Music className="mr-2 h-5 w-5" />
-            Explore Beats
+            <Music className="mr-2 h-4 w-4" />
+            Beats
           </Button>
         </div>
       </div>
