@@ -72,7 +72,7 @@ export default function HeroSection() {
             className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg"
             onClick={() => scrollToSection('about')}
           >
-            <Music2 className="mr-2 h-4 w-4" />
+            <span className="mr-2 text-lg">🤘</span>
             Meet the Artists
           </Button>
         </div>
@@ -84,7 +84,7 @@ export default function HeroSection() {
             className="border-2 border-white hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
             onClick={() => scrollToSection('beats')}
           >
-            <Music className="mr-2 h-4 w-4" />
+            <span className="mr-2 text-lg">🤘</span>
             Explore Beats
           </Button>
         </div>
