@@ -27,14 +27,14 @@ export default function HeroSection() {
           console.log('Video loaded successfully');
           const video = document.querySelector('video');
           if (video) {
-            video.playbackRate = 0.33; // Set to 1/3 speed
+            video.playbackRate = 0.66; // Set to 2/3 speed (double from 1/3)
           }
         }}
         onCanPlay={() => {
           console.log('Video ready to play');
           const video = document.querySelector('video');
           if (video) {
-            video.playbackRate = 0.33; // Set to 1/3 speed
+            video.playbackRate = 0.66; // Set to 2/3 speed (double from 1/3)
           }
         }}
         onError={(e) => {
