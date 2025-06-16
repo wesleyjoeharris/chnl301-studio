@@ -69,11 +69,11 @@ export default function HeroSection() {
         {/* Left side button - positioned to avoid video text */}
         <div className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
-            className="bg-spotify-green hover:bg-spotify-green/90 text-black font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg"
-            onClick={() => window.open('https://open.spotify.com/artist/chnl301', '_blank')}
+            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg"
+            onClick={() => scrollToSection('about')}
           >
             <Music2 className="mr-2 h-4 w-4" />
-            Spotify
+            Meet the Artists
           </Button>
         </div>
         
