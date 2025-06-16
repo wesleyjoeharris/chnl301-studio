@@ -216,7 +216,7 @@ export class MemStorage implements IStorage {
     const defaultPlans: InsertSubscriptionPlan[] = [
       {
         name: "Basic",
-        price: "9.99",
+        price: "5.69",
         description: "Perfect for getting started",
         features: ["10 beat downloads/month", "Standard quality (MP3)", "Basic license included"],
         isPopular: false
