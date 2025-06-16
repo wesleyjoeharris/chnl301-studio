@@ -85,7 +85,7 @@ export default function HeroSection() {
             onClick={() => scrollToSection('beats')}
           >
             <Music className="mr-2 h-4 w-4" />
-            Beats
+            Explore Beats
           </Button>
         </div>
       </div>
