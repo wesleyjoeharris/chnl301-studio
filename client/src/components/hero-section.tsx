@@ -21,7 +21,22 @@ export default function HeroSection() {
         playsInline
         preload="metadata"
         poster=""
+        style={{ animationPlayState: 'running' }}
         onLoadStart={() => console.log('Video loading started')}
+        onLoadedData={() => {
+          console.log('Video loaded successfully');
+          const video = document.querySelector('video');
+          if (video) {
+            video.playbackRate = 0.33; // Set to 1/3 speed
+          }
+        }}
+        onCanPlay={() => {
+          console.log('Video ready to play');
+          const video = document.querySelector('video');
+          if (video) {
+            video.playbackRate = 0.33; // Set to 1/3 speed
+          }
+        }}
         onError={(e) => {
           console.error('Video failed to load:', e);
           console.error('Video error code:', e.currentTarget.error?.code);
@@ -31,8 +46,6 @@ export default function HeroSection() {
             fallback.style.display = 'block';
           }
         }}
-        onLoadedData={() => console.log('Video loaded successfully')}
-        onCanPlay={() => console.log('Video ready to play')}
         onPlay={() => console.log('Video playing')}
         onPause={() => console.log('Video paused')}
       >
