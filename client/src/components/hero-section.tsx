@@ -12,11 +12,11 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background image */}
+      {/* Background GIF/image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: 'url("https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080")'
+          backgroundImage: 'url("YOUR_GIF_URL_HERE")'
         }}
       ></div>
       <div className="absolute inset-0 bg-black bg-opacity-60"></div>
