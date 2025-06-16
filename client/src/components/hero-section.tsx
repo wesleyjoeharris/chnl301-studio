@@ -41,12 +41,6 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-black bg-opacity-60"></div>
 
       <div className="relative z-10 text-center px-6">
-        <h1 className="text-6xl md:text-8xl font-black mb-6 gradient-text">
-          Chnl301
-        </h1>
-        <p className="text-xl md:text-2xl text-muted mb-8 max-w-2xl mx-auto">
-          A collective of artists pushing the boundaries of modern music
-        </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button 
             className="bg-spotify-green hover:bg-spotify-green/80 text-black font-semibold px-8 py-4 rounded-full transition-all transform hover:scale-105"
