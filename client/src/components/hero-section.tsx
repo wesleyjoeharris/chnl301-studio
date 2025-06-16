@@ -14,31 +14,42 @@ export default function HeroSection() {
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background video */}
       <video
-        className="absolute inset-0 w-full h-full object-cover z-0"
+        className="absolute inset-0 w-full h-full object-cover"
         autoPlay
         loop
         muted
         playsInline
-        preload="auto"
-        onError={(e) => {
-          console.error('Video error:', e);
-          console.error('Video error details:', e.currentTarget.error);
-        }}
+        preload="metadata"
+        poster=""
         onLoadStart={() => console.log('Video loading started')}
+        onError={(e) => {
+          console.error('Video failed to load:', e);
+          console.error('Video error code:', e.currentTarget.error?.code);
+          console.error('Video error message:', e.currentTarget.error?.message);
+          const fallback = document.getElementById('fallback-bg');
+          if (fallback) {
+            fallback.style.display = 'block';
+          }
+        }}
         onLoadedData={() => console.log('Video loaded successfully')}
-        onCanPlay={() => console.log('Video can play')}
-        onPlay={() => console.log('Video started playing')}
+        onCanPlay={() => console.log('Video ready to play')}
+        onPlay={() => console.log('Video playing')}
+        onPause={() => console.log('Video paused')}
       >
         <source src="/hero-video.mp4" type="video/mp4" />
         <source src="/hero-video.mov" type="video/quicktime" />
         Your browser does not support the video tag.
       </video>
       
-      {/* Fallback gradient background in case video doesn't load */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black z-0" 
-           style={{ display: 'none' }} 
-           id="fallback-bg"></div>
-      <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+      {/* Fallback background */}
+      <div 
+        className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black" 
+        style={{ display: 'none' }} 
+        id="fallback-bg"
+      ></div>
+      
+      {/* Light overlay for better contrast */}
+      <div className="absolute inset-0 bg-black bg-opacity-10"></div>
 
       <div className="relative z-10 text-center px-6">
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
