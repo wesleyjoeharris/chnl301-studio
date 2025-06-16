@@ -1,4 +1,4 @@
-import { SiInstagram, SiTwitter, SiYoutube, SiSpotify } from "react-icons/si";
+import { Instagram, Twitter, Youtube, Music } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -16,28 +16,28 @@ export default function Footer() {
                 className="text-muted hover:text-spotify-green transition-colors"
                 aria-label="Instagram"
               >
-                <SiInstagram className="text-xl" />
+                <Instagram className="text-xl" />
               </a>
               <a 
                 href="#" 
                 className="text-muted hover:text-spotify-green transition-colors"
                 aria-label="Twitter"
               >
-                <SiTwitter className="text-xl" />
+                <Twitter className="text-xl" />
               </a>
               <a 
                 href="#" 
                 className="text-muted hover:text-spotify-green transition-colors"
                 aria-label="YouTube"
               >
-                <SiYoutube className="text-xl" />
+                <Youtube className="text-xl" />
               </a>
               <a 
                 href="#" 
                 className="text-muted hover:text-spotify-green transition-colors"
                 aria-label="Spotify"
               >
-                <SiSpotify className="text-xl" />
+                <Music className="text-xl" />
               </a>
             </div>
           </div>

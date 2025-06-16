@@ -1,4 +1,4 @@
-import { SiInstagram, SiTwitter, SiSoundcloud } from "react-icons/si";
+import { Instagram, Twitter, Music } from "lucide-react";
 import type { Artist } from "@shared/schema";
 
 interface ArtistCardProps {
@@ -26,7 +26,7 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
               className="text-muted hover:text-spotify-green transition-colors"
               aria-label={`${artist.name} Instagram`}
             >
-              <SiInstagram className="text-xl" />
+              <Instagram className="text-xl" />
             </a>
           )}
           {artist.twitterUrl && (
@@ -35,7 +35,7 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
               className="text-muted hover:text-spotify-green transition-colors"
               aria-label={`${artist.name} Twitter`}
             >
-              <SiTwitter className="text-xl" />
+              <Twitter className="text-xl" />
             </a>
           )}
           {artist.soundcloudUrl && (
@@ -44,7 +44,7 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
               className="text-muted hover:text-spotify-green transition-colors"
               aria-label={`${artist.name} SoundCloud`}
             >
-              <SiSoundcloud className="text-xl" />
+              <Music className="text-xl" />
             </a>
           )}
         </div>

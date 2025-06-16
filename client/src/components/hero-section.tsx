@@ -12,25 +12,14 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Dynamic gradient background */}
-      <div className="absolute inset-0 hero-gradient"></div>
-      <div className="absolute inset-0 hero-overlay"></div>
-      
-      {/* Audio waveform visualization background */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="flex items-center justify-center h-full space-x-1">
-          {Array.from({ length: 50 }).map((_, i) => (
-            <div
-              key={i}
-              className="bg-spotify-green w-1 animate-pulse"
-              style={{
-                height: `${Math.random() * 100 + 20}px`,
-                animationDelay: `${i * 0.1}s`,
-              }}
-            />
-          ))}
-        </div>
-      </div>
+      {/* Background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: 'url("https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080")'
+        }}
+      ></div>
+      <div className="absolute inset-0 bg-black bg-opacity-60"></div>
 
       <div className="relative z-10 text-center px-6">
         <h1 className="text-6xl md:text-8xl font-black mb-6 gradient-text">

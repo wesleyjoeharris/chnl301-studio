@@ -43,7 +43,7 @@ export default function SongCard({ song }: SongCardProps) {
           rel="noopener noreferrer"
           className="text-spotify-green hover:underline text-sm flex items-center"
         >
-          <SiSpotify className="mr-1 h-4 w-4" />
+          <ExternalLink className="mr-1 h-4 w-4" />
           Listen on Spotify
         </a>
       </div>
