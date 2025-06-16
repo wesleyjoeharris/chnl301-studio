@@ -80,8 +80,7 @@ export default function HeroSection() {
         {/* Right side button - positioned to avoid video text */}
         <div className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
-            variant="outline" 
-            className="border-2 border-white hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
+            className="border-2 border-white bg-transparent hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
             onClick={() => scrollToSection('beats')}
           >
             <span className="mr-2 text-lg">🤘</span>
