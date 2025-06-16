@@ -1,0 +1,60 @@
+import { useQuery } from "@tanstack/react-query";
+import ArtistCard from "@/components/artist-card";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { Artist } from "@shared/schema";
+
+export default function ArtistsSection() {
+  const { data: artists, isLoading, error } = useQuery<Artist[]>({
+    queryKey: ['/api/artists'],
+  });
+
+  if (error) {
+    return (
+      <section id="about" className="py-20 bg-dark-secondary">
+        <div className="container mx-auto px-6">
+          <div className="text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">Meet The Artists</h2>
+            <p className="text-red-400">Failed to load artists. Please try again later.</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="about" className="py-20 bg-dark-secondary">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">Meet The Artists</h2>
+          <p className="text-muted text-lg max-w-2xl mx-auto">
+            Three unique voices, one collective vision. Discover the stories behind Chnl301.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {isLoading ? (
+            Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="bg-dark-tertiary rounded-2xl overflow-hidden">
+                <Skeleton className="w-full h-64" />
+                <div className="p-6">
+                  <Skeleton className="h-6 w-3/4 mb-2" />
+                  <Skeleton className="h-4 w-1/2 mb-4" />
+                  <Skeleton className="h-16 w-full mb-6" />
+                  <div className="flex space-x-4">
+                    <Skeleton className="h-6 w-6" />
+                    <Skeleton className="h-6 w-6" />
+                    <Skeleton className="h-6 w-6" />
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            artists?.map((artist) => (
+              <ArtistCard key={artist.id} artist={artist} />
+            ))
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

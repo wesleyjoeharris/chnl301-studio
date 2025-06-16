@@ -1,0 +1,21 @@
+import Navigation from "@/components/navigation";
+import HeroSection from "@/components/hero-section";
+import ArtistsSection from "@/components/artists-section";
+import MusicSection from "@/components/music-section";
+import BeatsSection from "@/components/beats-section";
+import Footer from "@/components/footer";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-dark-primary text-white">
+      <Navigation />
+      <main>
+        <HeroSection />
+        <ArtistsSection />
+        <MusicSection />
+        <BeatsSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}

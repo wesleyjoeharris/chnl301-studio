@@ -1,0 +1,296 @@
+import { 
+  artists, 
+  songs, 
+  beats, 
+  subscriptionPlans,
+  type Artist, 
+  type InsertArtist,
+  type Song,
+  type InsertSong,
+  type Beat,
+  type InsertBeat,
+  type SubscriptionPlan,
+  type InsertSubscriptionPlan
+} from "@shared/schema";
+
+export interface IStorage {
+  // Artists
+  getArtists(): Promise<Artist[]>;
+  getArtist(id: number): Promise<Artist | undefined>;
+  createArtist(artist: InsertArtist): Promise<Artist>;
+  updateArtist(id: number, artist: Partial<InsertArtist>): Promise<Artist | undefined>;
+  
+  // Songs
+  getSongs(): Promise<Song[]>;
+  getSongsByArtist(artistId: number): Promise<Song[]>;
+  createSong(song: InsertSong): Promise<Song>;
+  
+  // Beats
+  getBeats(): Promise<Beat[]>;
+  getFeaturedBeats(): Promise<Beat[]>;
+  getBeatsByProducer(producerId: number): Promise<Beat[]>;
+  createBeat(beat: InsertBeat): Promise<Beat>;
+  
+  // Subscription Plans
+  getSubscriptionPlans(): Promise<SubscriptionPlan[]>;
+  createSubscriptionPlan(plan: InsertSubscriptionPlan): Promise<SubscriptionPlan>;
+}
+
+export class MemStorage implements IStorage {
+  private artists: Map<number, Artist>;
+  private songs: Map<number, Song>;
+  private beats: Map<number, Beat>;
+  private subscriptionPlans: Map<number, SubscriptionPlan>;
+  private currentArtistId: number;
+  private currentSongId: number;
+  private currentBeatId: number;
+  private currentPlanId: number;
+
+  constructor() {
+    this.artists = new Map();
+    this.songs = new Map();
+    this.beats = new Map();
+    this.subscriptionPlans = new Map();
+    this.currentArtistId = 1;
+    this.currentSongId = 1;
+    this.currentBeatId = 1;
+    this.currentPlanId = 1;
+    
+    this.initializeData();
+  }
+
+  private initializeData() {
+    // Initialize default artists
+    const defaultArtists: InsertArtist[] = [
+      {
+        name: "Artist One",
+        role: "Producer / Vocalist",
+        bio: "A visionary producer blending trap beats with melodic vocals. Started making music at 15 and has been pushing boundaries ever since.",
+        imageUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
+        instagramUrl: "#",
+        twitterUrl: "#",
+        soundcloudUrl: "#"
+      },
+      {
+        name: "Artist Two",
+        role: "Vocalist / Songwriter",
+        bio: "Soulful vocalist with a gift for storytelling. Her emotional depth and technical prowess have captivated audiences worldwide.",
+        imageUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
+        instagramUrl: "#",
+        twitterUrl: "#",
+        soundcloudUrl: "#"
+      },
+      {
+        name: "Artist Three",
+        role: "Rapper / Beat Maker",
+        bio: "Lyrical mastermind with a knack for creating infectious beats. His versatility spans multiple genres while maintaining his unique sound.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
+        instagramUrl: "#",
+        twitterUrl: "#",
+        soundcloudUrl: "#"
+      }
+    ];
+
+    defaultArtists.forEach(artist => {
+      const id = this.currentArtistId++;
+      this.artists.set(id, { ...artist, id });
+    });
+
+    // Initialize default songs
+    const defaultSongs: InsertSong[] = [
+      {
+        title: "Midnight Vibes",
+        artistId: 1,
+        duration: "3:42",
+        spotifyUrl: "https://open.spotify.com/track/example1",
+        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+      },
+      {
+        title: "Electric Dreams",
+        artistId: 1,
+        duration: "4:15",
+        spotifyUrl: "https://open.spotify.com/track/example2",
+        artworkUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+      },
+      {
+        title: "Soulful Nights",
+        artistId: 2,
+        duration: "3:28",
+        spotifyUrl: "https://open.spotify.com/track/example3",
+        artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+      },
+      {
+        title: "Echoes",
+        artistId: 2,
+        duration: "4:03",
+        spotifyUrl: "https://open.spotify.com/track/example4",
+        artworkUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+      },
+      {
+        title: "Street Poetry",
+        artistId: 3,
+        duration: "3:55",
+        spotifyUrl: "https://open.spotify.com/track/example5",
+        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+      },
+      {
+        title: "Bass Drop",
+        artistId: 3,
+        duration: "2:47",
+        spotifyUrl: "https://open.spotify.com/track/example6",
+        artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+      }
+    ];
+
+    defaultSongs.forEach(song => {
+      const id = this.currentSongId++;
+      this.songs.set(id, { ...song, id });
+    });
+
+    // Initialize default beats
+    const defaultBeats: InsertBeat[] = [
+      {
+        title: "Trap Nation",
+        producerId: 1,
+        bpm: 140,
+        key: "C Minor",
+        previewUrl: "/audio/trap-nation-preview.mp3",
+        price: "29.99",
+        isExclusive: false
+      },
+      {
+        title: "R&B Soul",
+        producerId: 2,
+        bpm: 85,
+        key: "D Major",
+        previewUrl: "/audio/rnb-soul-preview.mp3",
+        price: "34.99",
+        isExclusive: false
+      },
+      {
+        title: "Hip Hop Bangers",
+        producerId: 3,
+        bpm: 120,
+        key: "G Minor",
+        previewUrl: "/audio/hiphop-bangers-preview.mp3",
+        price: "39.99",
+        isExclusive: true
+      },
+      {
+        title: "Chill Vibes",
+        producerId: 1,
+        bpm: 95,
+        key: "A Minor",
+        previewUrl: "/audio/chill-vibes-preview.mp3",
+        price: "24.99",
+        isExclusive: false
+      }
+    ];
+
+    defaultBeats.forEach(beat => {
+      const id = this.currentBeatId++;
+      this.beats.set(id, { ...beat, id });
+    });
+
+    // Initialize subscription plans
+    const defaultPlans: InsertSubscriptionPlan[] = [
+      {
+        name: "Basic",
+        price: "9.99",
+        description: "Perfect for getting started",
+        features: ["10 beat downloads/month", "Standard quality (MP3)", "Basic license included"],
+        isPopular: false
+      },
+      {
+        name: "Pro",
+        price: "19.99",
+        description: "For serious creators",
+        features: ["50 beat downloads/month", "High quality (WAV + MP3)", "Premium license included", "Stems available"],
+        isPopular: true
+      },
+      {
+        name: "Premium",
+        price: "39.99",
+        description: "Unlimited access",
+        features: ["Unlimited downloads", "All formats (WAV, MP3, MIDI)", "Exclusive beats", "Custom requests"],
+        isPopular: false
+      }
+    ];
+
+    defaultPlans.forEach(plan => {
+      const id = this.currentPlanId++;
+      this.subscriptionPlans.set(id, { ...plan, id });
+    });
+  }
+
+  async getArtists(): Promise<Artist[]> {
+    return Array.from(this.artists.values());
+  }
+
+  async getArtist(id: number): Promise<Artist | undefined> {
+    return this.artists.get(id);
+  }
+
+  async createArtist(insertArtist: InsertArtist): Promise<Artist> {
+    const id = this.currentArtistId++;
+    const artist: Artist = { ...insertArtist, id };
+    this.artists.set(id, artist);
+    return artist;
+  }
+
+  async updateArtist(id: number, updateData: Partial<InsertArtist>): Promise<Artist | undefined> {
+    const existing = this.artists.get(id);
+    if (!existing) return undefined;
+    
+    const updated: Artist = { ...existing, ...updateData };
+    this.artists.set(id, updated);
+    return updated;
+  }
+
+  async getSongs(): Promise<Song[]> {
+    return Array.from(this.songs.values());
+  }
+
+  async getSongsByArtist(artistId: number): Promise<Song[]> {
+    return Array.from(this.songs.values()).filter(song => song.artistId === artistId);
+  }
+
+  async createSong(insertSong: InsertSong): Promise<Song> {
+    const id = this.currentSongId++;
+    const song: Song = { ...insertSong, id };
+    this.songs.set(id, song);
+    return song;
+  }
+
+  async getBeats(): Promise<Beat[]> {
+    return Array.from(this.beats.values());
+  }
+
+  async getFeaturedBeats(): Promise<Beat[]> {
+    return Array.from(this.beats.values()).slice(0, 4);
+  }
+
+  async getBeatsByProducer(producerId: number): Promise<Beat[]> {
+    return Array.from(this.beats.values()).filter(beat => beat.producerId === producerId);
+  }
+
+  async createBeat(insertBeat: InsertBeat): Promise<Beat> {
+    const id = this.currentBeatId++;
+    const beat: Beat = { ...insertBeat, id };
+    this.beats.set(id, beat);
+    return beat;
+  }
+
+  async getSubscriptionPlans(): Promise<SubscriptionPlan[]> {
+    return Array.from(this.subscriptionPlans.values());
+  }
+
+  async createSubscriptionPlan(insertPlan: InsertSubscriptionPlan): Promise<SubscriptionPlan> {
+    const id = this.currentPlanId++;
+    const plan: SubscriptionPlan = { ...insertPlan, id };
+    this.subscriptionPlans.set(id, plan);
+    return plan;
+  }
+}
+
+export const storage = new MemStorage();
