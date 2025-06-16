@@ -63,7 +63,7 @@ export class MemStorage implements IStorage {
     // Initialize default artists
     const defaultArtists: InsertArtist[] = [
       {
-        name: "Artist One",
+        name: "Ronnie Quest",
         role: "Producer / Vocalist",
         bio: "A visionary producer blending trap beats with melodic vocals. Started making music at 15 and has been pushing boundaries ever since.",
         imageUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
@@ -72,7 +72,7 @@ export class MemStorage implements IStorage {
         soundcloudUrl: "#"
       },
       {
-        name: "Artist Two",
+        name: "Isaiah Bradshaw",
         role: "Vocalist / Songwriter",
         bio: "Soulful vocalist with a gift for storytelling. Her emotional depth and technical prowess have captivated audiences worldwide.",
         imageUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
@@ -81,7 +81,7 @@ export class MemStorage implements IStorage {
         soundcloudUrl: "#"
       },
       {
-        name: "Artist Three",
+        name: "Natty Clxssic",
         role: "Rapper / Beat Maker",
         bio: "Lyrical mastermind with a knack for creating infectious beats. His versatility spans multiple genres while maintaining his unique sound.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
