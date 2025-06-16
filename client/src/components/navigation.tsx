@@ -27,7 +27,7 @@ export default function Navigation() {
     }`}>
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="text-2xl font-bold text-spotify-green">Chnl301</div>
+          <div className="text-2xl font-bold text-blue-200">chnl301</div>
           
           <div className="hidden md:flex space-x-8">
             <button 
