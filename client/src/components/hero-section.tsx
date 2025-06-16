@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ChevronDown, Music } from "lucide-react";
-import { SiSpotify } from "react-icons/si";
+import { Music2 } from "lucide-react";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -44,7 +44,7 @@ export default function HeroSection() {
             className="bg-spotify-green hover:bg-spotify-green/80 text-black font-semibold px-8 py-4 rounded-full transition-all transform hover:scale-105"
             onClick={() => window.open('https://open.spotify.com/artist/chnl301', '_blank')}
           >
-            <SiSpotify className="mr-2 h-5 w-5" />
+            <Music2 className="mr-2 h-5 w-5" />
             Listen on Spotify
           </Button>
           <Button 
