@@ -14,15 +14,30 @@ export default function HeroSection() {
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background video */}
       <video
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover z-0"
         autoPlay
         loop
         muted
         playsInline
+        preload="auto"
+        onError={(e) => {
+          console.error('Video error:', e);
+          console.error('Video error details:', e.currentTarget.error);
+        }}
+        onLoadStart={() => console.log('Video loading started')}
+        onLoadedData={() => console.log('Video loaded successfully')}
+        onCanPlay={() => console.log('Video can play')}
+        onPlay={() => console.log('Video started playing')}
       >
-        <source src="@assets/20250522_2028_Cultural Cybercore Display_simple_compose_01jvxjz1b2fezr970kr6sqr10x_1750107409464.mov" type="video/quicktime" />
+        <source src="/hero-video.mov" type="video/quicktime" />
+        <source src="/hero-video.mov" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
+      
+      {/* Fallback gradient background in case video doesn't load */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black z-0" 
+           style={{ display: 'none' }} 
+           id="fallback-bg"></div>
       <div className="absolute inset-0 bg-black bg-opacity-60"></div>
 
       <div className="relative z-10 text-center px-6">
