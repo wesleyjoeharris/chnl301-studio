@@ -49,7 +49,7 @@ export default function BeatCard({ beat }: BeatCardProps) {
   return (
     <div className="bg-dark-secondary rounded-xl p-4 hover:bg-dark-tertiary transition-colors">
       <div className={`w-full aspect-square bg-gradient-to-br ${getGradientColor()} rounded-lg mb-4 flex items-center justify-center`}>
-        <Music className="text-4xl text-white opacity-50" />
+        <Music className="text-4xl text-blue-200 opacity-50" />
       </div>
       
       <h4 className="font-semibold mb-2">{beat.title}</h4>

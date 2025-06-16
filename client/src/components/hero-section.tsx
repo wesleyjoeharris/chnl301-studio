@@ -69,7 +69,7 @@ export default function HeroSection() {
         {/* Left side button - positioned to avoid video text */}
         <div className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
-            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg backdrop-blur-sm"
+            className="bg-blue-500 hover:bg-blue-600 text-blue-200 font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg backdrop-blur-sm"
             onClick={() => scrollToSection('about')}
           >
             <span className="mr-2 text-lg">🤘</span>
@@ -80,7 +80,7 @@ export default function HeroSection() {
         {/* Right side button - positioned to avoid video text */}
         <div className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
-            className="border-2 border-white bg-transparent hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
+            className="border-2 border-blue-200 bg-transparent hover:bg-blue-200 hover:text-black text-blue-200 font-semibold px-6 py-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
             onClick={() => scrollToSection('beats')}
           >
             <span className="mr-2 text-lg">🤘</span>
@@ -91,7 +91,7 @@ export default function HeroSection() {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <ChevronDown className="text-white text-2xl" />
+        <ChevronDown className="text-blue-200 text-2xl" />
       </div>
     </section>
   );

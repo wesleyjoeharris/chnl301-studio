@@ -45,30 +45,30 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Music</h4>
             <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-white transition-colors">Latest Releases</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">All Albums</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Singles</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Collaborations</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Latest Releases</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">All Albums</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Singles</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Collaborations</a></li>
             </ul>
           </div>
           
           <div>
             <h4 className="font-semibold mb-4">Beats</h4>
             <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-white transition-colors">Beat Store</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Exclusive Beats</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Custom Orders</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Licensing</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Beat Store</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Exclusive Beats</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Custom Orders</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Licensing</a></li>
             </ul>
           </div>
           
           <div>
             <h4 className="font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-white transition-colors">Booking</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Collaborations</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Press</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Support</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Booking</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Collaborations</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Press</a></li>
+              <li><a href="#" className="hover:text-blue-200 transition-colors">Support</a></li>
             </ul>
           </div>
         </div>

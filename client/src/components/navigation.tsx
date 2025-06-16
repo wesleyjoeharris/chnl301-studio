@@ -35,31 +35,31 @@ export default function Navigation() {
           <div className="hidden md:flex space-x-8">
             <button 
               onClick={() => scrollToSection('home')}
-              className="text-white hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors"
             >
               Home
             </button>
             <button 
               onClick={() => scrollToSection('about')}
-              className="text-white hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors"
             >
               Artists
             </button>
             <button 
               onClick={() => scrollToSection('music')}
-              className="text-white hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors"
             >
               Music
             </button>
             <button 
               onClick={() => scrollToSection('beats')}
-              className="text-white hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors"
             >
               Beats
             </button>
           </div>
           
-          <Button variant="ghost" size="sm" className="md:hidden text-white">
+          <Button variant="ghost" size="sm" className="md:hidden text-blue-200">
             <Menu className="h-6 w-6" />
           </Button>
         </div>
