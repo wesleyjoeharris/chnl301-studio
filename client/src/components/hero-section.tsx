@@ -20,8 +20,7 @@ export default function HeroSection() {
         muted
         playsInline
       >
-        <source src="YOUR_VIDEO_URL_HERE.mov" type="video/quicktime" />
-        <source src="YOUR_VIDEO_URL_HERE.mp4" type="video/mp4" />
+        <source src="@assets/20250522_2028_Cultural Cybercore Display_simple_compose_01jvxjz1b2fezr970kr6sqr10x_1750107409464.mov" type="video/quicktime" />
         Your browser does not support the video tag.
       </video>
       <div className="absolute inset-0 bg-black bg-opacity-60"></div>
