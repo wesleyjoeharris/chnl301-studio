@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Play, Pause } from "lucide-react";
-import { SiSpotify } from "react-icons/si";
+import { ExternalLink } from "lucide-react";
 import type { Song } from "@shared/schema";
 
 interface SongCardProps {
