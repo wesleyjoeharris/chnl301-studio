@@ -66,7 +66,7 @@ export class MemStorage implements IStorage {
         name: "Ronnie Quest",
         role: "Producer / Vocalist",
         bio: "A visionary producer blending trap beats with melodic vocals. Started making music at 15 and has been pushing boundaries ever since.",
-        imageUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
+        imageUrl: "/IMG_2979_1750199389614.PNG",
         instagramUrl: "#",
         twitterUrl: "#",
         soundcloudUrl: "#"
