@@ -26,9 +26,11 @@ export default function Footer() {
                 <Twitter className="text-xl" />
               </a>
               <a 
-                href="#" 
+                href="https://www.youtube.com/@CHNL301" 
                 className="text-muted hover:text-spotify-green transition-colors"
                 aria-label="YouTube"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Youtube className="text-xl" />
               </a>
