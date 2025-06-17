@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Play, Pause, Music } from "lucide-react";
+import { Play, Pause } from "lucide-react";
+import { SiSpotify } from "react-icons/si";
 import type { Beat, Artist } from "@shared/schema";
 
 interface BeatCardProps {
@@ -49,7 +50,7 @@ export default function BeatCard({ beat }: BeatCardProps) {
   return (
     <div className="bg-dark-secondary rounded-xl p-4 hover:bg-dark-tertiary transition-colors">
       <div className={`w-full aspect-square bg-gradient-to-br ${getGradientColor()} rounded-lg mb-4 flex items-center justify-center`}>
-        <Music className="text-4xl text-blue-200 opacity-50" />
+        <SiSpotify className="text-4xl text-blue-200 opacity-50" />
       </div>
       
       <h4 className="font-semibold mb-2">{beat.title}</h4>
