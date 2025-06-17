@@ -98,6 +98,7 @@ The application defines four main entities:
 
 Changelog:
 - June 16, 2025. Initial setup
+- June 17, 2025. Updated Ronnie Quest's profile with new photo and Lyrical Lemonade quote, linked YouTube to @CHNL301
 
 ## User Preferences
 
