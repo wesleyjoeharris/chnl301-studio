@@ -121,7 +121,11 @@
 }
 
 .animate-spin-record {
-  animation: spin-record 3s linear infinite;
+  animation: spin-record 12s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-record 4s linear infinite;
 }
 
 /* Gradient text */
