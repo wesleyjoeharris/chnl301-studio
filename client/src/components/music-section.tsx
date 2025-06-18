@@ -65,9 +65,6 @@ export default function MusicSection() {
         <div className="space-y-16">
           {/* Spotify Playlist Section */}
           <div className="text-center">
-            <h3 className="text-2xl font-bold text-spotify-green mb-8">
-              CHNL301 N Friends
-            </h3>
             <div className="flex justify-center">
               <div className="bg-dark-secondary rounded-xl p-6 max-w-md w-full">
                 <div className="w-full aspect-square rounded-lg mb-6 overflow-hidden">
