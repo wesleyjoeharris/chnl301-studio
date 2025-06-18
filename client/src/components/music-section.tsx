@@ -66,19 +66,18 @@ export default function MusicSection() {
           {/* Spotify Playlist Section */}
           <div className="text-center">
             <h3 className="text-2xl font-bold text-spotify-green mb-8">
-              Official Playlist
+              CHNL301 N Friends
             </h3>
             <div className="flex justify-center">
               <div className="bg-dark-secondary rounded-xl p-6 max-w-md w-full">
                 <div className="w-full aspect-square rounded-lg mb-6 overflow-hidden">
                   <img 
                     src="/Screen Shot 2025-06-18 at 12.03.16 AM_1750230242680.png" 
-                    alt="CHNL301 Official Playlist Cover" 
+                    alt="CHNL301 N Friends Playlist Cover" 
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <h4 className="font-bold text-xl mb-1">CHNL301 Official Playlist</h4>
-                <p className="text-muted text-sm mb-4">under the CHNL301 Collective</p>
+                <h4 className="font-bold text-xl mb-4">CHNL301 N Friends</h4>
                 <a 
                   href="https://open.spotify.com/playlist/63aYBfvsPFZ7IuubPvgY8J" 
                   target="_blank"
