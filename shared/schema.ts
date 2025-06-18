@@ -20,6 +20,7 @@ export const songs = pgTable("songs", {
   duration: text("duration").notNull(),
   spotifyUrl: text("spotify_url").notNull(),
   artworkUrl: text("artwork_url"),
+  youtubeUrl: text("youtube_url"),
 });
 
 export const beats = pgTable("beats", {

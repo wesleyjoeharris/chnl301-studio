@@ -111,51 +111,61 @@ export class MemStorage implements IStorage {
         artistId: 1,
         duration: "3:42",
         spotifyUrl: "https://open.spotify.com/track/example1",
-        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
+        youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
       },
       {
         title: "Electric Dreams",
         artistId: 1,
         duration: "4:15",
         spotifyUrl: "https://open.spotify.com/track/example2",
-        artworkUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+        artworkUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
+        youtubeUrl: null
       },
       {
         title: "Soulful Nights",
         artistId: 2,
         duration: "3:28",
         spotifyUrl: "https://open.spotify.com/track/example3",
-        artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+        artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
+        youtubeUrl: null
       },
       {
         title: "Echoes",
         artistId: 2,
         duration: "4:03",
         spotifyUrl: "https://open.spotify.com/track/example4",
-        artworkUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+        artworkUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
+        youtubeUrl: null
       },
       {
         title: "Street Poetry",
         artistId: 3,
         duration: "3:55",
         spotifyUrl: "https://open.spotify.com/track/example5",
-        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
+        youtubeUrl: null
       },
       {
         title: "Bass Drop",
         artistId: 3,
         duration: "2:47",
         spotifyUrl: "https://open.spotify.com/track/example6",
-        artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+        artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
+        youtubeUrl: null
       }
     ];
 
     defaultSongs.forEach(song => {
       const id = this.currentSongId++;
       const songWithId: Song = { 
-        ...song, 
         id,
-        artworkUrl: song.artworkUrl || null
+        title: song.title,
+        artistId: song.artistId,
+        duration: song.duration,
+        spotifyUrl: song.spotifyUrl,
+        artworkUrl: song.artworkUrl || null,
+        youtubeUrl: song.youtubeUrl || null
       };
       this.songs.set(id, songWithId);
     });
@@ -290,9 +300,13 @@ export class MemStorage implements IStorage {
   async createSong(insertSong: InsertSong): Promise<Song> {
     const id = this.currentSongId++;
     const song: Song = { 
-      ...insertSong, 
       id,
-      artworkUrl: insertSong.artworkUrl || null
+      title: insertSong.title,
+      artistId: insertSong.artistId,
+      duration: insertSong.duration,
+      spotifyUrl: insertSong.spotifyUrl,
+      artworkUrl: insertSong.artworkUrl || null,
+      youtubeUrl: insertSong.youtubeUrl || null
     };
     this.songs.set(id, song);
     return song;

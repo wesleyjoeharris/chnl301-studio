@@ -8,8 +8,16 @@ interface SongCardProps {
   song: Song;
 }
 
+// Function to extract YouTube video ID from URL
+function getYouTubeVideoId(url: string): string | null {
+  const regex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+  const match = url.match(regex);
+  return match ? match[1] : null;
+}
+
 export default function SongCard({ song }: SongCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const youtubeVideoId = song.youtubeUrl ? getYouTubeVideoId(song.youtubeUrl) : null;
 
   const handlePlayToggle = () => {
     setIsPlaying(!isPlaying);
@@ -18,25 +26,43 @@ export default function SongCard({ song }: SongCardProps) {
 
   return (
     <div className="bg-dark-secondary rounded-xl p-4 hover:bg-dark-tertiary transition-colors group">
-      <img 
-        src={song.artworkUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400'} 
-        alt={`${song.title} artwork`} 
-        className="w-full aspect-square rounded-lg mb-4" 
-      />
+      {youtubeVideoId ? (
+        <div className="w-full aspect-video rounded-lg mb-4 overflow-hidden">
+          <iframe
+            width="100%"
+            height="100%"
+            src={`https://www.youtube.com/embed/${youtubeVideoId}`}
+            title={`${song.title} - YouTube video`}
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="rounded-lg"
+          />
+        </div>
+      ) : (
+        <img 
+          src={song.artworkUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400'} 
+          alt={`${song.title} artwork`} 
+          className="w-full aspect-square rounded-lg mb-4" 
+        />
+      )}
       <h4 className="font-semibold mb-2">{song.title}</h4>
       <p className="text-muted text-sm mb-4">{song.duration}</p>
       <div className="flex items-center space-x-2">
-        <Button
-          size="sm"
-          className="bg-spotify-green text-black p-2 rounded-full hover:scale-110 transition-transform"
-          onClick={handlePlayToggle}
-        >
-          {isPlaying ? (
-            <Pause className="h-4 w-4" />
-          ) : (
-            <Play className="h-4 w-4" />
-          )}
-        </Button>
+        {!youtubeVideoId && (
+          <Button
+            size="sm"
+            className="bg-spotify-green text-black p-2 rounded-full hover:scale-110 transition-transform"
+            onClick={handlePlayToggle}
+          >
+            {isPlaying ? (
+              <Pause className="h-4 w-4" />
+            ) : (
+              <Play className="h-4 w-4" />
+            )}
+          </Button>
+        )}
         <a 
           href={song.spotifyUrl} 
           target="_blank" 
