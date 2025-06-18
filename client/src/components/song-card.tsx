@@ -9,17 +9,23 @@ interface SongCardProps {
   song: Song;
 }
 
-// Function to extract YouTube video ID from URL
+// Function to extract YouTube video ID from URL (including Shorts)
 function getYouTubeVideoId(url: string): string | null {
-  const regex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+  const regex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|shorts\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
   const match = url.match(regex);
   return match ? match[1] : null;
+}
+
+// Function to check if URL is a YouTube Short
+function isYouTubeShort(url: string): boolean {
+  return url.includes('/shorts/');
 }
 
 export default function SongCard({ song }: SongCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const youtubeVideoId = song.youtubeUrl ? getYouTubeVideoId(song.youtubeUrl) : null;
+  const isShort = song.youtubeUrl ? isYouTubeShort(song.youtubeUrl) : false;
 
   const handlePlayToggle = () => {
     setIsPlaying(!isPlaying);
@@ -27,38 +33,42 @@ export default function SongCard({ song }: SongCardProps) {
   };
 
   return (
-    <div className="bg-dark-secondary rounded-xl p-4 hover:bg-dark-tertiary transition-colors group">
+    <div className={`bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group ${isShort ? 'h-full' : 'relative'}`}>
       {youtubeVideoId ? (
         <>
           <div 
-            className="w-full aspect-video rounded-lg overflow-hidden mb-4"
+            className={`w-full ${isShort ? 'h-full' : 'aspect-video p-4 pb-2'} overflow-hidden`}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
             <iframe
               width="100%"
               height="100%"
-              src={`https://www.youtube.com/embed/${youtubeVideoId}?start=18${isHovered ? '&autoplay=1' : ''}`}
+              src={`https://www.youtube.com/embed/${youtubeVideoId}${song.title === 'Coffee In The Hills' ? '?start=18' : ''}${isHovered ? (song.title === 'Coffee In The Hills' ? '&autoplay=1' : '?autoplay=1') : ''}`}
               title={`${song.title} - YouTube video`}
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
-              className="rounded-lg"
+              className={`${isShort ? 'w-full h-full rounded-xl' : 'rounded-lg'}`}
             />
           </div>
-          <a 
-            href={song.spotifyUrl} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="block w-full aspect-square rounded-lg overflow-hidden hover:opacity-90 transition-opacity"
-          >
-            <img 
-              src="/IMG_1148_1750235625689.jpeg" 
-              alt={`${song.title} Album Cover`} 
-              className="w-full h-full object-cover"
-            />
-          </a>
+          {!isShort && (
+            <div className="p-4 pt-2">
+              <a 
+                href={song.spotifyUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block w-full aspect-square rounded-lg overflow-hidden hover:opacity-90 transition-opacity"
+              >
+                <img 
+                  src="/IMG_1148_1750235625689.jpeg" 
+                  alt={`${song.title} Album Cover`} 
+                  className="w-full h-full object-cover"
+                />
+              </a>
+            </div>
+          )}
         </>
       ) : (
         <>

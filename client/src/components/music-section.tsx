@@ -101,7 +101,9 @@ export default function MusicSection() {
                 </h3>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {artistSongs.map((song) => (
-                    <SongCard key={song.id} song={song} />
+                    <div key={song.id} className={`${song.youtubeUrl?.includes('/shorts/') ? 'aspect-[9/16] min-h-[500px]' : ''}`}>
+                      <SongCard song={song} />
+                    </div>
                   ))}
                 </div>
               </div>
