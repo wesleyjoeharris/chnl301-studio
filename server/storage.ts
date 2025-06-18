@@ -107,10 +107,10 @@ export class MemStorage implements IStorage {
     // Initialize default songs
     const defaultSongs: InsertSong[] = [
       {
-        title: "Midnight Vibes",
+        title: "Coffee In The Hills",
         artistId: 1,
         duration: "3:42",
-        spotifyUrl: "https://open.spotify.com/track/example1",
+        spotifyUrl: "https://open.spotify.com/track/5Q8djOrD4GZH0krZSHcKaJ?si=N9ZKv6pwRBmDkpk4y0qkiw",
         artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
         youtubeUrl: "https://youtu.be/eUr5pWT3LPU"
       },

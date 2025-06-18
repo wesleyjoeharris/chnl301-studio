@@ -28,32 +28,43 @@ export default function SongCard({ song }: SongCardProps) {
   return (
     <div className="bg-dark-secondary rounded-xl p-4 hover:bg-dark-tertiary transition-colors group">
       {youtubeVideoId ? (
-        <div 
-          className="w-full aspect-video rounded-lg overflow-hidden"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          <iframe
-            width="100%"
-            height="100%"
-            src={`https://www.youtube.com/embed/${youtubeVideoId}${isHovered ? '?autoplay=1' : ''}`}
-            title={`${song.title} - YouTube video`}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className="rounded-lg"
-          />
-        </div>
-      ) : (
-        <img 
-          src={song.artworkUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400'} 
-          alt={`${song.title} artwork`} 
-          className="w-full aspect-square rounded-lg mb-4" 
-        />
-      )}
-      {!youtubeVideoId && (
         <>
+          <div 
+            className="w-full aspect-video rounded-lg overflow-hidden mb-4"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
+            <iframe
+              width="100%"
+              height="100%"
+              src={`https://www.youtube.com/embed/${youtubeVideoId}${isHovered ? '?autoplay=1' : ''}`}
+              title={`${song.title} - YouTube video`}
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="rounded-lg"
+            />
+          </div>
+          <div className="flex justify-center">
+            <a 
+              href={song.spotifyUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center bg-spotify-green text-black font-semibold py-2 px-4 rounded-full hover:bg-green-400 transition-colors"
+            >
+              <ExternalLink className="mr-2 h-4 w-4" />
+              Listen on Spotify
+            </a>
+          </div>
+        </>
+      ) : (
+        <>
+          <img 
+            src={song.artworkUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400'} 
+            alt={`${song.title} artwork`} 
+            className="w-full aspect-square rounded-lg mb-4" 
+          />
           <h4 className="font-semibold mb-2">{song.title}</h4>
           <p className="text-muted text-sm mb-4">{song.duration}</p>
           <div className="flex items-center space-x-2">
