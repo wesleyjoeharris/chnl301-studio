@@ -69,17 +69,19 @@ export default function MusicSection() {
             </h3>
             <div className="flex justify-center">
               <div className="bg-dark-secondary rounded-xl p-6 max-w-md w-full">
-                <div className="w-full aspect-square bg-gradient-to-br from-spotify-green to-green-400 rounded-lg mb-6 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-4xl mb-2">🎵</div>
-                    <div className="text-white font-bold text-lg">CHNL301</div>
-                    <div className="text-white/80 text-sm">Official Playlist</div>
-                  </div>
+                <div className="w-full aspect-square rounded-lg mb-6 overflow-hidden">
+                  <img 
+                    src="/Screen Shot 2025-06-18 at 12.03.16 AM_1750230242680.png" 
+                    alt="CHNL301 Official Playlist Cover" 
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <h4 className="font-bold text-xl mb-2">CHNL301 Collective</h4>
-                <p className="text-muted text-sm mb-4">Our curated selection of tracks and collaborations</p>
+                <h4 className="font-bold text-xl mb-1">CHNL301 Official Playlist</h4>
+                <p className="text-muted text-sm mb-4">under the CHNL301 Collective</p>
                 <a 
-                  href="#" 
+                  href="https://open.spotify.com/playlist/63aYBfvsPFZ7IuubPvgY8J" 
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center w-full bg-spotify-green text-black font-semibold py-3 px-6 rounded-full hover:bg-green-400 transition-colors"
                 >
                   <span className="mr-2">▶</span>
