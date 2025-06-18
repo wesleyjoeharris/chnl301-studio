@@ -74,7 +74,7 @@ export class MemStorage implements IStorage {
       {
         name: "Isaiah Bradshaw",
         role: "Vocalist / Songwriter",
-        bio: "Multi-instrumentalist and vocalist who brings raw emotion to every performance. Isaiah's innovative approach to songwriting blends classical training with contemporary urban sounds, creating memorable melodies that resonate with diverse audiences.",
+        bio: "Soulful vocalist with a gift for storytelling. Her emotional depth and technical prowess have captivated audiences worldwide.",
         imageUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
         instagramUrl: "#",
         twitterUrl: "#",
@@ -83,7 +83,7 @@ export class MemStorage implements IStorage {
       {
         name: "Natty Clxssic",
         role: "Rapper / Beat Maker",
-        bio: "Rising from the underground scene, Natty Clxssic combines sharp lyricism with innovative production techniques. His beats tell stories before the words even begin, crafting atmospheric soundscapes that define the new wave of hip-hop.",
+        bio: "Lyrical mastermind with a knack for creating infectious beats. His versatility spans multiple genres while maintaining his unique sound.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
         instagramUrl: "#",
         twitterUrl: "#",
