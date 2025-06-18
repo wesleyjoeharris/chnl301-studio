@@ -16,9 +16,13 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
       />
       <div className="p-8">
         <h3 className="text-2xl font-bold mb-8">{artist.name}</h3>
-        <p className="text-muted text-base leading-relaxed mb-8 min-h-[120px]">
-          {artist.bio}
-        </p>
+        <div className="text-muted text-base leading-relaxed mb-8 min-h-[120px]">
+          {artist.bio.split('\n\n').map((paragraph, index) => (
+            <p key={index} className={index > 0 ? 'mt-4' : ''}>
+              {paragraph}
+            </p>
+          ))}
+        </div>
         <div className="flex space-x-4">
           {artist.instagramUrl && (
             <a 
