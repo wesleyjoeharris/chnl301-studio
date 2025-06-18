@@ -88,15 +88,6 @@ export class MemStorage implements IStorage {
         instagramUrl: "#",
         twitterUrl: "#",
         soundcloudUrl: "#"
-      },
-      {
-        name: "Colocho",
-        role: "Artist",
-        bio: "Emerging talent bringing fresh perspectives to the collective with innovative sounds and creative vision.",
-        imageUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        instagramUrl: "#",
-        twitterUrl: "#",
-        soundcloudUrl: "#"
       }
     ];
 
