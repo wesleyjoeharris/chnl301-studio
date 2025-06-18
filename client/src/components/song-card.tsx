@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Play, Pause } from "lucide-react";
 import { ExternalLink } from "lucide-react";
+import { SiSpotify } from "react-icons/si";
 import type { Song } from "@shared/schema";
 
 interface SongCardProps {
@@ -53,7 +54,7 @@ export default function SongCard({ song }: SongCardProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center bg-spotify-green text-black font-semibold py-2 px-4 rounded-full hover:bg-green-400 transition-colors"
             >
-              <ExternalLink className="mr-2 h-4 w-4" />
+              <SiSpotify className="mr-2 h-4 w-4" />
               Listen on Spotify
             </a>
           </div>
@@ -85,7 +86,7 @@ export default function SongCard({ song }: SongCardProps) {
               rel="noopener noreferrer"
               className="text-spotify-green hover:underline text-sm flex items-center"
             >
-              <ExternalLink className="mr-1 h-4 w-4" />
+              <SiSpotify className="mr-1 h-4 w-4" />
               Listen on Spotify
             </a>
           </div>
