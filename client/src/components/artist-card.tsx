@@ -14,9 +14,9 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
         alt={`${artist.name} portrait`} 
         className="w-full h-64 object-cover" 
       />
-      <div className="p-6">
-        <h3 className="text-2xl font-bold mb-6">{artist.name}</h3>
-        <p className="text-muted mb-6">
+      <div className="p-8">
+        <h3 className="text-2xl font-bold mb-8">{artist.name}</h3>
+        <p className="text-muted text-base leading-relaxed mb-8 min-h-[120px]">
           {artist.bio}
         </p>
         <div className="flex space-x-4">
