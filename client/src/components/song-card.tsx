@@ -47,17 +47,18 @@ export default function SongCard({ song }: SongCardProps) {
               className="rounded-lg"
             />
           </div>
-          <div className="flex justify-center">
-            <a 
-              href={song.spotifyUrl} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center bg-spotify-green text-black font-semibold py-2 px-4 rounded-full hover:bg-green-400 transition-colors"
-            >
-              <SiSpotify className="mr-2 h-4 w-4" />
-              Listen on Spotify
-            </a>
-          </div>
+          <a 
+            href="https://open.spotify.com/album/3YbaCHZsKBWDEWLEx74ypN?si=1fmgukVZTVKvqMaTzkVO7w" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="block w-full aspect-square rounded-lg overflow-hidden hover:opacity-90 transition-opacity"
+          >
+            <img 
+              src={song.artworkUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400'} 
+              alt={`${song.title} Album Cover`} 
+              className="w-full h-full object-cover"
+            />
+          </a>
         </>
       ) : (
         <>
