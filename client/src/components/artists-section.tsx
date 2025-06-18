@@ -33,9 +33,9 @@ export default function ArtistsSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {isLoading ? (
-            Array.from({ length: 4 }).map((_, i) => (
+            Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="bg-dark-tertiary rounded-2xl overflow-hidden">
                 <Skeleton className="w-full h-64" />
                 <div className="p-6">
