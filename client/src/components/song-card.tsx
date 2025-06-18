@@ -61,26 +61,11 @@ export default function SongCard({ song }: SongCardProps) {
                 rel="noopener noreferrer"
                 className="block w-full aspect-square rounded-full overflow-hidden hover:opacity-90 transition-opacity group/record relative"
               >
-                <div className="relative w-full h-full">
-                  {/* Record background with grooves */}
-                  <div className="absolute inset-0 bg-black rounded-full">
-                    <div className="absolute inset-4 border border-gray-600 rounded-full opacity-30"></div>
-                    <div className="absolute inset-8 border border-gray-600 rounded-full opacity-20"></div>
-                    <div className="absolute inset-12 border border-gray-600 rounded-full opacity-10"></div>
-                  </div>
-                  
-                  {/* Album artwork in center */}
-                  <div className="absolute inset-1/4 rounded-full overflow-hidden">
-                    <img 
-                      src="/IMG_1148_1750235625689.jpeg" 
-                      alt={`${song.title} Album Cover`} 
-                      className="w-full h-full object-cover group-hover/record:animate-spin-record transition-transform duration-500"
-                    />
-                  </div>
-                  
-                  {/* Center hole */}
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-800 rounded-full border border-gray-600"></div>
-                </div>
+                <img 
+                  src="/IMG_1148_1750235625689.jpeg" 
+                  alt={`${song.title} Album Cover`} 
+                  className="w-full h-full object-cover group-hover/record:animate-spin-record transition-transform duration-500"
+                />
               </a>
             </div>
           )}
