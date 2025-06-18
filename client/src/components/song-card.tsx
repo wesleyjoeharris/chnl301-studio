@@ -38,7 +38,7 @@ export default function SongCard({ song }: SongCardProps) {
             <iframe
               width="100%"
               height="100%"
-              src={`https://www.youtube.com/embed/${youtubeVideoId}${isHovered ? '?autoplay=1' : ''}`}
+              src={`https://www.youtube.com/embed/${youtubeVideoId}?start=22${isHovered ? '&autoplay=1' : ''}`}
               title={`${song.title} - YouTube video`}
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -48,13 +48,13 @@ export default function SongCard({ song }: SongCardProps) {
             />
           </div>
           <a 
-            href="https://open.spotify.com/album/3YbaCHZsKBWDEWLEx74ypN?si=1fmgukVZTVKvqMaTzkVO7w" 
+            href={song.spotifyUrl} 
             target="_blank" 
             rel="noopener noreferrer"
             className="block w-full aspect-square rounded-lg overflow-hidden hover:opacity-90 transition-opacity"
           >
             <img 
-              src={song.artworkUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400'} 
+              src="/IMG_1148_1750235625689.jpeg" 
               alt={`${song.title} Album Cover`} 
               className="w-full h-full object-cover"
             />
