@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import SongCard from "@/components/song-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SiSpotify } from "react-icons/si";
 import type { Artist, Song } from "@shared/schema";
 
 export default function MusicSection() {
@@ -84,7 +85,7 @@ export default function MusicSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center w-full bg-spotify-green text-black font-semibold py-3 px-6 rounded-full hover:bg-green-400 transition-colors"
                 >
-                  <span className="mr-2">▶</span>
+                  <SiSpotify className="mr-2 text-lg" />
                   Listen on Spotify
                 </a>
               </div>
