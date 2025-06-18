@@ -38,7 +38,7 @@ export default function SongCard({ song }: SongCardProps) {
             <iframe
               width="100%"
               height="100%"
-              src={`https://www.youtube.com/embed/${youtubeVideoId}?start=22${isHovered ? '&autoplay=1' : ''}`}
+              src={`https://www.youtube.com/embed/${youtubeVideoId}?start=18${isHovered ? '&autoplay=1' : ''}`}
               title={`${song.title} - YouTube video`}
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
