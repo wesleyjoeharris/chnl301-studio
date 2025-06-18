@@ -112,7 +112,7 @@ export class MemStorage implements IStorage {
         duration: "3:42",
         spotifyUrl: "https://open.spotify.com/track/example1",
         artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
-        youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        youtubeUrl: "https://youtu.be/eUr5pWT3LPU"
       },
       {
         title: "Electric Dreams",
