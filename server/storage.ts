@@ -65,7 +65,7 @@ export class MemStorage implements IStorage {
       {
         name: "Ronnie Quest",
         role: "Producer / Vocalist",
-        bio: "\"For fans of experimental Hip-Hop and R&B, Ronnie Quest is the next stop of this wave, so hop on now or be sorry that you missed out later\" - Lyrical Lemonade",
+        bio: "\"For fans of experimental Hip-Hop and R&B, Ronnie Quest is the next stop of this wave, so hop on now or be sorry that you missed out later\" - Lyrical Lemonade. He manages to switch seamlessly between the late night vibes of Toronto, the tropical rhythms of Kingston, and bounce of Los Angeles to create a myriad of sonic offerings.",
         imageUrl: "/IMG_2979_1750199389614.PNG",
         instagramUrl: "https://www.instagram.com/ronniequest/",
         twitterUrl: "#",
