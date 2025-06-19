@@ -139,11 +139,11 @@ export class MemStorage implements IStorage {
         youtubeUrl: null
       },
       {
-        title: "Street Poetry",
+        title: "Natty Clxssic on SoundCloud",
         artistId: 3,
-        duration: "3:55",
-        spotifyUrl: "https://open.spotify.com/track/example5",
-        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
+        duration: "Profile",
+        spotifyUrl: "https://soundcloud.com/nathaniel-harris-875355843",
+        artworkUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
         youtubeUrl: null
       },
       {
