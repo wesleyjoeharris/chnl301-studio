@@ -81,7 +81,7 @@ export class MemStorage implements IStorage {
         soundcloudUrl: "#"
       },
       {
-        name: "Natty Clxssic",
+        name: "Tata Jojo",
         role: "Rapper / Beat Maker",
         bio: "Lyrical mastermind with a knack for creating infectious beats. His versatility spans multiple genres while maintaining his unique sound.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
@@ -139,7 +139,7 @@ export class MemStorage implements IStorage {
         youtubeUrl: null
       },
       {
-        title: "Natty Clxssic on SoundCloud",
+        title: "Tata Jojo on SoundCloud",
         artistId: 3,
         duration: "Profile",
         spotifyUrl: "https://soundcloud.com/nathaniel-harris-875355843",
