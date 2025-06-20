@@ -57,8 +57,8 @@ export default function MusicSection() {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Our Music</h2>
-          <p className="text-muted text-lg max-w-2xl mx-auto">
-            Explore our catalog of released tracks across all streaming platforms
+          <p className="text-muted text-lg max-w-2xl mx-auto font-monoton">
+            Collaborations along our path
           </p>
         </div>
 

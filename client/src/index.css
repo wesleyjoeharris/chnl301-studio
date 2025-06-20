@@ -66,6 +66,10 @@
     font-family: 'Inter', sans-serif;
   }
 
+  .font-monoton {
+    font-family: 'Monoton', cursive;
+  }
+
   html {
     scroll-behavior: smooth;
   }
