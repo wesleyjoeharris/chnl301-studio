@@ -23,6 +23,11 @@ function isYouTubeShort(url: string): boolean {
 }
 
 export default function SongCard({ song }: SongCardProps) {
+  // Hide "Coffee In The Hills" if it appears in wrong artist section
+  if (song.title === "Coffee In The Hills" && song.artistId !== 1) {
+    return <div className="w-full h-0"></div>;
+  }
+
   const [isHovered, setIsHovered] = useState(false);
   const { currentTrack, isPlaying, playTrack, pauseTrack } = useAudio();
   const youtubeVideoId = song.youtubeUrl ? getYouTubeVideoId(song.youtubeUrl) : null;
