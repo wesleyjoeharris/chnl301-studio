@@ -56,7 +56,16 @@ export class MemStorage implements IStorage {
     this.currentBeatId = 1;
     this.currentPlanId = 1;
     
+    // Clear any existing data and reinitialize
+    this.clearAll();
     this.initializeData();
+  }
+
+  private clearAll() {
+    this.artists.clear();
+    this.songs.clear();
+    this.beats.clear();
+    this.subscriptionPlans.clear();
   }
 
   private initializeData() {
