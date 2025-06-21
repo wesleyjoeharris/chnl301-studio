@@ -12,7 +12,8 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
       <img 
         src={artist.imageUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600'} 
         alt={`${artist.name} portrait`} 
-        className="w-full h-64 object-cover object-center"
+        className="w-full h-64 object-cover object-center" 
+        style={artist.name === "Isaiah Bradshaw" ? { objectPosition: "center 70%" } : {}}
       />
       <div className="p-8">
         <h3 className="text-2xl font-bold mb-8">{artist.name}</h3>
