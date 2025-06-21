@@ -39,6 +39,8 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
           {artist.soundcloudUrl && (
             <a 
               href={artist.soundcloudUrl} 
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted hover:text-spotify-green transition-colors"
               aria-label={`${artist.name} Spotify`}
             >

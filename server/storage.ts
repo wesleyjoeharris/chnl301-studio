@@ -69,7 +69,7 @@ export class MemStorage implements IStorage {
         imageUrl: "/IMG_2979_1750199389614.PNG",
         instagramUrl: "https://www.instagram.com/ronniequest/",
         twitterUrl: "#",
-        soundcloudUrl: "#"
+        soundcloudUrl: "https://open.spotify.com/artist/5MhvAwI8NgndVhni9PbYOb?si=Ru_qYaO8RO-jC3rzYjILvA"
       },
       {
         name: "Isaiah Bradshaw",
