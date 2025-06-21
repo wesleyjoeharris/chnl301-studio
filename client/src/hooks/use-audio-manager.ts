@@ -16,6 +16,7 @@ interface AudioManagerState {
 }
 
 export function useAudioManager() {
+  // Force clear any cached audio state
   const [state, setState] = useState<AudioManagerState>({
     currentTrack: null,
     isPlaying: false,
