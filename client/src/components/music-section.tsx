@@ -10,7 +10,7 @@ export default function MusicSection() {
   });
 
   const { data: songs, isLoading: songsLoading } = useQuery<Song[]>({
-    queryKey: ['/api/songs', Date.now()],
+    queryKey: ['/api/songs'],
   });
 
   const isLoading = artistsLoading || songsLoading;
@@ -93,11 +93,6 @@ export default function MusicSection() {
             const artistSongs = getSongsByArtist(artist.id);
             
             if (artistSongs.length === 0) return null;
-
-            // Debug logging for Isaiah Bradshaw
-            if (artist.name === "Isaiah Bradshaw") {
-              console.log("Isaiah Bradshaw songs:", artistSongs.map(s => ({ id: s.id, title: s.title, artistId: s.artistId })));
-            }
 
             return (
               <div key={artist.id} className="space-y-6">
