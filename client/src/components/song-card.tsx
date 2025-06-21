@@ -68,7 +68,7 @@ export default function SongCard({ song }: SongCardProps) {
               className={`${isShort ? 'w-full h-full rounded-xl' : 'rounded-lg'}`}
             />
           </div>
-          {!isShort && (
+          {!isShort && song.artistId === 1 && (
             <div className="p-4 pt-2">
               <a 
                 href={song.spotifyUrl} 
@@ -79,11 +79,27 @@ export default function SongCard({ song }: SongCardProps) {
                 <img 
                   src="/IMG_1148_1750235625689.jpeg" 
                   alt={`${song.title} Album Cover`} 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover hover:animate-spin-slow"
                 />
                 {/* Center hole */}
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-800 rounded-full border border-gray-600"></div>
               </a>
+            </div>
+          )}
+          
+          {!isShort && song.artistId === 2 && (
+            <div className="p-4 pt-2">
+              <div className="w-full aspect-square bg-gray-600 rounded-lg flex flex-col items-center justify-center text-center">
+                <h4 className="text-white font-semibold mb-2">{song.title}</h4>
+                <a 
+                  href="https://www.youtube.com/@CHNL301" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-red-500 hover:text-red-400 transition-colors text-sm"
+                >
+                  Watch on YouTube
+                </a>
+              </div>
             </div>
           )}
         </>
