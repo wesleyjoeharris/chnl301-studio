@@ -16,7 +16,17 @@ export default function MusicSection() {
   const isLoading = artistsLoading || songsLoading;
 
   const getSongsByArtist = (artistId: number) => {
-    return songs?.filter(song => song.artistId === artistId) || [];
+    const artistSongs = songs?.filter(song => song.artistId === artistId) || [];
+    
+    // For Isaiah Bradshaw (artistId: 2), exclude "Coffee In The Hills"
+    if (artistId === 2) {
+      console.log("Isaiah Bradshaw - Before filter:", artistSongs.map(s => s.title));
+      const filtered = artistSongs.filter(song => song.title !== "Coffee In The Hills");
+      console.log("Isaiah Bradshaw - After filter:", filtered.map(s => s.title));
+      return filtered;
+    }
+    
+    return artistSongs;
   };
 
   if (isLoading) {
