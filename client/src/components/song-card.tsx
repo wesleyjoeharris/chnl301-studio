@@ -94,15 +94,25 @@ export default function SongCard({ song }: SongCardProps) {
           <div className="flex items-center space-x-2">
             <Button
               size="sm"
-              className="bg-spotify-green text-black p-2 rounded-full hover:scale-110 transition-transform"
+              className={`p-2 rounded-full hover:scale-110 transition-all ${
+                isCurrentTrack 
+                  ? 'bg-amber-500 text-black' 
+                  : 'bg-spotify-green text-black'
+              }`}
               onClick={handlePlayToggle}
             >
-              {isPlaying ? (
+              {isCurrentlyPlaying ? (
                 <Pause className="h-4 w-4" />
               ) : (
                 <Play className="h-4 w-4" />
               )}
             </Button>
+            {isCurrentTrack && (
+              <div className="flex items-center text-xs text-amber-400">
+                <Volume2 className="h-3 w-3 mr-1" />
+                <span className="text-xs">Crossfade Ready</span>
+              </div>
+            )}
             <a 
               href={song.spotifyUrl} 
               target="_blank" 

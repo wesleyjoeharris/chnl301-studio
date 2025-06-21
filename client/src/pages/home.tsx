@@ -3,6 +3,7 @@ import HeroSection from "@/components/hero-section";
 import ArtistsSection from "@/components/artists-section";
 import MusicSection from "@/components/music-section";
 import BeatsSection from "@/components/beats-section";
+import AudioControls from "@/components/audio-controls";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         <BeatsSection />
       </main>
       <Footer />
+      <AudioControls />
     </div>
   );
 }
