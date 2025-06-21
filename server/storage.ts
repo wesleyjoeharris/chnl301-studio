@@ -123,18 +123,18 @@ export class MemStorage implements IStorage {
         youtubeUrl: null
       },
       {
-        title: "Soulful Nights",
+        title: "Cut Loose",
         artistId: 2,
-        duration: "0:60",
-        spotifyUrl: "https://open.spotify.com/track/example3",
+        duration: "3:15",
+        spotifyUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw",
         artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
         youtubeUrl: "https://youtube.com/shorts/C5vvv80Rn-k?si=bNWbXb9UVzub8Ueu"
       },
       {
-        title: "Echoes",
+        title: "40 Days and 40 Nights",
         artistId: 2,
-        duration: "4:03",
-        spotifyUrl: "https://open.spotify.com/track/example4",
+        duration: "Documentary",
+        spotifyUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw",
         artworkUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
         youtubeUrl: "https://youtu.be/f92yNmmvgUk?si=9DRfpReFQTQX-nDG"
       },
