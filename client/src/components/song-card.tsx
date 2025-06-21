@@ -23,9 +23,9 @@ function isYouTubeShort(url: string): boolean {
 }
 
 export default function SongCard({ song }: SongCardProps) {
-  // Hide "Coffee In The Hills" if it appears in wrong artist section
+  // Completely block "Coffee In The Hills" from displaying anywhere except Ronnie Quest's section
   if (song.title === "Coffee In The Hills" && song.artistId !== 1) {
-    return <div className="w-full h-0"></div>;
+    return null;
   }
 
   const [isHovered, setIsHovered] = useState(false);
@@ -79,7 +79,7 @@ export default function SongCard({ song }: SongCardProps) {
                 <img 
                   src="/IMG_1148_1750235625689.jpeg" 
                   alt={`${song.title} Album Cover`} 
-                  className="w-full h-full object-cover hover:animate-spin-slow"
+                  className="w-full h-full object-cover"
                 />
                 {/* Center hole */}
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-800 rounded-full border border-gray-600"></div>
