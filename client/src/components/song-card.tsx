@@ -92,7 +92,7 @@ export default function SongCard({ song }: SongCardProps) {
               <div className="w-full aspect-square bg-gray-600 rounded-lg flex flex-col items-center justify-center text-center">
                 <h4 className="text-white font-semibold mb-2">{song.title}</h4>
                 <a 
-                  href="https://www.youtube.com/@CHNL301" 
+                  href="https://youtu.be/f92yNmmvgUk?si=u4SdiO7tIQj4ZA78" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-red-500 hover:text-red-400 transition-colors text-sm"
