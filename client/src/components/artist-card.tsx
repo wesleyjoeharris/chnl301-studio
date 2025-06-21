@@ -27,6 +27,8 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
           {artist.instagramUrl && (
             <a 
               href={artist.instagramUrl} 
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted hover:text-white transition-colors"
               aria-label={`${artist.name} Instagram`}
             >
