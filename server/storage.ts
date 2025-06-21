@@ -75,7 +75,7 @@ export class MemStorage implements IStorage {
         name: "Isaiah Bradshaw",
         role: "Vocalist / Songwriter",
         bio: "Soulful vocalist with a gift for storytelling. Her emotional depth and technical prowess have captivated audiences worldwide.",
-        imageUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
+        imageUrl: "/DSC_2113_1750473766679.jpg",
         instagramUrl: "#",
         twitterUrl: "#",
         soundcloudUrl: "#"
