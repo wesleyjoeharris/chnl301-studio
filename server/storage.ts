@@ -145,7 +145,7 @@ export class MemStorage implements IStorage {
         duration: "Documentary",
         spotifyUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw",
         artworkUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
-        youtubeUrl: "https://youtu.be/f92yNmmvgUk?si=9DRfpReFQTQX-nDG"
+        youtubeUrl: "https://youtu.be/la4AV88zpLw?si=kt3AdqjVDjgpRMX3"
       },
       {
         title: "Natty Clxssic on SoundCloud",
