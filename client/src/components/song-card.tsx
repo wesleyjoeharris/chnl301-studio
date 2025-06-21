@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Play, Pause } from "lucide-react";
+import { Play, Pause, Volume2 } from "lucide-react";
 import { ExternalLink } from "lucide-react";
 import { SiSpotify } from "react-icons/si";
+import { useAudio } from "@/context/audio-context";
 import type { Song } from "@shared/schema";
 
 interface SongCardProps {
@@ -22,14 +23,23 @@ function isYouTubeShort(url: string): boolean {
 }
 
 export default function SongCard({ song }: SongCardProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const { currentTrack, isPlaying, playTrack, pauseTrack } = useAudio();
   const youtubeVideoId = song.youtubeUrl ? getYouTubeVideoId(song.youtubeUrl) : null;
   const isShort = song.youtubeUrl ? isYouTubeShort(song.youtubeUrl) : false;
+  const isCurrentTrack = currentTrack?.id === song.id;
+  const isCurrentlyPlaying = isCurrentTrack && isPlaying;
 
-  const handlePlayToggle = () => {
-    setIsPlaying(!isPlaying);
-    // In a real app, you would integrate with an audio player here
+  const handlePlayToggle = async () => {
+    if (isCurrentTrack) {
+      if (isPlaying) {
+        pauseTrack();
+      } else {
+        await playTrack(song);
+      }
+    } else {
+      await playTrack(song);
+    }
   };
 
   return (
