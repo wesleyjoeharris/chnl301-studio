@@ -101,6 +101,7 @@ Changelog:
 - June 17, 2025. Updated Ronnie Quest's profile with new photo and Lyrical Lemonade quote, linked YouTube to @CHNL301
 - June 18, 2025. Added Spotify playlist section under "Our Music" with centered layout, linked to official CHNL301 playlist
 - June 18, 2025. Changed artist layout to 3 columns, reverted bios to original versions, added YouTube video integration with hover-to-play functionality, renamed song to "Coffee In The Hills" with album cover integration
+- June 22, 2025. Added fourth artist "Colocho" with detailed multicultural bio, expanded to 4-column artist layout, updated Isaiah's bio with genre-blending artist description, replaced beats section with comprehensive About section highlighting collective's mission and values
 
 ## User Preferences
 

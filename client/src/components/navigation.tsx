@@ -52,10 +52,10 @@ export default function Navigation() {
               Music
             </button>
             <button 
-              onClick={() => scrollToSection('beats')}
+              onClick={() => scrollToSection('about-us')}
               className="text-blue-200 hover:text-spotify-green transition-colors"
             >
-              Beats
+              About
             </button>
           </div>
           
