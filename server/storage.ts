@@ -102,7 +102,7 @@ export class MemStorage implements IStorage {
         name: "Colocho",
         role: "Artist",
         bio: "'Colocho', a Guatemalan and South Sudanese American, hailing from Silver Spring, Maryland; a cultural epicenter a street away from Washington D.C. Taking inspiration from 'alabanzas', gospel music from Latin American, Jazz & Hip Hop from D.Cs chocolate city, and African diaspora music, such as dancehall, afrobeat, and reggaeton. The visionary collides these musical virtues to build cross cultural bridges throughout the capital region of  DC, Maryland, and Virginia. Making impact for next generation through his sonics, melodies & art, he wills this vision forward by creating dialogue on issues regarding classism, colorism, & culture, with the hopes of creating consensus in our shared human experience.",
-        imageUrl: "/attached_assets/IMG_1283_1751851934510.jpeg",
+        imageUrl: "/IMG_1283_1751851934510.jpeg",
         instagramUrl: "https://www.instagram.com/_colocho/",
         twitterUrl: "#",
         soundcloudUrl: "https://open.spotify.com/artist/2VeS7YVgy4AIxQakPwe9Ff"
