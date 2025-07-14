@@ -21,10 +21,7 @@ export default function MusicSection() {
     
     // For Isaiah Bradshaw (artistId: 2), exclude "Coffee In The Hills"
     if (artistId === 2) {
-      console.log("Isaiah Bradshaw - Before filter:", artistSongs.map(s => s.title));
-      const filtered = artistSongs.filter(song => song.title !== "Coffee In The Hills");
-      console.log("Isaiah Bradshaw - After filter:", filtered.map(s => s.title));
-      return filtered;
+      return artistSongs.filter(song => song.title !== "Coffee In The Hills");
     }
     
     return artistSongs;
