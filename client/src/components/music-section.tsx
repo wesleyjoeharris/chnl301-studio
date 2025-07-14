@@ -100,6 +100,7 @@ export default function MusicSection() {
           {(() => {
             const coffeeInTheHills = songs?.find(song => song.title === "Coffee In The Hills");
 
+            
             if (!coffeeInTheHills) return null;
             
             const artist = artists?.find(a => a.id === coffeeInTheHills.artistId);
@@ -131,11 +132,13 @@ export default function MusicSection() {
             );
           })()}
 
-          {/* Integrated Video & Music Grid */}
+          {/* Integrated Video & Music Grid - All songs EXCEPT Coffee In The Hills */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {songs?.filter(song => song.id !== 1 && song.title !== "Coffee In The Hills").map((song) => {
+            {songs?.filter(song => song.id !== 1).map((song) => {
               const artist = artists?.find(a => a.id === song.artistId);
               const isShort = song.youtubeUrl?.includes('/shorts/');
+              
+
               
               return (
                 <div key={song.id} className={`${isShort ? 'md:col-span-1 lg:col-span-1' : ''}`}>
