@@ -32,34 +32,34 @@ export default function Navigation() {
             chnl301
           </div>
           
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex space-x-10">
             <button 
               onClick={() => scrollToSection('home')}
-              className="text-blue-200 hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
             >
               Home
             </button>
             <button 
               onClick={() => scrollToSection('about')}
-              className="text-blue-200 hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
             >
               Artists
             </button>
             <button 
               onClick={() => scrollToSection('music')}
-              className="text-blue-200 hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
             >
               Music
             </button>
             <button 
               onClick={() => scrollToSection('events')}
-              className="text-blue-200 hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
             >
               Events
             </button>
             <button 
               onClick={() => scrollToSection('about-us')}
-              className="text-blue-200 hover:text-spotify-green transition-colors"
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
             >
               About
             </button>
