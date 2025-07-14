@@ -135,40 +135,34 @@ export default function MusicSection() {
 
           {/* Integrated Video & Music Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(() => {
-              // Collect all songs from all artists, but exclude Coffee In The Hills
-              const allSongs = artists?.flatMap(artist => getSongsByArtist(artist.id)) || [];
-              const filteredSongs = allSongs.filter(song => song.title !== "Coffee In The Hills");
+            {songs?.filter(song => song.title !== "Coffee In The Hills").map((song) => {
+              const artist = artists?.find(a => a.id === song.artistId);
+              const isShort = song.youtubeUrl?.includes('/shorts/');
               
-              return filteredSongs.map((song) => {
-                const artist = artists?.find(a => a.id === song.artistId);
-                const isShort = song.youtubeUrl?.includes('/shorts/');
-                
-                return (
-                  <div key={song.id} className={`${isShort ? 'md:col-span-1 lg:col-span-1' : ''}`}>
-                    <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group">
-                      <SongCard song={song} />
-                      {/* Artist Attribution */}
-                      {artist && (
-                        <div className="p-4 pt-2 border-t border-dark-tertiary">
-                          <p className="text-sm text-muted">
-                            by{' '}
-                            <a 
-                              href={artist.soundcloudUrl || '#'} 
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-spotify-green hover:underline"
-                            >
-                              {artist.name}
-                            </a>
-                          </p>
-                        </div>
-                      )}
-                    </div>
+              return (
+                <div key={song.id} className={`${isShort ? 'md:col-span-1 lg:col-span-1' : ''}`}>
+                  <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group">
+                    <SongCard song={song} />
+                    {/* Artist Attribution */}
+                    {artist && (
+                      <div className="p-4 pt-2 border-t border-dark-tertiary">
+                        <p className="text-sm text-muted">
+                          by{' '}
+                          <a 
+                            href={artist.soundcloudUrl || '#'} 
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-spotify-green hover:underline"
+                          >
+                            {artist.name}
+                          </a>
+                        </p>
+                      </div>
+                    )}
                   </div>
-                );
-              });
-            })()}
+                </div>
+              );
+            })}
           </div>
 
           {/* Artist Spotify Profiles */}

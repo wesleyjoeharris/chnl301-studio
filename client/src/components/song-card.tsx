@@ -23,10 +23,7 @@ function isYouTubeShort(url: string): boolean {
 }
 
 export default function SongCard({ song }: SongCardProps) {
-  // Completely block "Coffee In The Hills" from displaying anywhere except Ronnie Quest's section
-  if (song.title === "Coffee In The Hills" && song.artistId !== 1) {
-    return null;
-  }
+
 
   const [isHovered, setIsHovered] = useState(false);
   const { currentTrack, isPlaying, playTrack, pauseTrack } = useAudio();
