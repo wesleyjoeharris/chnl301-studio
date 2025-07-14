@@ -77,12 +77,18 @@ export default function MusicSection() {
           <div className="text-center">
             <div className="bg-dark-secondary rounded-xl p-8 max-w-4xl mx-auto">
               <div className="flex flex-col lg:flex-row items-center gap-8">
-                <div className="w-64 h-64 rounded-lg overflow-hidden flex-shrink-0">
-                  <img 
-                    src="/Screen Shot 2025-06-18 at 12.03.16 AM_1750230242680.png" 
-                    alt="CHNL301 N Friends Playlist Cover" 
-                    className="w-full h-full object-cover"
-                  />
+                <div className="w-64 h-64 flex-shrink-0">
+                  <div className="w-full h-full grid grid-cols-4 gap-1 rounded-lg overflow-hidden">
+                    {Array.from({ length: 8 }).map((_, index) => (
+                      <div key={index} className="aspect-square overflow-hidden">
+                        <img 
+                          src="/Screen Shot 2025-06-18 at 12.03.16 AM_1750230242680.png" 
+                          alt={`CHNL301 N Friends Playlist Cover ${index + 1}`} 
+                          className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
                 <div className="flex-1 text-center lg:text-left">
                   <h4 className="font-bold text-3xl mb-6">CHNL301 N Friends</h4>
