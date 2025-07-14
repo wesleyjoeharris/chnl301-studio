@@ -74,15 +74,23 @@ export default function SongCard({ song }: SongCardProps) {
                 href={song.spotifyUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="block w-full aspect-square rounded-full overflow-hidden hover:opacity-90 transition-opacity group relative"
+                className="block w-full aspect-square hover:opacity-90 transition-opacity group relative"
               >
-                <img 
-                  src="/IMG_1148_1750235625689.jpeg" 
-                  alt={`${song.title} Album Cover`} 
-                  className="w-full h-full object-cover hover:animate-spin-slow"
-                />
-                {/* Center hole */}
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-800 rounded-full border border-gray-600"></div>
+                <div className="w-full h-full grid grid-cols-4 gap-1 rounded-lg overflow-hidden">
+                  {Array.from({ length: 8 }).map((_, index) => (
+                    <div key={index} className="aspect-square overflow-hidden">
+                      <img 
+                        src="/IMG_1148_1750235625689.jpeg" 
+                        alt={`${song.title} Album Cover ${index + 1}`} 
+                        className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                      />
+                    </div>
+                  ))}
+                </div>
+                {/* Center Spotify logo overlay */}
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-spotify-green rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <SiSpotify className="text-black text-sm" />
+                </div>
               </a>
             </div>
           )}
