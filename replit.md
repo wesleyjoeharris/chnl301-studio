@@ -103,6 +103,7 @@ Changelog:
 - June 18, 2025. Changed artist layout to 3 columns, reverted bios to original versions, added YouTube video integration with hover-to-play functionality, renamed song to "Coffee In The Hills" with album cover integration
 - June 22, 2025. Added fourth artist "Colocho" with detailed multicultural bio, expanded to 4-column artist layout, updated Isaiah's bio with genre-blending artist description, replaced beats section with comprehensive About section highlighting collective's mission and values
 - January 15, 2026. Added Event Recap section with 4 video spaces for showcasing performances, studio sessions, and community events with hover effects and video thumbnails
+- January 15, 2026. Restructured Artists section to magazine-style layout inspired by Salt Lick Incubator's design - horizontal layout with image on left, bio on right, artist names linked to Spotify, integrated Instagram handles
 
 ## User Preferences
 

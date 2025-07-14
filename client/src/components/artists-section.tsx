@@ -33,19 +33,20 @@ export default function ArtistsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="max-w-6xl mx-auto">
           {isLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="bg-dark-tertiary rounded-2xl overflow-hidden">
-                <Skeleton className="w-full h-64" />
-                <div className="p-6">
-                  <Skeleton className="h-6 w-3/4 mb-2" />
-                  <Skeleton className="h-4 w-1/2 mb-4" />
-                  <Skeleton className="h-16 w-full mb-6" />
-                  <div className="flex space-x-4">
-                    <Skeleton className="h-6 w-6" />
-                    <Skeleton className="h-6 w-6" />
-                    <Skeleton className="h-6 w-6" />
+              <div key={i} className="flex flex-col lg:flex-row gap-8 mb-16 last:mb-0">
+                <div className="lg:w-1/3 flex-shrink-0">
+                  <Skeleton className="w-full aspect-square rounded-lg" />
+                </div>
+                <div className="lg:w-2/3">
+                  <Skeleton className="h-8 w-48 mb-6" />
+                  <Skeleton className="h-4 w-full mb-4" />
+                  <Skeleton className="h-4 w-3/4 mb-4" />
+                  <Skeleton className="h-4 w-5/6 mb-8" />
+                  <div className="space-y-2">
+                    <Skeleton className="h-6 w-32" />
                   </div>
                 </div>
               </div>
