@@ -51,6 +51,13 @@ export default {
           "4": "var(--chart-4)",
           "5": "var(--chart-5)",
         },
+        // Custom music theme colors
+        "spotify-green": "var(--spotify-green)",
+        "accent-orange": "var(--accent-orange)",
+        "dark-primary": "var(--dark-primary)",
+        "dark-secondary": "var(--dark-secondary)",
+        "dark-tertiary": "var(--dark-tertiary)",
+        "text-muted": "var(--text-muted)",
         sidebar: {
           DEFAULT: "var(--sidebar-background)",
           foreground: "var(--sidebar-foreground)",

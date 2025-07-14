@@ -90,7 +90,7 @@ export default function EventRecapSection() {
                 
                 {/* Play button overlay */}
                 <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <button className="bg-spotify-green text-white rounded-full p-4 hover:bg-green-600 transition-colors duration-200">
+                  <button className="bg-spotify-green text-black rounded-full p-4 hover:bg-yellow-300 transition-colors duration-200">
                     <Play className="h-8 w-8" />
                   </button>
                 </div>

@@ -22,7 +22,7 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
 
       {/* Artist Info */}
       <div className="lg:w-2/3 transition-all duration-300 ease-out group-hover:transform group-hover:translate-x-2">
-        <h3 className="text-3xl font-bold mb-6 transition-all duration-300 ease-out group-hover:text-green-400 group-hover:transform group-hover:scale-105 origin-left">
+        <h3 className="text-3xl font-bold mb-6 transition-all duration-300 ease-out group-hover:text-spotify-green group-hover:transform group-hover:scale-105 origin-left">
           {artist.soundcloudUrl ? (
             <a 
               href={artist.soundcloudUrl} 
@@ -52,7 +52,7 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
               href={artist.instagramUrl} 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-spotify-green hover:underline flex items-center transition-all duration-300 ease-out hover:transform hover:translate-x-1 hover:text-green-400 hover:drop-shadow-lg hover:drop-shadow-spotify-green/50 group-hover:transform group-hover:scale-105 w-fit"
+              className="text-spotify-green hover:underline flex items-center transition-all duration-300 ease-out hover:transform hover:translate-x-1 hover:text-spotify-green hover:drop-shadow-lg hover:drop-shadow-spotify-green/50 group-hover:transform group-hover:scale-105 w-fit"
             >
               <Instagram className="mr-2 text-lg transition-all duration-300 ease-out hover:scale-110 hover:rotate-12" />
               @{artist.instagramUrl.split('/').pop()?.replace(/\?.*/, '') || 'instagram'}

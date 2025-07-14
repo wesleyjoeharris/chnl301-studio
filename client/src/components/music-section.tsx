@@ -87,7 +87,7 @@ export default function MusicSection() {
                   href="https://open.spotify.com/playlist/63aYBfvsPFZ7IuubPvgY8J" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-full bg-spotify-green text-black font-semibold py-3 px-6 rounded-full hover:bg-green-400 transition-colors"
+                  className="inline-flex items-center justify-center w-full bg-spotify-green text-black font-semibold py-3 px-6 rounded-full hover:bg-yellow-300 transition-colors"
                 >
                   <SiSpotify className="mr-2 text-lg" />
                   Listen on Spotify
@@ -181,7 +181,7 @@ export default function MusicSection() {
                       href={artist.soundcloudUrl} 
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-spotify-green hover:text-green-400 transition-colors"
+                      className="text-spotify-green hover:text-spotify-green transition-colors"
                     >
                       <SiSpotify className="text-xl" />
                     </a>
