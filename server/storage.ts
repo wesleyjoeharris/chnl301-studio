@@ -125,14 +125,6 @@ export class MemStorage implements IStorage {
     // Initialize default songs
     const defaultSongs: InsertSong[] = [
       {
-        title: "Coffee In The Hills",
-        artistId: 1,
-        duration: "3:42",
-        spotifyUrl: "https://open.spotify.com/track/5Q8djOrD4GZH0krZSHcKaJ?si=N9ZKv6pwRBmDkpk4y0qkiw",
-        artworkUrl: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-        youtubeUrl: "https://youtu.be/eUr5pWT3LPU"
-      },
-      {
         title: "Ronnie Quest - New Music Video",
         artistId: 1,
         duration: "3:45",
