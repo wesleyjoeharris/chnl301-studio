@@ -133,12 +133,12 @@ export class MemStorage implements IStorage {
         youtubeUrl: "https://youtu.be/eUr5pWT3LPU"
       },
       {
-        title: "Ronnie Quest on Spotify",
+        title: "Ronnie Quest - New Music Video",
         artistId: 1,
-        duration: "Profile",
-        spotifyUrl: "https://open.spotify.com/artist/5MhvAwI8NgndVhni9PbYOb",
-        artworkUrl: "/IMG_2979_1750199389614.PNG",
-        youtubeUrl: null
+        duration: "3:45",
+        spotifyUrl: null,
+        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+        youtubeUrl: "https://www.youtube.com/watch?v=w65xitpKUjk"
       },
       {
         title: "Cut Loose",
