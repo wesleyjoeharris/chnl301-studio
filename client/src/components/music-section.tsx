@@ -99,13 +99,48 @@ export default function MusicSection() {
             </div>
           </div>
 
+          {/* Coffee In The Hills - Original Position */}
+          {(() => {
+            const coffeeInTheHills = songs?.find(song => song.title === "Coffee In The Hills");
+            if (!coffeeInTheHills) return null;
+            
+            const artist = artists?.find(a => a.id === coffeeInTheHills.artistId);
+            
+            return (
+              <div className="flex justify-center">
+                <div className="max-w-md w-full">
+                  <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group">
+                    <SongCard song={coffeeInTheHills} />
+                    {/* Artist Attribution */}
+                    {artist && (
+                      <div className="p-4 pt-2 border-t border-dark-tertiary">
+                        <p className="text-sm text-muted">
+                          by{' '}
+                          <a 
+                            href={artist.soundcloudUrl || '#'} 
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-spotify-green hover:underline"
+                          >
+                            {artist.name}
+                          </a>
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
           {/* Integrated Video & Music Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {(() => {
-              // Collect all songs from all artists
+              // Collect all songs from all artists, but exclude Coffee In The Hills
               const allSongs = artists?.flatMap(artist => getSongsByArtist(artist.id)) || [];
+              const filteredSongs = allSongs.filter(song => song.title !== "Coffee In The Hills");
               
-              return allSongs.map((song) => {
+              return filteredSongs.map((song) => {
                 const artist = artists?.find(a => a.id === song.artistId);
                 const isShort = song.youtubeUrl?.includes('/shorts/');
                 
