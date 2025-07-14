@@ -65,10 +65,10 @@ export default function SongCard({ song }: SongCardProps) {
               className={`${isShort ? 'w-full h-full rounded-xl' : 'rounded-lg'}`}
             />
           </div>
-          {!isShort && song.artistId === 1 && (
+          {!isShort && song.title === "Coffee In The Hills" && youtubeVideoId && (
             <div className="p-4 pt-2">
               <a 
-                href={song.spotifyUrl} 
+                href={song.youtubeUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="block w-full aspect-square rounded-full overflow-hidden hover:opacity-90 transition-opacity group relative"
@@ -76,10 +76,10 @@ export default function SongCard({ song }: SongCardProps) {
                 <img 
                   src="/IMG_1148_1750235625689.jpeg" 
                   alt={`${song.title} Album Cover`} 
-                  className="w-full h-full object-cover hover:animate-spin-slow"
+                  className="w-full h-full object-cover hover:animate-spin-slow transition-transform duration-300"
                 />
                 {/* Center hole */}
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-800 rounded-full border border-gray-600"></div>
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-gray-800 rounded-full border border-gray-600"></div>
               </a>
             </div>
           )}
