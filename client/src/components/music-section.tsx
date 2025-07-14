@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import SongCard from "@/components/song-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SiSpotify } from "react-icons/si";
+import { Instagram } from "lucide-react";
 import type { Artist, Song } from "@shared/schema";
 
 export default function MusicSection() {
@@ -72,7 +73,7 @@ export default function MusicSection() {
           </p>
         </div>
 
-        <div className="space-y-16">
+        <div className="space-y-12">
           {/* Spotify Playlist Section */}
           <div className="text-center">
             <div className="flex justify-center">
@@ -98,29 +99,81 @@ export default function MusicSection() {
             </div>
           </div>
 
-          {/* Artist Releases */}
-          {artists?.map((artist) => {
-            const artistSongs = getSongsByArtist(artist.id);
-            
-            if (artistSongs.length === 0) return null;
-
-
-
-            return (
-              <div key={artist.id} className="space-y-6">
-                <h3 className="text-2xl font-bold text-spotify-green">
-                  {artist.name} - Releases
-                </h3>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {artistSongs.map((song) => (
-                    <div key={song.id} className={`${song.youtubeUrl?.includes('/shorts/') ? 'aspect-[9/16] min-h-[500px]' : ''}`}>
+          {/* Integrated Video & Music Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(() => {
+              // Collect all songs from all artists
+              const allSongs = artists?.flatMap(artist => getSongsByArtist(artist.id)) || [];
+              
+              return allSongs.map((song) => {
+                const artist = artists?.find(a => a.id === song.artistId);
+                const isShort = song.youtubeUrl?.includes('/shorts/');
+                
+                return (
+                  <div key={song.id} className={`${isShort ? 'md:col-span-1 lg:col-span-1' : ''}`}>
+                    <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group">
                       <SongCard song={song} />
+                      {/* Artist Attribution */}
+                      {artist && (
+                        <div className="p-4 pt-2 border-t border-dark-tertiary">
+                          <p className="text-sm text-muted">
+                            by{' '}
+                            <a 
+                              href={artist.soundcloudUrl || '#'} 
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-spotify-green hover:underline"
+                            >
+                              {artist.name}
+                            </a>
+                          </p>
+                        </div>
+                      )}
                     </div>
-                  ))}
+                  </div>
+                );
+              });
+            })()}
+          </div>
+
+          {/* Artist Spotify Profiles */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {artists?.map((artist) => (
+              <div key={artist.id} className="bg-dark-secondary rounded-xl p-6 text-center">
+                <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden">
+                  <img 
+                    src={artist.imageUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200'} 
+                    alt={`${artist.name} profile`} 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h4 className="font-bold text-lg mb-2">{artist.name}</h4>
+                <p className="text-muted text-sm mb-4">{artist.role}</p>
+                <div className="flex justify-center space-x-4">
+                  {artist.soundcloudUrl && (
+                    <a 
+                      href={artist.soundcloudUrl} 
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-spotify-green hover:text-green-400 transition-colors"
+                    >
+                      <SiSpotify className="text-xl" />
+                    </a>
+                  )}
+                  {artist.instagramUrl && (
+                    <a 
+                      href={artist.instagramUrl} 
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted hover:text-white transition-colors"
+                    >
+                      <Instagram className="text-xl" />
+                    </a>
+                  )}
                 </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
