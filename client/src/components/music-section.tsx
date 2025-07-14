@@ -75,25 +75,28 @@ export default function MusicSection() {
         <div className="space-y-16">
           {/* Spotify Playlist Section */}
           <div className="text-center">
-            <div className="flex justify-center">
-              <div className="bg-dark-secondary rounded-xl p-6 max-w-md w-full">
-                <div className="w-full aspect-square rounded-lg mb-6 overflow-hidden">
+            <div className="bg-dark-secondary rounded-xl p-8 max-w-4xl mx-auto">
+              <div className="flex flex-col lg:flex-row items-center gap-8">
+                <div className="w-64 h-64 rounded-lg overflow-hidden flex-shrink-0">
                   <img 
                     src="/Screen Shot 2025-06-18 at 12.03.16 AM_1750230242680.png" 
                     alt="CHNL301 N Friends Playlist Cover" 
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <h4 className="font-bold text-xl mb-4">CHNL301 N Friends</h4>
-                <a 
-                  href="https://open.spotify.com/playlist/63aYBfvsPFZ7IuubPvgY8J" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-full bg-spotify-green text-black font-semibold py-3 px-6 rounded-full hover:bg-green-400 transition-colors"
-                >
-                  <SiSpotify className="mr-2 text-lg" />
-                  Listen on Spotify
-                </a>
+                <div className="flex-1 text-center lg:text-left">
+                  <h4 className="font-bold text-3xl mb-6">CHNL301 N Friends</h4>
+                  <p className="text-muted text-lg mb-8">Our curated playlist featuring the collective's favorite tracks and collaborations</p>
+                  <a 
+                    href="https://open.spotify.com/playlist/63aYBfvsPFZ7IuubPvgY8J" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center bg-spotify-green text-black font-semibold py-4 px-8 rounded-full hover:bg-green-400 transition-colors text-lg"
+                  >
+                    <SiSpotify className="mr-3 text-xl" />
+                    Listen on Spotify
+                  </a>
+                </div>
               </div>
             </div>
           </div>
