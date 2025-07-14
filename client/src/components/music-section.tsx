@@ -99,6 +99,7 @@ export default function MusicSection() {
           {/* Coffee In The Hills - Original Position */}
           {(() => {
             const coffeeInTheHills = songs?.find(song => song.title === "Coffee In The Hills");
+
             if (!coffeeInTheHills) return null;
             
             const artist = artists?.find(a => a.id === coffeeInTheHills.artistId);
@@ -132,7 +133,7 @@ export default function MusicSection() {
 
           {/* Integrated Video & Music Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {songs?.filter(song => song.title !== "Coffee In The Hills").map((song) => {
+            {songs?.filter(song => song.id !== 1 && song.title !== "Coffee In The Hills").map((song) => {
               const artist = artists?.find(a => a.id === song.artistId);
               const isShort = song.youtubeUrl?.includes('/shorts/');
               
