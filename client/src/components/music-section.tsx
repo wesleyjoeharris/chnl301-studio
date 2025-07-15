@@ -106,10 +106,11 @@ export default function MusicSection() {
           </div>
 
           {/* Spotify Playlists Section */}
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <h3 className="text-3xl font-bold mb-12 text-center">Spotify Playlists</h3>
-            <div className="flex justify-center">
-              <div className="bg-dark-secondary rounded-xl p-8 max-w-md w-full hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 justify-center">
+              {/* CHNL301 N Friends Playlist */}
+              <div className="bg-dark-secondary rounded-xl p-8 w-full hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
                 <div className="w-full aspect-square rounded-lg mb-6 overflow-hidden">
                   <img 
                     src="/Screen Shot 2025-06-18 at 12.03.16 AM_1750230242680.png" 
@@ -128,6 +129,37 @@ export default function MusicSection() {
                   Listen on Spotify
                 </a>
               </div>
+
+              {/* Natty Clxssic Playlist */}
+              {(() => {
+                const nattyPlaylist = songs?.find(song => song.title === "Natty Clxssic Spotify Playlist");
+                const nattyArtist = artists?.find(a => a.id === nattyPlaylist?.artistId);
+                
+                if (!nattyPlaylist || !nattyArtist) return null;
+                
+                return (
+                  <div className="bg-dark-secondary rounded-xl p-8 w-full hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                    <div className="w-full aspect-square rounded-lg mb-6 overflow-hidden">
+                      <img 
+                        src={nattyPlaylist.artworkUrl || 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400'} 
+                        alt="Natty Clxssic Playlist Cover" 
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <h4 className="font-bold text-xl mb-4">{nattyArtist.name}</h4>
+                    <p className="text-sm text-muted mb-4">Personal Playlist</p>
+                    <a 
+                      href={nattyPlaylist.spotifyUrl || '#'} 
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center w-full bg-spotify-green text-black font-semibold py-3 px-6 rounded-full hover:bg-yellow-300 transition-colors"
+                    >
+                      <SiSpotify className="mr-2 text-lg" />
+                      Listen on Spotify
+                    </a>
+                  </div>
+                );
+              })()}
             </div>
           </div>
 
