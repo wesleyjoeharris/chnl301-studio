@@ -85,7 +85,7 @@ export class MemStorage implements IStorage {
         role: "Vocalist / Songwriter",
         bio: "Isaiah Bradshaw is a genre-blending artist whose smooth flows and raw lyricism are matched by a deep musicality shaped across generations. With a sound rooted in 90s and 2000s Hip-Hop and R&B, infused with the warmth of jazz and soul, Isaiah creates music that feels both nostalgic and refreshingly modern. Raised in the San Fernando Valley, his earliest influences came from the records played around the house, from his parents' hip-hop favorites to the timeless classics introduced by his grandparents. While he's also a skilled producer known for his signature sample chops, Isaiah's true foundation lies in storytelling and self-expression. Driven by a lifelong need to create, he crafts songs that resonate across eras, cultures, and emotions.",
         imageUrl: "/DSC_2113 2_1750474127673.JPG",
-        instagramUrl: "https://www.instagram.com/isaiahbradshaw42/?hl=en",
+        instagramUrl: "https://www.instagram.com/isaiahbradshaw42/",
         twitterUrl: "#",
         soundcloudUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw?si=_rr6qIifQfKorwsrKL6u9A"
       },
