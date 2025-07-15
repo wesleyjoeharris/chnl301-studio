@@ -148,6 +148,14 @@ export class MemStorage implements IStorage {
         artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
         youtubeUrl: "https://youtube.com/shorts/C5vvv80Rn-k?si=bNWbXb9UVzub8Ueu"
       },
+      {
+        title: "Isaiah Bradshaw - New Music Video",
+        artistId: 2,
+        duration: "4:12",
+        spotifyUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw",
+        artworkUrl: "https://img.youtube.com/vi/la4AV88zpLw/maxresdefault.jpg",
+        youtubeUrl: "https://www.youtube.com/watch?v=la4AV88zpLw&list=RDla4AV88zpLw&start_radio=1&ab_channel=IsaiahBradshaw"
+      },
 
       {
         title: "Natty Clxssic Spotify Playlist",
