@@ -55,7 +55,7 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
               className="text-spotify-green hover:underline flex items-center transition-all duration-300 ease-out hover:transform hover:translate-x-1 hover:text-spotify-green hover:drop-shadow-lg hover:drop-shadow-spotify-green/50 group-hover:transform group-hover:scale-105 w-fit"
             >
               <Instagram className="mr-2 text-lg transition-all duration-300 ease-out hover:scale-110 hover:rotate-12" />
-              @{artist.instagramUrl.split('/').pop()?.replace(/\?.*/, '') || 'instagram'}
+              {artist.instagramHandle || `@${artist.instagramUrl?.split('/').pop()?.replace(/\?.*/, '') || 'instagram'}`}
             </a>
           )}
         </div>

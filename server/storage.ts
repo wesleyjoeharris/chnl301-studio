@@ -77,6 +77,7 @@ export class MemStorage implements IStorage {
         bio: "\"For fans of experimental Hip-Hop and R&B, Ronnie Quest is the next stop of this wave, so hop on now or be sorry that you missed out later\" - Lyrical Lemonade\n\n\"He manages to switch seamlessly between the late night vibes of Toronto, the tropical rhythms of Kingston, and bounce of Los Angeles to create a myriad of sonic offerings.\"",
         imageUrl: "/IMG_2979_1750199389614.PNG",
         instagramUrl: "https://www.instagram.com/ronniequest/",
+        instagramHandle: "@ronniequest",
         twitterUrl: "#",
         soundcloudUrl: "https://open.spotify.com/artist/5MhvAwI8NgndVhni9PbYOb?si=Ru_qYaO8RO-jC3rzYjILvA"
       },
@@ -86,6 +87,7 @@ export class MemStorage implements IStorage {
         bio: "Isaiah Bradshaw is a genre-blending artist whose smooth flows and raw lyricism are matched by a deep musicality shaped across generations. With a sound rooted in 90s and 2000s Hip-Hop and R&B, infused with the warmth of jazz and soul, Isaiah creates music that feels both nostalgic and refreshingly modern. Raised in the San Fernando Valley, his earliest influences came from the records played around the house, from his parents' hip-hop favorites to the timeless classics introduced by his grandparents. While he's also a skilled producer known for his signature sample chops, Isaiah's true foundation lies in storytelling and self-expression. Driven by a lifelong need to create, he crafts songs that resonate across eras, cultures, and emotions.",
         imageUrl: "/DSC_2113 2_1750474127673.JPG",
         instagramUrl: "https://www.instagram.com/isaiahbradshaw42/",
+        instagramHandle: "@isaiahbradshaw42",
         twitterUrl: "#",
         soundcloudUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw?si=_rr6qIifQfKorwsrKL6u9A"
       },
@@ -95,6 +97,7 @@ export class MemStorage implements IStorage {
         bio: "Lyrical mastermind with a knack for creating infectious beats. His versatility spans multiple genres while maintaining his unique sound.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
         instagramUrl: "https://www.instagram.com/nathanielharrismusic/",
+        instagramHandle: "@nathanielharrismusic",
         twitterUrl: "#",
         soundcloudUrl: "#"
       },
@@ -104,6 +107,7 @@ export class MemStorage implements IStorage {
         bio: "'Colocho', a Guatemalan and South Sudanese American, hailing from Silver Spring, Maryland; a cultural epicenter a street away from Washington D.C. Taking inspiration from 'alabanzas', gospel music from Latin American, Jazz & Hip Hop from D.Cs chocolate city, and African diaspora music, such as dancehall, afrobeat, and reggaeton. The visionary collides these musical virtues to build cross cultural bridges throughout the capital region of  DC, Maryland, and Virginia. Making impact for next generation through his sonics, melodies & art, he wills this vision forward by creating dialogue on issues regarding classism, colorism, & culture, with the hopes of creating consensus in our shared human experience.",
         imageUrl: "/IMG_1283_1751851934510.jpeg",
         instagramUrl: "https://www.instagram.com/_colocho/",
+        instagramHandle: "@_colocho",
         twitterUrl: "#",
         soundcloudUrl: "https://open.spotify.com/artist/2VeS7YVgy4AIxQakPwe9Ff"
       }
@@ -116,6 +120,7 @@ export class MemStorage implements IStorage {
         id,
         imageUrl: artist.imageUrl || null,
         instagramUrl: artist.instagramUrl || null,
+        instagramHandle: artist.instagramHandle || null,
         twitterUrl: artist.twitterUrl || null,
         soundcloudUrl: artist.soundcloudUrl || null
       };

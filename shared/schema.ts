@@ -9,6 +9,7 @@ export const artists = pgTable("artists", {
   bio: text("bio").notNull(),
   imageUrl: text("image_url"),
   instagramUrl: text("instagram_url"),
+  instagramHandle: text("instagram_handle"),
   twitterUrl: text("twitter_url"),
   soundcloudUrl: text("soundcloud_url"),
 });
