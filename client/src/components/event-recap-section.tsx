@@ -15,12 +15,12 @@ interface EventVideo {
 const eventVideos: EventVideo[] = [
   {
     id: 1,
-    title: "The Third Place Documentary",
+    title: "Isaiah Bradshaw: 40 Days & 40 Nights (Documentary)",
     date: "2024-03-15",
     location: "Documentary",
     thumbnailUrl: "https://img.youtube.com/vi/f92yNmmvgUk/maxresdefault.jpg",
     videoUrl: "https://www.youtube.com/watch?v=f92yNmmvgUk&ab_channel=TheThirdPlace",
-    description: "Documentary exploring the cultural impact and artistic journey of the collective"
+    description: "Documentary exploring the artistic journey of Isaiah Bradshaw as he drops his first ever EP and does his first show with a live band"
   },
   {
     id: 2,
