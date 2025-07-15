@@ -70,11 +70,46 @@ export default function MusicSection() {
           </p>
         </div>
 
-        <div className="space-y-20">
-          {/* Spotify Playlist Section */}
-          <div className="text-center">
+        <div className="space-y-24">
+          {/* YouTube Videos Section */}
+          <div className="max-w-6xl mx-auto">
+            <h3 className="text-3xl font-bold mb-12 text-center">Latest Videos</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {songs?.filter(song => song.youtubeUrl).map((song) => {
+                const artist = artists?.find(a => a.id === song.artistId);
+                
+                return (
+                  <div key={song.id} className="group">
+                    <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                      <SongCard song={song} />
+                      {/* Artist Attribution */}
+                      {artist && (
+                        <div className="p-6 pt-4 border-t border-dark-tertiary">
+                          <p className="text-sm text-muted">
+                            by{' '}
+                            <a 
+                              href={artist.soundcloudUrl || '#'} 
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-spotify-green hover:underline font-medium"
+                            >
+                              {artist.name}
+                            </a>
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Spotify Playlists Section */}
+          <div className="max-w-4xl mx-auto">
+            <h3 className="text-3xl font-bold mb-12 text-center">Spotify Playlists</h3>
             <div className="flex justify-center">
-              <div className="bg-dark-secondary rounded-xl p-6 max-w-md w-full">
+              <div className="bg-dark-secondary rounded-xl p-8 max-w-md w-full hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
                 <div className="w-full aspect-square rounded-lg mb-6 overflow-hidden">
                   <img 
                     src="/Screen Shot 2025-06-18 at 12.03.16 AM_1750230242680.png" 
@@ -93,78 +128,6 @@ export default function MusicSection() {
                   Listen on Spotify
                 </a>
               </div>
-            </div>
-          </div>
-
-          {/* Coffee In The Hills - Original Position */}
-          {(() => {
-            const coffeeInTheHills = songs?.find(song => song.title === "Coffee In The Hills");
-
-            
-            if (!coffeeInTheHills) return null;
-            
-            const artist = artists?.find(a => a.id === coffeeInTheHills.artistId);
-            
-            return (
-              <div className="flex justify-center">
-                <div className="max-w-md w-full">
-                  <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group">
-                    <SongCard song={coffeeInTheHills} />
-                    {/* Artist Attribution */}
-                    {artist && (
-                      <div className="p-4 pt-2 border-t border-dark-tertiary">
-                        <p className="text-sm text-muted">
-                          by{' '}
-                          <a 
-                            href={artist.soundcloudUrl || '#'} 
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-spotify-green hover:underline"
-                          >
-                            {artist.name}
-                          </a>
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
-
-          {/* Integrated Video & Music Grid - All songs EXCEPT Coffee In The Hills */}
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {songs?.filter(song => song.id !== 1).map((song) => {
-              const artist = artists?.find(a => a.id === song.artistId);
-              const isShort = song.youtubeUrl?.includes('/shorts/');
-              
-
-              
-              return (
-                <div key={song.id} className="group">
-                  <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
-                    <SongCard song={song} />
-                    {/* Artist Attribution */}
-                    {artist && (
-                      <div className="p-4 pt-2 border-t border-dark-tertiary">
-                        <p className="text-sm text-muted">
-                          by{' '}
-                          <a 
-                            href={artist.soundcloudUrl || '#'} 
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-spotify-green hover:underline"
-                          >
-                            {artist.name}
-                          </a>
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
             </div>
           </div>
 

@@ -29,7 +29,6 @@ export default function SongCard({ song }: SongCardProps) {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const { currentTrack, isPlaying, playTrack, pauseTrack } = useAudio();
   const youtubeVideoId = song.youtubeUrl ? getYouTubeVideoId(song.youtubeUrl) : null;
-  const isShort = song.youtubeUrl ? isYouTubeShort(song.youtubeUrl) : false;
   const isCurrentTrack = currentTrack?.id === song.id;
   const isCurrentlyPlaying = isCurrentTrack && isPlaying;
 
@@ -46,11 +45,11 @@ export default function SongCard({ song }: SongCardProps) {
   };
 
   return (
-    <div className={`bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group ${isShort ? 'h-full' : 'relative'}`}>
+    <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group relative">
       {youtubeVideoId ? (
         <>
           <div 
-            className={`w-full ${isShort ? 'h-full' : 'aspect-video p-4 pb-2'} overflow-hidden relative group`}
+            className="w-full aspect-video p-4 pb-2 overflow-hidden relative group"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
@@ -63,7 +62,7 @@ export default function SongCard({ song }: SongCardProps) {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
-              className={`${isShort ? 'w-full h-full rounded-xl' : 'rounded-lg'} transition-all duration-300 ${isHovered ? 'scale-[1.02] shadow-lg' : ''}`}
+              className="rounded-lg transition-all duration-300 ${isHovered ? 'scale-[1.02] shadow-lg' : ''}"
               onLoad={() => console.log('Video loaded successfully')}
               onError={() => console.log('Video failed to load')}
             />
@@ -81,7 +80,10 @@ export default function SongCard({ song }: SongCardProps) {
             </div>
           </div>
 
-          
+          {/* Video Title */}
+          <div className="px-4 pb-4">
+            <h4 className="font-semibold text-lg">{song.title}</h4>
+          </div>
 
         </>
       ) : (

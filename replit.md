@@ -105,6 +105,7 @@ Changelog:
 - January 15, 2026. Added Event Recap section with 4 video spaces for showcasing performances, studio sessions, and community events with hover effects and video thumbnails
 - January 15, 2026. Restructured Artists section to magazine-style layout inspired by Salt Lick Incubator's design - horizontal layout with image on left, bio on right, artist names linked to Spotify, integrated Instagram handles
 - January 15, 2026. Restructured "Our Music" section to unified content layout inspired by Salt Lick Sessions - integrated all videos/shorts/Spotify profiles together instead of artist-separated sections, added artist attribution to each track, included compact artist profile cards with social links
+- January 15, 2026. Reorganized "Our Music" section into separate YouTube Videos and Spotify Playlists sections with consistent video sizing, fixed Coffee In The Hills aspect ratio to match other videos, improved spacing and visual hierarchy with section headers
 
 ## User Preferences
 
