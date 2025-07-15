@@ -15,7 +15,7 @@ interface EventVideo {
 const eventVideos: EventVideo[] = [
   {
     id: 1,
-    title: "Isaiah Bradshaw: 40 Days & 40 Nights (Documentary)",
+    title: "Isaiah Bradshaw: 40 Days & 40 Nights",
     date: "2024-03-15",
     location: "Documentary",
     thumbnailUrl: "https://img.youtube.com/vi/f92yNmmvgUk/maxresdefault.jpg",
