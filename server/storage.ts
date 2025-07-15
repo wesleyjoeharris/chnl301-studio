@@ -138,7 +138,7 @@ export class MemStorage implements IStorage {
         youtubeUrl: "https://youtu.be/eUr5pWT3LPU"
       },
       {
-        title: "Ronnie Quest - New Music Video",
+        title: "Ronnie Quest - \"Questions\" (Official Music Video)",
         artistId: 1,
         duration: "3:45",
         spotifyUrl: null,
@@ -146,7 +146,7 @@ export class MemStorage implements IStorage {
         youtubeUrl: "https://www.youtube.com/watch?v=w65xitpKUjk"
       },
       {
-        title: "Cut Loose",
+        title: "Isaiah Bradshaw - \"Cut Loose\" (Official Music Video)",
         artistId: 2,
         duration: "3:15",
         spotifyUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw",
@@ -154,7 +154,7 @@ export class MemStorage implements IStorage {
         youtubeUrl: "https://www.youtube.com/watch?v=C5vvv80Rn-k"
       },
       {
-        title: "Isaiah Bradshaw - Music Video",
+        title: "Isaiah Bradshaw - \"Get Higher\" (Official Music Video)",
         artistId: 2,
         duration: "4:12",
         spotifyUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw",
@@ -172,7 +172,7 @@ export class MemStorage implements IStorage {
         youtubeUrl: null
       },
       {
-        title: "Colocho - New Music Video",
+        title: "Colocho - \"DÍMELO\" (Official Music Video)",
         artistId: 4,
         duration: "3:20",
         spotifyUrl: "https://open.spotify.com/artist/2VeS7YVgy4AIxQakPwe9Ff",
