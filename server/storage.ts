@@ -164,6 +164,14 @@ export class MemStorage implements IStorage {
         artworkUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
         youtubeUrl: null
       },
+      {
+        title: "Colocho - New Music Video",
+        artistId: 4,
+        duration: "3:20",
+        spotifyUrl: "https://open.spotify.com/artist/2VeS7YVgy4AIxQakPwe9Ff",
+        artworkUrl: "https://img.youtube.com/vi/cql-b95kvpk/maxresdefault.jpg",
+        youtubeUrl: "https://www.youtube.com/watch?v=cql-b95kvpk&list=RDcql-b95kvpk&start_radio=1&ab_channel=Colocho"
+      },
 
     ];
 
