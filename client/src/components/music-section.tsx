@@ -70,7 +70,7 @@ export default function MusicSection() {
           </p>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-20">
           {/* Spotify Playlist Section */}
           <div className="text-center">
             <div className="flex justify-center">
@@ -133,7 +133,8 @@ export default function MusicSection() {
           })()}
 
           {/* Integrated Video & Music Grid - All songs EXCEPT Coffee In The Hills */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {songs?.filter(song => song.id !== 1).map((song) => {
               const artist = artists?.find(a => a.id === song.artistId);
               const isShort = song.youtubeUrl?.includes('/shorts/');
@@ -141,8 +142,8 @@ export default function MusicSection() {
 
               
               return (
-                <div key={song.id} className={`${isShort ? 'md:col-span-1 lg:col-span-1' : ''}`}>
-                  <div className={`bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group ${isShort ? 'h-96' : ''}`}>
+                <div key={song.id} className="group">
+                  <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
                     <SongCard song={song} />
                     {/* Artist Attribution */}
                     {artist && (
@@ -164,12 +165,15 @@ export default function MusicSection() {
                 </div>
               );
             })}
+            </div>
           </div>
 
           {/* Artist Spotify Profiles */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="max-w-5xl mx-auto">
+            <h3 className="text-2xl font-bold mb-12 text-center">Follow Our Artists</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {artists?.map((artist) => (
-              <div key={artist.id} className="bg-dark-secondary rounded-xl p-6 text-center">
+              <div key={artist.id} className="bg-dark-secondary rounded-xl p-6 text-center hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
                 <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden">
                   <img 
                     src={artist.imageUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200'} 
@@ -203,6 +207,7 @@ export default function MusicSection() {
                 </div>
               </div>
             ))}
+            </div>
           </div>
         </div>
       </div>
