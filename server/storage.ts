@@ -148,14 +148,7 @@ export class MemStorage implements IStorage {
         artworkUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
         youtubeUrl: "https://youtube.com/shorts/C5vvv80Rn-k?si=bNWbXb9UVzub8Ueu"
       },
-      {
-        title: "40 Days and 40 Nights",
-        artistId: 2,
-        duration: "Documentary",
-        spotifyUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw",
-        artworkUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400",
-        youtubeUrl: "https://youtu.be/la4AV88zpLw?si=kt3AdqjVDjgpRMX3"
-      },
+
       {
         title: "Natty Clxssic Spotify Playlist",
         artistId: 3,
