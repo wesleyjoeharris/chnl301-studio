@@ -142,7 +142,7 @@ export default function MusicSection() {
               
               return (
                 <div key={song.id} className={`${isShort ? 'md:col-span-1 lg:col-span-1' : ''}`}>
-                  <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group">
+                  <div className={`bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-colors group ${isShort ? 'h-96' : ''}`}>
                     <SongCard song={song} />
                     {/* Artist Attribution */}
                     {artist && (
