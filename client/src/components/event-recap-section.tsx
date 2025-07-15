@@ -15,12 +15,12 @@ interface EventVideo {
 const eventVideos: EventVideo[] = [
   {
     id: 1,
-    title: "Live Performance at The Venue",
+    title: "The Third Place Documentary",
     date: "2024-03-15",
-    location: "Los Angeles, CA",
-    thumbnailUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450",
-    videoUrl: "#",
-    description: "An incredible night of music and energy with the full collective"
+    location: "Documentary",
+    thumbnailUrl: "https://img.youtube.com/vi/f92yNmmvgUk/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=f92yNmmvgUk&ab_channel=TheThirdPlace",
+    description: "Documentary exploring the cultural impact and artistic journey of the collective"
   },
   {
     id: 2,
