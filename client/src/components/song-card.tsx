@@ -84,26 +84,7 @@ export default function SongCard({ song }: SongCardProps) {
             </div>
           )}
           
-          {!isShort && song.artistId === 2 && (
-            <div className="p-4 pt-2">
-              <a 
-                href="https://youtu.be/f92yNmmvgUk?si=u4SdiO7tIQj4ZA78" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="block w-full aspect-square bg-gray-600 rounded-lg overflow-hidden hover:opacity-90 transition-opacity relative group"
-              >
-                <img 
-                  src="https://img.youtube.com/vi/f92yNmmvgUk/maxresdefault.jpg" 
-                  alt={`${song.title} YouTube thumbnail`} 
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-center">
-                  <h4 className="text-white font-semibold mb-2">{song.title}</h4>
-                  <span className="text-red-400 text-sm font-medium">Watch on YouTube</span>
-                </div>
-              </a>
-            </div>
-          )}
+
         </>
       ) : (
         <>
