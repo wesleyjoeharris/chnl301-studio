@@ -26,6 +26,7 @@ export default function SongCard({ song }: SongCardProps) {
 
 
   const [isHovered, setIsHovered] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const { currentTrack, isPlaying, playTrack, pauseTrack } = useAudio();
   const youtubeVideoId = song.youtubeUrl ? getYouTubeVideoId(song.youtubeUrl) : null;
   const isShort = song.youtubeUrl ? isYouTubeShort(song.youtubeUrl) : false;
@@ -49,21 +50,35 @@ export default function SongCard({ song }: SongCardProps) {
       {youtubeVideoId ? (
         <>
           <div 
-            className={`w-full ${isShort ? 'h-full' : 'aspect-video p-4 pb-2'} overflow-hidden`}
+            className={`w-full ${isShort ? 'h-full' : 'aspect-video p-4 pb-2'} overflow-hidden relative group`}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
             <iframe
               width="100%"
               height="100%"
-              src={`https://www.youtube.com/embed/${youtubeVideoId}${song.title === 'Coffee In The Hills' ? '?start=18' : ''}${isHovered ? '&autoplay=1' : ''}`}
+              src={`https://www.youtube.com/embed/${youtubeVideoId}${song.title === 'Coffee In The Hills' ? '?start=18' : '?'}${isHovered ? '&autoplay=1&mute=0' : ''}&controls=1&modestbranding=1&rel=0&enablejsapi=1`}
               title={`${song.title} - YouTube video`}
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
-              className={`${isShort ? 'w-full h-full rounded-xl' : 'rounded-lg'}`}
+              className={`${isShort ? 'w-full h-full rounded-xl' : 'rounded-lg'} transition-all duration-300 ${isHovered ? 'scale-[1.02] shadow-lg' : ''}`}
+              onLoad={() => console.log('Video loaded successfully')}
+              onError={() => console.log('Video failed to load')}
             />
+            {/* Hover overlay with play indicator */}
+            {!isHovered && (
+              <div className="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                <div className="bg-red-600 text-white rounded-full p-3 transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                  <Play className="h-6 w-6" />
+                </div>
+              </div>
+            )}
+            {/* Video status indicator */}
+            <div className="absolute top-2 right-2 bg-red-600 text-white text-xs px-2 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              {isHovered ? 'Playing' : 'Hover to play'}
+            </div>
           </div>
           {!isShort && song.title === "Coffee In The Hills" && youtubeVideoId && (
             <div className="p-4 pt-2">
