@@ -2,105 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import SongCard from "@/components/song-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SiSpotify } from "react-icons/si";
-import { Instagram, Youtube, Play } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
 import type { Artist, Song } from "@shared/schema";
-import { useState } from "react";
-
-// Heavy Handed Card Component for YouTube Short display
-function HeavyHandedCard({ song }: { song: Song }) {
-  const [isHovered, setIsHovered] = useState(false);
-  
-  function getYouTubeVideoId(url: string): string | null {
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-    const match = url.match(regExp);
-    return (match && match[2].length === 11) ? match[2] : null;
-  }
-
-  const youtubeVideoId = getYouTubeVideoId(song.youtubeUrl || '');
-
-  if (!youtubeVideoId) {
-    return (
-      <div className="w-full h-96 bg-dark-tertiary rounded-lg flex items-center justify-center">
-        <p className="text-muted">Video not available</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex gap-6 p-6">
-      {/* Left side - Video (YouTube Short style) */}
-      <div className="flex-1">
-        <div 
-          className="w-full h-96 overflow-hidden relative group rounded-lg"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          <iframe
-            width="100%"
-            height="100%"
-            src={`https://www.youtube.com/embed/${youtubeVideoId}?${isHovered ? 'autoplay=1&mute=0' : ''}&controls=1&modestbranding=1&rel=0&enablejsapi=1`}
-            title={`${song.title} - YouTube Short`}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className="rounded-lg transition-all duration-300 object-cover"
-            style={{ 
-              aspectRatio: '9/16', // YouTube Short aspect ratio
-              minHeight: '100%',
-              minWidth: '100%'
-            }}
-          />
-          {/* Hover overlay with play indicator */}
-          {!isHovered && (
-            <div className="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-              <div className="bg-red-600 text-white rounded-full p-4 transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                <Play className="h-8 w-8" />
-              </div>
-            </div>
-          )}
-          {/* Video status indicator */}
-          <div className="absolute top-4 right-4 bg-red-600 text-white text-sm px-3 py-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            {isHovered ? 'Playing' : 'Hover to play'}
-          </div>
-        </div>
-      </div>
-
-      {/* Right side - Content */}
-      <div className="flex-1 flex flex-col justify-center">
-        <div className="space-y-4">
-          <h4 className="text-3xl font-bold text-white">{song.title}</h4>
-          <p className="text-lg text-muted">
-            A powerful track that showcases Isaiah Bradshaw's lyrical prowess and musical depth. 
-            Experience the raw energy and emotion in this standout performance.
-          </p>
-          <div className="flex items-center space-x-4 pt-4">
-            <a 
-              href={song.youtubeUrl || '#'} 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center bg-red-600 text-white font-semibold py-3 px-6 rounded-full hover:bg-red-700 transition-colors"
-            >
-              <Youtube className="mr-2 h-5 w-5" />
-              Watch Full Video
-            </a>
-            {song.spotifyUrl && (
-              <a 
-                href={song.spotifyUrl} 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center bg-spotify-green text-black font-semibold py-3 px-6 rounded-full hover:bg-yellow-300 transition-colors"
-              >
-                <SiSpotify className="mr-2 h-5 w-5" />
-                Listen on Spotify
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function MusicSection() {
   const { data: artists, isLoading: artistsLoading } = useQuery<Artist[]>({
@@ -174,16 +77,11 @@ export default function MusicSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {songs?.filter(song => song.youtubeUrl).map((song) => {
                 const artist = artists?.find(a => a.id === song.artistId);
-                const isHeavyHanded = song.title === "Heavy Handed";
                 
                 return (
-                  <div key={song.id} className={`group ${isHeavyHanded ? 'md:col-span-2 lg:col-span-2' : ''}`}>
+                  <div key={song.id} className="group">
                     <div className="bg-dark-secondary rounded-xl overflow-hidden hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
-                      {isHeavyHanded ? (
-                        <HeavyHandedCard song={song} />
-                      ) : (
-                        <SongCard song={song} />
-                      )}
+                      <SongCard song={song} />
                       {/* Artist Attribution */}
                       {artist && (
                         <div className="p-6 pt-4 border-t border-dark-tertiary">
