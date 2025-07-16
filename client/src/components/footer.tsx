@@ -53,7 +53,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-dark-tertiary mt-8 pt-8 text-center text-muted">
-          <p>&copy; 2024 Chnl301. All rights reserved.</p>
+          <p>&copy; 2025 Chnl301. All rights reserved.</p>
         </div>
       </div>
     </footer>
