@@ -168,7 +168,7 @@ export default function HeroSection() {
           onMouseLeave={() => setLeftHover(false)}
         >
           <Button 
-            className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-2xl backdrop-blur-md"
+            className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-125 hover:shadow-3xl active:scale-110 shadow-2xl backdrop-blur-md"
             onClick={() => handleNavigation('/artists')}
           >
             Meet the Artists
@@ -182,7 +182,7 @@ export default function HeroSection() {
           onMouseLeave={() => setRightHover(false)}
         >
           <Button 
-            className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-2xl backdrop-blur-md"
+            className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-125 hover:shadow-3xl active:scale-110 shadow-2xl backdrop-blur-md"
             onClick={() => handleNavigation('/music')}
           >
             Discover the Music
