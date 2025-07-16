@@ -11,11 +11,11 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
     <div className="flex flex-col lg:flex-row gap-8 mb-16 last:mb-0 group cursor-pointer p-4 -m-4 rounded-2xl transition-all duration-300 ease-out hover:bg-dark-secondary/20 hover:shadow-2xl hover:shadow-spotify-green/5">
       {/* Artist Image */}
       <div className="lg:w-1/3 flex-shrink-0 overflow-hidden rounded-lg relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-spotify-green/0 to-spotify-green/20 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 z-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-spotify-green/10 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 z-10 pointer-events-none"></div>
         <img 
           src={artist.imageUrl || 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600'} 
           alt={`${artist.name} portrait`} 
-          className="w-full aspect-square object-cover transition-all duration-500 ease-out group-hover:scale-110 group-hover:brightness-110 group-hover:contrast-110" 
+          className="w-full aspect-square object-cover transition-all duration-500 ease-out group-hover:scale-110 group-hover:brightness-105 group-hover:contrast-105 group-hover:saturate-110" 
           style={artist.name === "Isaiah Bradshaw" ? { objectPosition: "center 70%" } : {}}
         />
       </div>
