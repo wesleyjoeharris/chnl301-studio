@@ -109,6 +109,7 @@ Changelog:
 - January 16, 2026. Implemented complete old TV aesthetic with animated scan lines, static overlay, TV bezel frame, and "CHNL301" branding on the television set
 - January 16, 2026. Added retro channel switching transition animations with authentic TV channel-changing effects, including static overlay, brightness/contrast transitions, channel number display, and section-based channel mapping
 - January 16, 2026. Changed "Event Recap" section to "Press" and updated navigation button accordingly
+- January 16, 2026. Converted single-page application to multi-page application with separate routes for each section (Home, Artists, Music, Press, About) while maintaining all TV transition animations
 
 ## User Preferences
 

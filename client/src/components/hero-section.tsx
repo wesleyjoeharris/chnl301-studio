@@ -1,13 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { ChevronDown, Music } from "lucide-react";
 import { Music2 } from "lucide-react";
+import { useLocation } from "wouter";
+import { useTVChannel } from "@/context/tv-channel-context";
 
 export default function HeroSection() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const [location, setLocation] = useLocation();
+  const { triggerChannelSwitch } = useTVChannel();
+
+  const handleNavigation = (path: string) => {
+    triggerChannelSwitch(path);
+    setTimeout(() => {
+      setLocation(path);
+    }, 300); // Delay to allow channel switch animation
   };
 
   return (
@@ -70,7 +75,7 @@ export default function HeroSection() {
         <div className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
             className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-2xl backdrop-blur-md"
-            onClick={() => scrollToSection('about')}
+            onClick={() => handleNavigation('/artists')}
           >
             Meet the Artists
           </Button>
@@ -80,7 +85,7 @@ export default function HeroSection() {
         <div className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
             className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-2xl backdrop-blur-md"
-            onClick={() => scrollToSection('music')}
+            onClick={() => handleNavigation('/music')}
           >
             Discover the Music
           </Button>
