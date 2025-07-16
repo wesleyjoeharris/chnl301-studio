@@ -58,6 +58,19 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
               {artist.instagramHandle || `@${artist.instagramUrl?.split('/').pop()?.replace(/\?.*/, '') || 'instagram'}`}
             </a>
           )}
+          
+          {/* Spotify Link for Natty Clxssic */}
+          {artist.name === "Natty Clxssic" && (
+            <a 
+              href="https://open.spotify.com/artist/7pat8iIVODW5NapgHcpNva?si=8hEOL6jrQtuUlqk4hjQYHg" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-spotify-green hover:underline flex items-center transition-all duration-300 ease-out hover:transform hover:translate-x-1 hover:text-spotify-green hover:drop-shadow-lg hover:drop-shadow-spotify-green/50 group-hover:transform group-hover:scale-105 w-fit"
+            >
+              <SiSpotify className="mr-2 text-lg transition-all duration-300 ease-out hover:scale-110 hover:rotate-12" />
+              Spotify
+            </a>
+          )}
         </div>
       </div>
     </div>
