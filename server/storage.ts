@@ -94,7 +94,7 @@ export class MemStorage implements IStorage {
       {
         name: "Natty Clxssic",
         role: "Rapper / Beat Maker",
-        bio: "Lyrical mastermind with a knack for creating infectious beats. His versatility spans multiple genres while maintaining his unique sound.",
+        bio: "Nathaniel Harris (aka NattyClxssic) is a Los Angeles-based producer, composer, and keyboardist whose sound lives at the intersection of R&B, hip hop, cinematic scoring, afrobeat, and beyond. With over 20 years of musical experience—ranging from performing as a concert pianist with professional orchestras to crafting beats in the studio—NattyClxssic brings both classical training and creative versatility to every project.\n\nHis music blends organic and synthesized textures to form rich, immersive soundscapes marked by an instinctive sense of harmony and melody. Whether he's scoring films, producing for rising artists, or composing original jingles for media platforms, Nathaniel approaches each composition with precision, emotion, and originality.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600",
         instagramUrl: "https://www.instagram.com/nathanielharrismusic/",
         instagramHandle: "@nathanielharrismusic",
