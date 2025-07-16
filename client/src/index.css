@@ -215,6 +215,162 @@
     border-radius: 35px;
     z-index: -1;
   }
+
+  /* Channel switching animations */
+  .channel-switch-enter {
+    opacity: 0;
+    transform: scaleY(0.05) scaleX(1.5);
+    filter: brightness(8) contrast(3) saturate(0.5);
+  }
+
+  .channel-switch-enter-active {
+    opacity: 1;
+    transform: scaleY(1) scaleX(1);
+    filter: brightness(1) contrast(1) saturate(1);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .channel-switch-exit {
+    opacity: 1;
+    transform: scaleY(1) scaleX(1);
+    filter: brightness(1) contrast(1) saturate(1);
+  }
+
+  .channel-switch-exit-active {
+    opacity: 0;
+    transform: scaleY(0.05) scaleX(1.5);
+    filter: brightness(8) contrast(3) saturate(0.5);
+    transition: all 0.4s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  }
+
+  /* TV static transition effect */
+  .tv-static-transition {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(255, 255, 255, 0.15) 1px,
+        rgba(255, 255, 255, 0.15) 2px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 1px,
+        rgba(255, 255, 255, 0.08) 1px,
+        rgba(255, 255, 255, 0.08) 2px
+      ),
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    z-index: 1002;
+    pointer-events: none;
+    opacity: 0;
+    animation: staticTransition 0.7s ease-out;
+  }
+
+  @keyframes staticTransition {
+    0% { opacity: 0; }
+    15% { opacity: 0.8; }
+    30% { opacity: 1; }
+    70% { opacity: 1; }
+    85% { opacity: 0.8; }
+    100% { opacity: 0; }
+  }
+
+  /* Channel flicker effect */
+  .channel-flicker {
+    animation: flicker 0.3s ease-in-out;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    10% { opacity: 0.8; }
+    20% { opacity: 0.9; }
+    30% { opacity: 0.7; }
+    40% { opacity: 1; }
+    50% { opacity: 0.8; }
+    60% { opacity: 0.9; }
+    70% { opacity: 0.6; }
+    80% { opacity: 1; }
+    90% { opacity: 0.9; }
+  }
+
+  /* TV turn-on effect */
+  .tv-turn-on {
+    animation: turnOn 0.8s ease-out;
+  }
+
+  @keyframes turnOn {
+    0% {
+      transform: scaleY(0.01) scaleX(0.8);
+      filter: brightness(10) contrast(5);
+    }
+    20% {
+      transform: scaleY(0.05) scaleX(0.9);
+      filter: brightness(8) contrast(4);
+    }
+    50% {
+      transform: scaleY(0.3) scaleX(1.1);
+      filter: brightness(3) contrast(2);
+    }
+    80% {
+      transform: scaleY(0.9) scaleX(1.05);
+      filter: brightness(1.5) contrast(1.2);
+    }
+    100% {
+      transform: scaleY(1) scaleX(1);
+      filter: brightness(1) contrast(1);
+    }
+  }
+
+  /* Channel number overlay */
+  .channel-number {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 4px;
+    z-index: 1003;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+  }
+
+  .channel-number.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Navigation transition effects */
+  .nav-transition {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-transition::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    z-index: 1004;
+    transition: left 0.5s ease;
+  }
+
+  .nav-transition.switching::before {
+    left: 100%;
+  }
 }
 
 @layer utilities {

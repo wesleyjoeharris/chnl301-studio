@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, Music2, Music } from "lucide-react";
+import { useTVChannel } from "@/context/tv-channel-context";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { triggerChannelSwitch } = useTVChannel();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,11 +16,8 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleNavigation = (sectionId: string) => {
+    triggerChannelSwitch(sectionId);
   };
 
   return (
@@ -34,32 +33,32 @@ export default function Navigation() {
           
           <div className="hidden md:flex space-x-10">
             <button 
-              onClick={() => scrollToSection('home')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
+              onClick={() => handleNavigation('home')}
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
             >
               Home
             </button>
             <button 
-              onClick={() => scrollToSection('about')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
+              onClick={() => handleNavigation('about')}
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
             >
               Artists
             </button>
             <button 
-              onClick={() => scrollToSection('music')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
+              onClick={() => handleNavigation('music')}
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
             >
               Music
             </button>
             <button 
-              onClick={() => scrollToSection('events')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
+              onClick={() => handleNavigation('events')}
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
             >
               Events
             </button>
             <button 
-              onClick={() => scrollToSection('about-us')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary"
+              onClick={() => handleNavigation('about-us')}
+              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
             >
               About
             </button>
