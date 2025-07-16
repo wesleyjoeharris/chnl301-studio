@@ -48,6 +48,24 @@ const pressItems: EventVideo[] = [
     thumbnailUrl: "https://blog.lyricallemonade.com/wp-content/uploads/2020/04/carton-logo-new-1.png",
     videoUrl: "https://www.lyricallemonade.com/p/airbnb-bran-movay",
     description: "Feature article exploring Bran Movay's latest song 'Airbnb' featuring Ronnie Quest, showcasing their experimental blend of Hip-Hop, R&B, and Neo-Soul in this luscious weekend getaway anthem"
+  },
+  {
+    id: 5,
+    title: "Coffee In The Hills - Isaiah Bradshaw",
+    date: "2024",
+    location: "Music Video Release",
+    thumbnailUrl: "https://img.youtube.com/vi/0dcvVZGjHJU/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=0dcvVZGjHJU",
+    description: "Official music video for Isaiah Bradshaw's contemplative track 'Coffee In The Hills', showcasing his signature blend of indie folk and contemporary R&B with intimate visual storytelling"
+  },
+  {
+    id: 6,
+    title: "Ronnie Quest - Producer Profile",
+    date: "2024",
+    location: "Artist Spotlight",
+    thumbnailUrl: "https://i1.sndcdn.com/avatars-000654-original.jpg",
+    videoUrl: "https://soundcloud.com/adventuresofronniequest",
+    description: "Multi-talented artist, producer, composer, MC, and DJ Ronnie Quest showcases his diverse musical abilities across genres, from hip-hop production to experimental electronic compositions"
   }
 ];
 
@@ -65,7 +83,7 @@ export default function EventRecapSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {pressItems.map((item) => (
             <a
               key={item.id}
