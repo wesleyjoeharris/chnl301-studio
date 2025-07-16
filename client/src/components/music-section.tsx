@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import SongCard from "@/components/song-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SiSpotify } from "react-icons/si";
-import { Instagram } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
 import type { Artist, Song } from "@shared/schema";
 
 export default function MusicSection() {
@@ -178,7 +178,16 @@ export default function MusicSection() {
                 <h4 className="font-bold text-lg mb-2">{artist.name}</h4>
                 <p className="text-muted text-sm mb-4">{artist.role}</p>
                 <div className="flex justify-center space-x-4">
-                  {artist.soundcloudUrl && (
+                  {artist.name === "NoBryant" ? (
+                    <a 
+                      href="https://www.youtube.com/@ToTheThirdPlace" 
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-red-500 hover:text-red-400 transition-colors"
+                    >
+                      <Youtube className="text-xl" />
+                    </a>
+                  ) : artist.soundcloudUrl && (
                     <a 
                       href={artist.soundcloudUrl} 
                       target="_blank"
