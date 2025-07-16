@@ -45,7 +45,7 @@ const pressItems: EventVideo[] = [
     title: "Airbnb – [Bran Movay]",
     date: "March 19, 2020",
     location: "Lyrical Lemonade Feature",
-    thumbnailUrl: "https://img.youtube.com/vi/xn9wvzfRq3U/maxresdefault.jpg",
+    thumbnailUrl: "https://blog.lyricallemonade.com/wp-content/uploads/2020/04/carton-logo-new-1.png",
     videoUrl: "https://www.lyricallemonade.com/p/airbnb-bran-movay",
     description: "Feature article exploring Bran Movay's latest song 'Airbnb' featuring Ronnie Quest, showcasing their experimental blend of Hip-Hop, R&B, and Neo-Soul in this luscious weekend getaway anthem"
   }
