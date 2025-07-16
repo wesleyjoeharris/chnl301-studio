@@ -48,7 +48,7 @@ export default function Footer() {
           
           <div>
             <h4 className="font-semibold mb-4">Contact</h4>
-            <p className="text-muted mb-4">For all inquiries, please contact us through email or phone:</p>
+            <p className="text-muted mb-4">For all inquiries, please contact us!</p>
             <div className="space-y-2 text-muted">
               <p>
                 <span className="font-medium">Email:</span>{' '}
