@@ -17,6 +17,23 @@ function getYouTubeVideoId(url: string): string | null {
   return match ? match[1] : null;
 }
 
+// Function to extract timestamp from YouTube URL
+function getYouTubeStartTime(url: string): string | null {
+  // Check for t= parameter (in seconds)
+  const tMatch = url.match(/[?&]t=(\d+)s?/);
+  if (tMatch) {
+    return tMatch[1];
+  }
+  
+  // Check for start= parameter (in seconds)
+  const startMatch = url.match(/[?&]start=(\d+)/);
+  if (startMatch) {
+    return startMatch[1];
+  }
+  
+  return null;
+}
+
 // Function to check if URL is a YouTube Short
 function isYouTubeShort(url: string): boolean {
   return url.includes('/shorts/');
@@ -29,6 +46,7 @@ export default function SongCard({ song }: SongCardProps) {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const { currentTrack, isPlaying, playTrack, pauseTrack } = useAudio();
   const youtubeVideoId = song.youtubeUrl ? getYouTubeVideoId(song.youtubeUrl) : null;
+  const youtubeStartTime = song.youtubeUrl ? getYouTubeStartTime(song.youtubeUrl) : null;
   const isCurrentTrack = currentTrack?.id === song.id;
   const isCurrentlyPlaying = isCurrentTrack && isPlaying;
 
@@ -56,7 +74,7 @@ export default function SongCard({ song }: SongCardProps) {
             <iframe
               width="100%"
               height="100%"
-              src={`https://www.youtube.com/embed/${youtubeVideoId}${song.title === 'Coffee In The Hills' ? '?start=18' : '?'}${isHovered ? '&autoplay=1&mute=0' : ''}&controls=1&modestbranding=1&rel=0&enablejsapi=1`}
+              src={`https://www.youtube.com/embed/${youtubeVideoId}?${youtubeStartTime ? `start=${youtubeStartTime}` : ''}${song.title === 'Coffee In The Hills' ? 'start=18' : ''}${isHovered ? '&autoplay=1&mute=0' : ''}&controls=1&modestbranding=1&rel=0&enablejsapi=1`}
               title={`${song.title} - YouTube video`}
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
