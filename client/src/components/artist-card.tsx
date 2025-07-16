@@ -1,4 +1,4 @@
-import { Instagram } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
 import { SiSpotify } from "react-icons/si";
 import type { Artist } from "@shared/schema";
 
@@ -23,7 +23,16 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
       {/* Artist Info */}
       <div className="lg:w-2/3 transition-all duration-300 ease-out group-hover:transform group-hover:translate-x-2">
         <h3 className="text-3xl font-bold mb-6 transition-all duration-300 ease-out group-hover:text-spotify-green group-hover:transform group-hover:scale-105 origin-left">
-          {artist.soundcloudUrl ? (
+          {artist.youtubeUrl ? (
+            <a 
+              href={artist.youtubeUrl} 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-spotify-green hover:underline transition-all duration-300 ease-out hover:drop-shadow-lg hover:drop-shadow-spotify-green/50"
+            >
+              {artist.name.toUpperCase()}
+            </a>
+          ) : artist.soundcloudUrl ? (
             <a 
               href={artist.soundcloudUrl} 
               target="_blank"
@@ -56,6 +65,17 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
             >
               <Instagram className="mr-2 text-lg transition-all duration-300 ease-out hover:scale-110 hover:rotate-12" />
               {artist.instagramHandle || `@${artist.instagramUrl?.split('/').pop()?.replace(/\?.*/, '') || 'instagram'}`}
+            </a>
+          )}
+          {artist.youtubeUrl && (
+            <a 
+              href={artist.youtubeUrl} 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-spotify-green hover:underline flex items-center transition-all duration-300 ease-out hover:transform hover:translate-x-1 hover:text-spotify-green hover:drop-shadow-lg hover:drop-shadow-spotify-green/50 group-hover:transform group-hover:scale-105 w-fit"
+            >
+              <Youtube className="mr-2 text-lg transition-all duration-300 ease-out hover:scale-110 hover:rotate-12" />
+              @ToTheThirdPlace
             </a>
           )}
         </div>

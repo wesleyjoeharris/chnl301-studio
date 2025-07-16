@@ -12,6 +12,7 @@ export const artists = pgTable("artists", {
   instagramHandle: text("instagram_handle"),
   twitterUrl: text("twitter_url"),
   soundcloudUrl: text("soundcloud_url"),
+  youtubeUrl: text("youtube_url"),
 });
 
 export const songs = pgTable("songs", {

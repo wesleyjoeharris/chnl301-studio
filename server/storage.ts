@@ -79,7 +79,8 @@ export class MemStorage implements IStorage {
         instagramUrl: "https://www.instagram.com/ronniequest/",
         instagramHandle: "@ronniequest",
         twitterUrl: "#",
-        soundcloudUrl: "https://open.spotify.com/artist/5MhvAwI8NgndVhni9PbYOb?si=Ru_qYaO8RO-jC3rzYjILvA"
+        soundcloudUrl: "https://open.spotify.com/artist/5MhvAwI8NgndVhni9PbYOb?si=Ru_qYaO8RO-jC3rzYjILvA",
+        youtubeUrl: null
       },
       {
         name: "Isaiah Bradshaw",
@@ -89,7 +90,8 @@ export class MemStorage implements IStorage {
         instagramUrl: "https://www.instagram.com/isaiahbradshaw42/",
         instagramHandle: "@isaiahbradshaw42",
         twitterUrl: "#",
-        soundcloudUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw?si=_rr6qIifQfKorwsrKL6u9A"
+        soundcloudUrl: "https://open.spotify.com/artist/0cXN6IO8BbkBw9BBFh1YIw?si=_rr6qIifQfKorwsrKL6u9A",
+        youtubeUrl: null
       },
       {
         name: "Natty Clxssic",
@@ -99,7 +101,8 @@ export class MemStorage implements IStorage {
         instagramUrl: "https://www.instagram.com/nathanielharrismusic/",
         instagramHandle: "@nathanielharrismusic",
         twitterUrl: "#",
-        soundcloudUrl: "https://open.spotify.com/artist/7pat8iIVODW5NapgHcpNva"
+        soundcloudUrl: "https://open.spotify.com/artist/7pat8iIVODW5NapgHcpNva",
+        youtubeUrl: null
       },
       {
         name: "Colocho",
@@ -109,7 +112,8 @@ export class MemStorage implements IStorage {
         instagramUrl: "https://www.instagram.com/_colocho/",
         instagramHandle: "@_colocho",
         twitterUrl: "#",
-        soundcloudUrl: "https://open.spotify.com/artist/2VeS7YVgy4AIxQakPwe9Ff"
+        soundcloudUrl: "https://open.spotify.com/artist/2VeS7YVgy4AIxQakPwe9Ff",
+        youtubeUrl: null
       },
       {
         name: "NoBryant",
@@ -119,7 +123,8 @@ export class MemStorage implements IStorage {
         instagramUrl: "https://www.instagram.com/nobryant/?hl=en",
         instagramHandle: "@nobryant",
         twitterUrl: "#",
-        soundcloudUrl: "#"
+        soundcloudUrl: "#",
+        youtubeUrl: "https://www.youtube.com/@ToTheThirdPlace"
       }
     ];
 
@@ -132,7 +137,8 @@ export class MemStorage implements IStorage {
         instagramUrl: artist.instagramUrl || null,
         instagramHandle: artist.instagramHandle || null,
         twitterUrl: artist.twitterUrl || null,
-        soundcloudUrl: artist.soundcloudUrl || null
+        soundcloudUrl: artist.soundcloudUrl || null,
+        youtubeUrl: artist.youtubeUrl || null
       };
       this.artists.set(id, artistWithId);
     });
