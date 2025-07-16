@@ -69,7 +69,7 @@ export default function HeroSection() {
         {/* Left side button - positioned to avoid video text */}
         <div className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
-            className="border-2 border-blue-200 bg-transparent hover:bg-blue-200 hover:text-black text-blue-200 font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg backdrop-blur-sm"
+            className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-2xl backdrop-blur-md"
             onClick={() => scrollToSection('about')}
           >
             Meet the Artists
@@ -79,7 +79,7 @@ export default function HeroSection() {
         {/* Right side button - positioned to avoid video text */}
         <div className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
           <Button 
-            className="border-2 border-blue-200 bg-transparent hover:bg-blue-200 hover:text-black text-blue-200 font-semibold px-6 py-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
+            className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-2xl backdrop-blur-md"
             onClick={() => scrollToSection('music')}
           >
             Discover the Music
