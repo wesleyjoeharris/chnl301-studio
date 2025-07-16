@@ -72,7 +72,6 @@ export default function HeroSection() {
             className="border-2 border-blue-200 bg-transparent hover:bg-blue-200 hover:text-black text-blue-200 font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg backdrop-blur-sm"
             onClick={() => scrollToSection('about')}
           >
-            <span className="mr-2 text-lg">🤘</span>
             Meet the Artists
           </Button>
         </div>
@@ -83,7 +82,6 @@ export default function HeroSection() {
             className="border-2 border-blue-200 bg-transparent hover:bg-blue-200 hover:text-black text-blue-200 font-semibold px-6 py-3 rounded-full transition-all shadow-lg backdrop-blur-sm"
             onClick={() => scrollToSection('music')}
           >
-            <span className="mr-2 text-lg">🤘</span>
             Discover the Music
           </Button>
         </div>
