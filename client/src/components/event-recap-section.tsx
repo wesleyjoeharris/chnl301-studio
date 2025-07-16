@@ -42,12 +42,12 @@ const pressItems: EventVideo[] = [
   },
   {
     id: 4,
-    title: "Festival Performance",
-    date: "2023-12-10",
-    location: "Music Festival",
-    thumbnailUrl: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450",
-    videoUrl: "#",
-    description: "High-energy performance at the annual music festival"
+    title: "Airbnb – [Bran Movay]",
+    date: "March 19, 2020",
+    location: "Lyrical Lemonade Feature",
+    thumbnailUrl: "https://img.youtube.com/vi/xn9wvzfRq3U/maxresdefault.jpg",
+    videoUrl: "https://www.lyricallemonade.com/p/airbnb-bran-movay",
+    description: "Feature article exploring Bran Movay's latest song 'Airbnb' featuring Ronnie Quest, showcasing their experimental blend of Hip-Hop, R&B, and Neo-Soul in this luscious weekend getaway anthem"
   }
 ];
 
