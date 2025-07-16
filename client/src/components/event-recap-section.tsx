@@ -63,7 +63,7 @@ const pressItems: EventVideo[] = [
     title: "Thornton student on the rise with 'Brown Skin Brown Liquor'",
     date: "February 26, 2021",
     location: "Daily Trojan Feature",
-    thumbnailUrl: "https://dailytrojan.com/wp-content/uploads/2021/02/Screen-Shot-2021-02-25-at-10.19.32-PM-845x321.png",
+    thumbnailUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/USC_Trojans_logo.svg/1200px-USC_Trojans_logo.svg.png",
     videoUrl: "https://dailytrojan.com/a-and-e/2021/02/26/thornton-student-on-the-rise-with-recent-release-brown-skin-brown-liquor/",
     description: "USC Thornton feature on Ronnie Quest's romantic R&B single 'Brown Skin Brown Liquor', exploring his musical journey from high school remixes to university success and collaboration with producer Natty Clxssic"
   }
