@@ -1,4 +1,4 @@
-import { Instagram, Twitter, Youtube, Music } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -19,13 +19,6 @@ export default function Footer() {
                 <Instagram className="text-xl" />
               </a>
               <a 
-                href="#" 
-                className="text-muted hover:text-spotify-green transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="text-xl" />
-              </a>
-              <a 
                 href="https://www.youtube.com/@CHNL301" 
                 className="text-muted hover:text-spotify-green transition-colors"
                 aria-label="YouTube"
@@ -33,13 +26,6 @@ export default function Footer() {
                 rel="noopener noreferrer"
               >
                 <Youtube className="text-xl" />
-              </a>
-              <a 
-                href="#" 
-                className="text-muted hover:text-spotify-green transition-colors"
-                aria-label="Spotify"
-              >
-                <Music className="text-xl" />
               </a>
             </div>
           </div>
