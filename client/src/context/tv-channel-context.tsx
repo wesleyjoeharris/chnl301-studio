@@ -47,8 +47,12 @@ export function TVChannelProvider({ children }: TVChannelProviderProps) {
         const element = document.getElementById(sectionId);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          console.error(`Element with ID '${sectionId}' not found`);
         }
       }, 600);
+    } else {
+      console.error(`No channel mapped for section '${sectionId}'`);
     }
   }, [switchToChannel]);
 
