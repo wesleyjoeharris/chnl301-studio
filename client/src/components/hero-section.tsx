@@ -3,7 +3,7 @@ import { ChevronDown, Music } from "lucide-react";
 import { Music2 } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTVChannel } from "@/context/tv-channel-context";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function HeroSection() {
   const [location, setLocation] = useLocation();
