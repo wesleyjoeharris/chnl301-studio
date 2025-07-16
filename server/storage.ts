@@ -158,10 +158,10 @@ export class MemStorage implements IStorage {
       {
         title: "Who's Fault",
         artistId: 1,
-        duration: "1:05",
+        duration: "1:14",
         spotifyUrl: null,
         artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-        youtubeUrl: "https://www.youtube.com/watch?v=w65xitpKUjk&t=160s"
+        youtubeUrl: "https://www.youtube.com/watch?v=w65xitpKUjk&t=151s"
       },
       {
         title: "Heavy Handed",
