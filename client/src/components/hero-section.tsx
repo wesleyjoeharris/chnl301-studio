@@ -9,6 +9,7 @@ export default function HeroSection() {
   const [location, setLocation] = useLocation();
   const { triggerChannelSwitch } = useTVChannel();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   const handleNavigation = (path: string) => {
     triggerChannelSwitch(path);
@@ -20,47 +21,33 @@ export default function HeroSection() {
   useEffect(() => {
     const video = videoRef.current;
     if (video) {
-      // Preload and prepare video for smooth playback
-      video.load();
+      let animationFrameId: number;
       
-      // Handle seamless looping by preventing the default loop behavior
-      const handleTimeUpdate = () => {
-        // When video is very close to end, seamlessly jump to beginning
-        if (video.duration && video.currentTime >= video.duration - 0.5) {
-          video.currentTime = 0;
-        }
-      };
-
       const handleLoadedData = () => {
         console.log('Video loaded successfully');
+        setIsVideoLoaded(true);
         video.playbackRate = 1.0;
-        // Start playing as soon as data is loaded
         video.play().catch(e => console.log('Autoplay blocked:', e));
       };
 
-      const handleCanPlay = () => {
-        console.log('Video ready to play');
-        video.playbackRate = 1.0;
+      // Use requestAnimationFrame for smoother loop detection
+      const checkVideoTime = () => {
+        if (video.duration && video.currentTime >= video.duration - 0.1) {
+          video.currentTime = 0.1; // Jump to just past the beginning to avoid any potential loop issues
+        }
+        animationFrameId = requestAnimationFrame(checkVideoTime);
       };
 
-      // Prevent the video from actually ending to avoid black screen
-      const handleEnded = (e: Event) => {
-        e.preventDefault();
-        const target = e.target as HTMLVideoElement;
-        target.currentTime = 0;
-        target.play();
-      };
-
-      video.addEventListener('timeupdate', handleTimeUpdate);
       video.addEventListener('loadeddata', handleLoadedData);
-      video.addEventListener('canplay', handleCanPlay);
-      video.addEventListener('ended', handleEnded);
+      
+      // Start the smooth loop checker
+      checkVideoTime();
 
       return () => {
-        video.removeEventListener('timeupdate', handleTimeUpdate);
         video.removeEventListener('loadeddata', handleLoadedData);
-        video.removeEventListener('canplay', handleCanPlay);
-        video.removeEventListener('ended', handleEnded);
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+        }
       };
     }
   }, []);
@@ -70,7 +57,9 @@ export default function HeroSection() {
       {/* Background video */}
       <video
         ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover"
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+          isVideoLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
         autoPlay
         muted
         playsInline
@@ -84,8 +73,7 @@ export default function HeroSection() {
         onLoadStart={() => console.log('Video loading started')}
         onError={(e) => {
           console.error('Video failed to load:', e);
-          console.error('Video error code:', e.currentTarget.error?.code);
-          console.error('Video error message:', e.currentTarget.error?.message);
+          setIsVideoLoaded(false);
           const fallback = document.getElementById('fallback-bg');
           if (fallback) {
             fallback.style.display = 'block';
@@ -99,10 +87,11 @@ export default function HeroSection() {
         Your browser does not support the video tag.
       </video>
       
-      {/* Fallback background */}
+      {/* Fallback background - shows while video loads or on error */}
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black" 
-        style={{ display: 'none' }} 
+        className={`absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black transition-opacity duration-500 ${
+          isVideoLoaded ? 'opacity-0' : 'opacity-100'
+        }`}
         id="fallback-bg"
       ></div>
       
