@@ -42,7 +42,7 @@ const pressItems: EventVideo[] = [
   },
   {
     id: 4,
-    title: "Airbnb – [Bran Movay]",
+    title: "Airbnb - Bran Movay ft. Ronnie Quest",
     date: "March 19, 2020",
     location: "Lyrical Lemonade Feature",
     thumbnailUrl: "https://blog.lyricallemonade.com/wp-content/uploads/2020/04/carton-logo-new-1.png",
