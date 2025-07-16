@@ -99,7 +99,7 @@ export class MemStorage implements IStorage {
         instagramUrl: "https://www.instagram.com/nathanielharrismusic/",
         instagramHandle: "@nathanielharrismusic",
         twitterUrl: "#",
-        soundcloudUrl: "#"
+        soundcloudUrl: "https://open.spotify.com/artist/7pat8iIVODW5NapgHcpNva"
       },
       {
         name: "Colocho",
