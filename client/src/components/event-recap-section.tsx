@@ -66,7 +66,7 @@ export default function EventRecapSection() {
     <section id="events" className="py-20 bg-dark-primary">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">Event Recap</h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">Press</h2>
           <p className="text-gray-400 text-xl mb-4">Recent Performances & Highlights</p>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Relive the energy and creativity from our latest shows, studio sessions, and community events.
