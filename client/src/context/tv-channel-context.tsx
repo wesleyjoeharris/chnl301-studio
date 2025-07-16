@@ -46,7 +46,16 @@ export function TVChannelProvider({ children }: TVChannelProviderProps) {
       setTimeout(() => {
         const element = document.getElementById(sectionId);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Calculate offset to account for navigation bar
+          const navHeight = 80; // Height of navigation bar
+          const elementRect = element.getBoundingClientRect();
+          const absoluteElementTop = elementRect.top + window.pageYOffset;
+          const targetScrollTop = absoluteElementTop - navHeight;
+          
+          window.scrollTo({
+            top: targetScrollTop,
+            behavior: 'smooth'
+          });
         } else {
           console.error(`Element with ID '${sectionId}' not found`);
         }

@@ -20,27 +20,27 @@ export default function TVTransition({
 
   useEffect(() => {
     if (isTransitioning) {
-      // Start channel switching sequence
+      // Start channel switching sequence with static effect
       setCurrentAnimation('channel-switch-exit-active');
       setShowStatic(true);
       
-      // Show channel number after brief delay
+      // Show channel number during heavy static
       setTimeout(() => {
         setShowChannelNumber(true);
-      }, 150);
+      }, 200);
 
-      // Hide channel number and complete transition
+      // Transition to new channel after static clears
       setTimeout(() => {
-        setShowChannelNumber(false);
         setCurrentAnimation('channel-switch-enter-active');
         setShowStatic(false);
         
-        // Complete the transition
+        // Hide channel number and complete transition
         setTimeout(() => {
+          setShowChannelNumber(false);
           setCurrentAnimation('');
           onTransitionComplete?.();
-        }, 400);
-      }, 700);
+        }, 300);
+      }, 600);
     }
   }, [isTransitioning, onTransitionComplete]);
 

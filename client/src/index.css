@@ -216,31 +216,27 @@
     z-index: -1;
   }
 
-  /* Channel switching animations */
+  /* Channel switching animations with static effect */
   .channel-switch-enter {
     opacity: 0;
-    transform: scaleY(0.05) scaleX(1.5);
-    filter: brightness(8) contrast(3) saturate(0.5);
+    filter: brightness(0.3) contrast(0.1) saturate(0);
   }
 
   .channel-switch-enter-active {
     opacity: 1;
-    transform: scaleY(1) scaleX(1);
     filter: brightness(1) contrast(1) saturate(1);
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: all 0.3s ease-out;
   }
 
   .channel-switch-exit {
     opacity: 1;
-    transform: scaleY(1) scaleX(1);
     filter: brightness(1) contrast(1) saturate(1);
   }
 
   .channel-switch-exit-active {
     opacity: 0;
-    transform: scaleY(0.05) scaleX(1.5);
-    filter: brightness(8) contrast(3) saturate(0.5);
-    transition: all 0.4s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+    filter: brightness(0.3) contrast(0.1) saturate(0);
+    transition: all 0.3s ease-in;
   }
 
   /* TV static transition effect */
@@ -255,29 +251,52 @@
         0deg,
         transparent,
         transparent 1px,
-        rgba(255, 255, 255, 0.15) 1px,
-        rgba(255, 255, 255, 0.15) 2px
+        rgba(255, 255, 255, 0.4) 1px,
+        rgba(255, 255, 255, 0.4) 2px
       ),
       repeating-linear-gradient(
         90deg,
         transparent,
         transparent 1px,
-        rgba(255, 255, 255, 0.08) 1px,
-        rgba(255, 255, 255, 0.08) 2px
+        rgba(255, 255, 255, 0.3) 1px,
+        rgba(255, 255, 255, 0.3) 2px
       ),
-      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 255, 255, 0.1) 2px,
+        rgba(255, 255, 255, 0.1) 4px
+      ),
+      radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.2) 0%, transparent 40%),
+      radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.15) 0%, transparent 35%);
     z-index: 1002;
     pointer-events: none;
     opacity: 0;
-    animation: staticTransition 0.7s ease-out;
+    animation: heavyStaticTransition 0.8s ease-out;
   }
 
-  @keyframes staticTransition {
+  @keyframes heavyStaticTransition {
     0% { opacity: 0; }
-    15% { opacity: 0.8; }
-    30% { opacity: 1; }
-    70% { opacity: 1; }
-    85% { opacity: 0.8; }
+    5% { opacity: 0.9; }
+    10% { opacity: 0.7; }
+    15% { opacity: 1; }
+    20% { opacity: 0.8; }
+    25% { opacity: 0.95; }
+    30% { opacity: 0.85; }
+    35% { opacity: 1; }
+    40% { opacity: 0.9; }
+    45% { opacity: 0.95; }
+    50% { opacity: 0.85; }
+    55% { opacity: 1; }
+    60% { opacity: 0.9; }
+    65% { opacity: 0.8; }
+    70% { opacity: 0.95; }
+    75% { opacity: 0.7; }
+    80% { opacity: 0.85; }
+    85% { opacity: 0.6; }
+    90% { opacity: 0.4; }
+    95% { opacity: 0.2; }
     100% { opacity: 0; }
   }
 
