@@ -23,10 +23,10 @@ export default function HeroSection() {
       // Preload and prepare video for smooth playback
       video.load();
       
-      // Handle seamless looping
+      // Handle seamless looping by preventing the default loop behavior
       const handleTimeUpdate = () => {
-        // When video is close to end, prepare for seamless loop
-        if (video.duration - video.currentTime < 0.1) {
+        // When video is very close to end, seamlessly jump to beginning
+        if (video.duration && video.currentTime >= video.duration - 0.5) {
           video.currentTime = 0;
         }
       };
@@ -43,14 +43,24 @@ export default function HeroSection() {
         video.playbackRate = 1.0;
       };
 
+      // Prevent the video from actually ending to avoid black screen
+      const handleEnded = (e: Event) => {
+        e.preventDefault();
+        const target = e.target as HTMLVideoElement;
+        target.currentTime = 0;
+        target.play();
+      };
+
       video.addEventListener('timeupdate', handleTimeUpdate);
       video.addEventListener('loadeddata', handleLoadedData);
       video.addEventListener('canplay', handleCanPlay);
+      video.addEventListener('ended', handleEnded);
 
       return () => {
         video.removeEventListener('timeupdate', handleTimeUpdate);
         video.removeEventListener('loadeddata', handleLoadedData);
         video.removeEventListener('canplay', handleCanPlay);
+        video.removeEventListener('ended', handleEnded);
       };
     }
   }, []);
@@ -62,7 +72,6 @@ export default function HeroSection() {
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover"
         autoPlay
-        loop
         muted
         playsInline
         preload="auto"
