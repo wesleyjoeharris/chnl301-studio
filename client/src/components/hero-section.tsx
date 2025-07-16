@@ -3,12 +3,14 @@ import { ChevronDown, Music } from "lucide-react";
 import { Music2 } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTVChannel } from "@/context/tv-channel-context";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function HeroSection() {
   const [location, setLocation] = useLocation();
   const { triggerChannelSwitch } = useTVChannel();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [leftHover, setLeftHover] = useState(false);
+  const [rightHover, setRightHover] = useState(false);
 
   const handleNavigation = (path: string) => {
     triggerChannelSwitch(path);
@@ -108,11 +110,63 @@ export default function HeroSection() {
       
       {/* Light overlay for better contrast */}
       <div className="absolute inset-0 bg-black bg-opacity-10"></div>
+      
+      {/* Static overlay for left side */}
+      <div 
+        className={`absolute left-0 top-0 w-1/2 h-full pointer-events-none transition-opacity duration-200 ${leftHover ? 'opacity-30' : 'opacity-0'}`}
+        style={{
+          background: `
+            repeating-linear-gradient(
+              0deg,
+              transparent,
+              transparent 2px,
+              rgba(255, 255, 255, 0.1) 2px,
+              rgba(255, 255, 255, 0.1) 4px
+            ),
+            repeating-linear-gradient(
+              90deg,
+              transparent,
+              transparent 2px,
+              rgba(255, 255, 255, 0.05) 2px,
+              rgba(255, 255, 255, 0.05) 4px
+            )
+          `,
+          animation: leftHover ? 'tv-static 0.1s infinite' : 'none'
+        }}
+      ></div>
+      
+      {/* Static overlay for right side */}
+      <div 
+        className={`absolute right-0 top-0 w-1/2 h-full pointer-events-none transition-opacity duration-200 ${rightHover ? 'opacity-30' : 'opacity-0'}`}
+        style={{
+          background: `
+            repeating-linear-gradient(
+              0deg,
+              transparent,
+              transparent 2px,
+              rgba(255, 255, 255, 0.1) 2px,
+              rgba(255, 255, 255, 0.1) 4px
+            ),
+            repeating-linear-gradient(
+              90deg,
+              transparent,
+              transparent 2px,
+              rgba(255, 255, 255, 0.05) 2px,
+              rgba(255, 255, 255, 0.05) 4px
+            )
+          `,
+          animation: rightHover ? 'tv-static 0.1s infinite' : 'none'
+        }}
+      ></div>
 
       {/* Action buttons positioned strategically over video without blocking content */}
       <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
         {/* Left side button - positioned to avoid video text */}
-        <div className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
+        <div 
+          className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto"
+          onMouseEnter={() => setLeftHover(true)}
+          onMouseLeave={() => setLeftHover(false)}
+        >
           <Button 
             className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-2xl backdrop-blur-md"
             onClick={() => handleNavigation('/artists')}
@@ -122,7 +176,11 @@ export default function HeroSection() {
         </div>
         
         {/* Right side button - positioned to avoid video text */}
-        <div className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto">
+        <div 
+          className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto"
+          onMouseEnter={() => setRightHover(true)}
+          onMouseLeave={() => setRightHover(false)}
+        >
           <Button 
             className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all shadow-2xl backdrop-blur-md"
             onClick={() => handleNavigation('/music')}

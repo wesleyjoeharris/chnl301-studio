@@ -158,6 +158,29 @@
     100% { opacity: 0.02; }
   }
 
+  @keyframes tv-static {
+    0% { 
+      filter: brightness(1) contrast(1); 
+      transform: translateX(0);
+    }
+    25% { 
+      filter: brightness(1.2) contrast(1.1); 
+      transform: translateX(-1px);
+    }
+    50% { 
+      filter: brightness(0.9) contrast(1.2); 
+      transform: translateX(1px);
+    }
+    75% { 
+      filter: brightness(1.1) contrast(0.9); 
+      transform: translateX(-0.5px);
+    }
+    100% { 
+      filter: brightness(1) contrast(1); 
+      transform: translateX(0);
+    }
+  }
+
   .tv-curvature {
     filter: 
       contrast(1.15) 
