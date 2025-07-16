@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, Music2, Music } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import { useTVChannel } from "@/context/tv-channel-context";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [location, setLocation] = useLocation();
   const { triggerChannelSwitch } = useTVChannel();
 
   useEffect(() => {
@@ -16,8 +18,11 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavigation = (sectionId: string) => {
-    triggerChannelSwitch(sectionId);
+  const handleNavigation = (path: string) => {
+    triggerChannelSwitch(path);
+    setTimeout(() => {
+      setLocation(path);
+    }, 300); // Delay to allow channel switch animation
   };
 
   return (
@@ -26,39 +31,52 @@ export default function Navigation() {
     }`}>
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="text-2xl font-bold text-blue-200 flex items-center">
+          <button 
+            onClick={() => handleNavigation('/')}
+            className="text-2xl font-bold text-blue-200 flex items-center hover:text-spotify-green transition-colors"
+          >
             <span className="mr-2 text-2xl">🌐</span>
             chnl301
-          </div>
+          </button>
           
           <div className="hidden md:flex space-x-10">
             <button 
-              onClick={() => handleNavigation('home')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
+              onClick={() => handleNavigation('/')}
+              className={`transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              }`}
             >
               Home
             </button>
             <button 
-              onClick={() => handleNavigation('about')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
+              onClick={() => handleNavigation('/artists')}
+              className={`transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/artists' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              }`}
             >
               Artists
             </button>
             <button 
-              onClick={() => handleNavigation('music')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
+              onClick={() => handleNavigation('/music')}
+              className={`transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/music' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              }`}
             >
               Music
             </button>
             <button 
-              onClick={() => handleNavigation('events')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
+              onClick={() => handleNavigation('/press')}
+              className={`transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/press' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              }`}
             >
               Press
             </button>
             <button 
-              onClick={() => handleNavigation('about-us')}
-              className="text-blue-200 hover:text-spotify-green transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition"
+              onClick={() => handleNavigation('/about')}
+              className={`transition-colors text-lg font-medium px-4 py-2 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/about' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              }`}
             >
               About
             </button>

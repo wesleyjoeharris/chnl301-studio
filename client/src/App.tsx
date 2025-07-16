@@ -7,12 +7,20 @@ import { AudioProvider } from "@/context/audio-context";
 import { TVChannelProvider, useTVChannel } from "@/context/tv-channel-context";
 import TVTransition from "@/components/tv-transition";
 import Home from "@/pages/home";
+import Artists from "@/pages/artists";
+import Music from "@/pages/music";
+import Press from "@/pages/press";
+import About from "@/pages/about";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/artists" component={Artists} />
+      <Route path="/music" component={Music} />
+      <Route path="/press" component={Press} />
+      <Route path="/about" component={About} />
       <Route component={NotFound} />
     </Switch>
   );

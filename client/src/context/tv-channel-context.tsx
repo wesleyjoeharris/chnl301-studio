@@ -1,20 +1,21 @@
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
+import { useLocation } from 'wouter';
 
 interface TVChannelContextType {
   currentChannel: number;
   isTransitioning: boolean;
   switchToChannel: (channel: number) => void;
-  triggerChannelSwitch: (sectionId: string) => void;
+  triggerChannelSwitch: (path: string) => void;
 }
 
 const TVChannelContext = createContext<TVChannelContextType | undefined>(undefined);
 
-const sectionChannels = {
-  'home': 1,
-  'about': 2,
-  'music': 3,
-  'events': 4,
-  'about-us': 5
+const pathChannels = {
+  '/': 1,
+  '/artists': 2,
+  '/music': 3,
+  '/press': 4,
+  '/about': 5
 };
 
 interface TVChannelProviderProps {
@@ -22,8 +23,19 @@ interface TVChannelProviderProps {
 }
 
 export function TVChannelProvider({ children }: TVChannelProviderProps) {
-  const [currentChannel, setCurrentChannel] = useState(1);
+  const [location] = useLocation();
+  const [currentChannel, setCurrentChannel] = useState(() => {
+    return pathChannels[location as keyof typeof pathChannels] || 1;
+  });
   const [isTransitioning, setIsTransitioning] = useState(false);
+
+  // Sync channel with current route
+  useEffect(() => {
+    const channelNumber = pathChannels[location as keyof typeof pathChannels];
+    if (channelNumber && channelNumber !== currentChannel) {
+      setCurrentChannel(channelNumber);
+    }
+  }, [location, currentChannel]);
 
   const switchToChannel = useCallback((channel: number) => {
     if (isTransitioning || channel === currentChannel) return;
@@ -37,31 +49,12 @@ export function TVChannelProvider({ children }: TVChannelProviderProps) {
     }, 1200);
   }, [currentChannel, isTransitioning]);
 
-  const triggerChannelSwitch = useCallback((sectionId: string) => {
-    const channelNumber = sectionChannels[sectionId as keyof typeof sectionChannels];
+  const triggerChannelSwitch = useCallback((path: string) => {
+    const channelNumber = pathChannels[path as keyof typeof pathChannels];
     if (channelNumber) {
       switchToChannel(channelNumber);
-      
-      // Scroll to section after transition
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          // Calculate offset to account for navigation bar
-          const navHeight = 80; // Height of navigation bar
-          const elementRect = element.getBoundingClientRect();
-          const absoluteElementTop = elementRect.top + window.pageYOffset;
-          const targetScrollTop = absoluteElementTop - navHeight;
-          
-          window.scrollTo({
-            top: targetScrollTop,
-            behavior: 'smooth'
-          });
-        } else {
-          console.error(`Element with ID '${sectionId}' not found`);
-        }
-      }, 600);
     } else {
-      console.error(`No channel mapped for section '${sectionId}'`);
+      console.error(`No channel mapped for path '${path}'`);
     }
   }, [switchToChannel]);
 
