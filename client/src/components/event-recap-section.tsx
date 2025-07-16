@@ -11,8 +11,8 @@ interface EventVideo {
   description: string;
 }
 
-// Placeholder data structure for events
-const eventVideos: EventVideo[] = [
+// Data structure for press items (videos and articles)
+const pressItems: EventVideo[] = [
   {
     id: 1,
     title: "Isaiah Bradshaw: 40 Days & 40 Nights",
@@ -24,21 +24,21 @@ const eventVideos: EventVideo[] = [
   },
   {
     id: 2,
-    title: "Studio Session Highlights",
-    date: "2024-02-28",
-    location: "Recording Studio",
-    thumbnailUrl: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450",
-    videoUrl: "#",
-    description: "Behind the scenes of our latest collaborative recording session"
+    title: "Life & Work with Isaiah Bradshaw of Mid City",
+    date: "",
+    location: "VoyageLA Interview",
+    thumbnailUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450",
+    videoUrl: "https://voyagela.com/interview/life-work-with-isaiah-bradshaw-of-mid-city/",
+    description: "In-depth interview exploring Isaiah Bradshaw's creative journey, artistic process, and the story behind his work in Mid City"
   },
   {
     id: 3,
-    title: "Community Showcase",
-    date: "2024-01-20",
-    location: "Community Center",
-    thumbnailUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450",
-    videoUrl: "#",
-    description: "Bringing music to the community with local artists and friends"
+    title: "Listening Now: Isaiah Bradshaw - Rebirth",
+    date: "",
+    location: "Last Day Deaf Feature",
+    thumbnailUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450",
+    videoUrl: "https://lastdaydeaf.com/listening-now-isaiah-bradshaw-rebirth/",
+    description: "Feature article highlighting Isaiah Bradshaw's latest project 'Rebirth' and his evolving sound as an artist"
   },
   {
     id: 4,
@@ -54,14 +54,6 @@ const eventVideos: EventVideo[] = [
 export default function EventRecapSection() {
   const [hoveredVideo, setHoveredVideo] = useState<number | null>(null);
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
-
   return (
     <section id="events" className="pt-32 pb-20 bg-dark-primary">
       <div className="container mx-auto px-6">
@@ -74,39 +66,37 @@ export default function EventRecapSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {eventVideos.map((video) => (
-            <div 
-              key={video.id}
-              className="bg-dark-secondary rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1"
-              onMouseEnter={() => setHoveredVideo(video.id)}
+          {pressItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.videoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-dark-secondary rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 block"
+              onMouseEnter={() => setHoveredVideo(item.id)}
               onMouseLeave={() => setHoveredVideo(null)}
             >
               <div className="relative group">
                 <img 
-                  src={video.thumbnailUrl} 
-                  alt={video.title}
+                  src={item.thumbnailUrl} 
+                  alt={item.title}
                   className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 
-                {/* Play button overlay */}
+                {/* Play button overlay for videos, article icon for articles */}
                 <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <button className="bg-spotify-green text-black rounded-full p-4 hover:bg-yellow-300 transition-colors duration-200">
                     <Play className="h-8 w-8" />
                   </button>
                 </div>
-
-                {/* Date badge */}
-                <div className="absolute top-4 left-4 bg-dark-primary bg-opacity-90 text-white px-3 py-1 rounded-full text-sm font-medium">
-                  {formatDate(video.date)}
-                </div>
               </div>
 
               <div className="p-6">
-                <h3 className="text-xl font-bold text-white mb-2">{video.title}</h3>
-                <p className="text-spotify-green text-sm font-medium mb-3">{video.location}</p>
-                <p className="text-gray-300 text-sm leading-relaxed">{video.description}</p>
+                <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+                <p className="text-spotify-green text-sm font-medium mb-3">{item.location}</p>
+                <p className="text-gray-300 text-sm leading-relaxed">{item.description}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
 
