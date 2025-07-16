@@ -48,12 +48,21 @@ export default function Footer() {
           
           <div>
             <h4 className="font-semibold mb-4">Contact</h4>
-            <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Booking</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Collaborations</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Press</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Support</a></li>
-            </ul>
+            <p className="text-muted mb-4">For all inquiries, please contact us through email or phone:</p>
+            <div className="space-y-2 text-muted">
+              <p>
+                <span className="font-medium">Email:</span>{' '}
+                <a href="mailto:chnl301music@gmail.com" className="text-spotify-green hover:underline">
+                  chnl301music@gmail.com
+                </a>
+              </p>
+              <p>
+                <span className="font-medium">Phone:</span>{' '}
+                <a href="tel:+18185649339" className="text-spotify-green hover:underline">
+                  (818) 564-9339
+                </a>
+              </p>
+            </div>
           </div>
         </div>
         
