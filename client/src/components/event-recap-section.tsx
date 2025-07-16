@@ -103,7 +103,7 @@ export default function EventRecapSection() {
         {/* Coming Soon message */}
         <div className="text-center mt-12">
           <p className="text-gray-400 text-lg">
-            More event videos coming soon! Follow us on social media to stay updated on upcoming shows.
+            Follow us on social media to stay updated on everything Chnl301.
           </p>
         </div>
       </div>
