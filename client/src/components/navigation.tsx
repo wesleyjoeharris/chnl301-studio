@@ -42,8 +42,8 @@ export default function Navigation() {
           <div className="hidden md:flex space-x-8 items-center">
             <button 
               onClick={() => handleNavigation('/')}
-              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
-                location === '/' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
               style={{ minWidth: '80px', display: 'block' }}
             >
@@ -51,8 +51,8 @@ export default function Navigation() {
             </button>
             <button 
               onClick={() => handleNavigation('/artists')}
-              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
-                location === '/artists' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/artists' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
               style={{ minWidth: '80px', display: 'block' }}
             >
@@ -60,8 +60,8 @@ export default function Navigation() {
             </button>
             <button 
               onClick={() => handleNavigation('/music')}
-              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
-                location === '/music' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/music' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
               style={{ minWidth: '80px', display: 'block' }}
             >
@@ -69,8 +69,8 @@ export default function Navigation() {
             </button>
             <button 
               onClick={() => handleNavigation('/press')}
-              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
-                location === '/press' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/press' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
               style={{ minWidth: '80px', display: 'block' }}
             >
@@ -78,8 +78,8 @@ export default function Navigation() {
             </button>
             <button 
               onClick={() => handleNavigation('/about')}
-              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
-                location === '/about' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
+              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+                location === '/about' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
               style={{ minWidth: '80px', display: 'block' }}
             >
