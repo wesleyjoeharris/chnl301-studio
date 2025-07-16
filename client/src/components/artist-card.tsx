@@ -59,22 +59,6 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
             </a>
           )}
         </div>
-
-        {/* Spotify Widget for Natty Clxssic */}
-        {artist.name === "Natty Clxssic" && (
-          <div className="mt-8 transition-all duration-300 ease-out group-hover:transform group-hover:translate-x-1">
-            <iframe 
-              src="https://open.spotify.com/embed/artist/7pat8iIVODW5NapgHcpNva?utm_source=generator&theme=0" 
-              width="100%" 
-              height="352" 
-              frameBorder="0" 
-              allowFullScreen={false}
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-              loading="lazy"
-              className="rounded-lg shadow-lg transition-all duration-300 ease-out hover:shadow-xl hover:shadow-spotify-green/10"
-            />
-          </div>
-        )}
       </div>
     </div>
   );
