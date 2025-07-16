@@ -39,45 +39,49 @@ export default function Navigation() {
             chnl301
           </button>
           
-          <div className="hidden md:flex space-x-10 items-center justify-center">
+          <div className="hidden md:flex space-x-8 items-center">
             <button 
               onClick={() => handleNavigation('/')}
-              className={`transition-colors text-lg font-medium px-4 py-3 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
               }`}
+              style={{ minWidth: '80px', display: 'block' }}
             >
               Home
             </button>
             <button 
               onClick={() => handleNavigation('/artists')}
-              className={`transition-colors text-lg font-medium px-4 py-3 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/artists' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
               }`}
+              style={{ minWidth: '80px', display: 'block' }}
             >
               Artists
             </button>
             <button 
               onClick={() => handleNavigation('/music')}
-              className={`transition-colors text-lg font-medium px-4 py-3 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/music' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
               }`}
+              style={{ minWidth: '80px', display: 'block' }}
             >
               Music
             </button>
             <button 
               onClick={() => handleNavigation('/press')}
-              className={`transition-colors text-lg font-medium px-4 py-3 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/press' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
               }`}
+              style={{ minWidth: '80px', display: 'block' }}
             >
               Press
             </button>
             <button 
               onClick={() => handleNavigation('/about')}
-              className={`transition-colors text-lg font-medium px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+              className={`transition-colors text-lg font-medium px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/about' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
               }`}
-              style={{ position: 'relative', zIndex: 1 }}
+              style={{ minWidth: '80px', display: 'block' }}
             >
               About
             </button>
