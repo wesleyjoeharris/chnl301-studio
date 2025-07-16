@@ -147,7 +147,6 @@ export default function MusicSection() {
                       />
                     </div>
                     <h4 className="font-bold text-xl mb-4">{nattyArtist.name}</h4>
-                    <p className="text-sm text-muted mb-4">Personal Playlist</p>
                     <a 
                       href={nattyPlaylist.spotifyUrl || '#'} 
                       target="_blank"
