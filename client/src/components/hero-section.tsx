@@ -3,10 +3,12 @@ import { ChevronDown, Music } from "lucide-react";
 import { Music2 } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTVChannel } from "@/context/tv-channel-context";
+import { useEffect, useRef } from "react";
 
 export default function HeroSection() {
   const [location, setLocation] = useLocation();
   const { triggerChannelSwitch } = useTVChannel();
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const handleNavigation = (path: string) => {
     triggerChannelSwitch(path);
@@ -15,33 +17,62 @@ export default function HeroSection() {
     }, 300); // Delay to allow channel switch animation
   };
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      // Preload and prepare video for smooth playback
+      video.load();
+      
+      // Handle seamless looping
+      const handleTimeUpdate = () => {
+        // When video is close to end, prepare for seamless loop
+        if (video.duration - video.currentTime < 0.1) {
+          video.currentTime = 0;
+        }
+      };
+
+      const handleLoadedData = () => {
+        console.log('Video loaded successfully');
+        video.playbackRate = 1.0;
+        // Start playing as soon as data is loaded
+        video.play().catch(e => console.log('Autoplay blocked:', e));
+      };
+
+      const handleCanPlay = () => {
+        console.log('Video ready to play');
+        video.playbackRate = 1.0;
+      };
+
+      video.addEventListener('timeupdate', handleTimeUpdate);
+      video.addEventListener('loadeddata', handleLoadedData);
+      video.addEventListener('canplay', handleCanPlay);
+
+      return () => {
+        video.removeEventListener('timeupdate', handleTimeUpdate);
+        video.removeEventListener('loadeddata', handleLoadedData);
+        video.removeEventListener('canplay', handleCanPlay);
+      };
+    }
+  }, []);
+
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background video */}
       <video
+        ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover"
         autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         poster=""
-        style={{ animationPlayState: 'running' }}
+        style={{ 
+          animationPlayState: 'running',
+          transform: 'translateZ(0)', // Hardware acceleration
+          willChange: 'transform'
+        }}
         onLoadStart={() => console.log('Video loading started')}
-        onLoadedData={() => {
-          console.log('Video loaded successfully');
-          const video = document.querySelector('video');
-          if (video) {
-            video.playbackRate = 1.00; // Set to normal speed
-          }
-        }}
-        onCanPlay={() => {
-          console.log('Video ready to play');
-          const video = document.querySelector('video');
-          if (video) {
-            video.playbackRate = 1.00; // Set to normal speed
-          }
-        }}
         onError={(e) => {
           console.error('Video failed to load:', e);
           console.error('Video error code:', e.currentTarget.error?.code);
