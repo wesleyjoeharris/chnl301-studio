@@ -115,7 +115,7 @@ export class MemStorage implements IStorage {
         name: "NoBryant",
         role: "",
         bio: "Kobe is a multidisciplinary creative and storyteller whose work bridges culture, community, and connection. Drawing inspiration from music, film, fashion, and the spaces where people come alive, he creates with an eye for authenticity and impact. As the founder of The Third Place, Kobe documents stories that celebrate identity and belonging, blending documentary, party culture, and human narrative into vibrant, cinematic experiences. With a passion for capturing what makes people and places unique, he brings a thoughtful, collaborative energy to every project he's part of.",
-        imageUrl: "/IMG_1148_1750235625689.jpeg",
+        imageUrl: "/IMG_7359_2_1752639999752.JPG",
         instagramUrl: "https://www.instagram.com/nobryant/?hl=en",
         instagramHandle: "@nobryant",
         twitterUrl: "#",
