@@ -178,7 +178,7 @@ export class MemStorage implements IStorage {
         artistId: 3,
         duration: "Playlist",
         spotifyUrl: "https://open.spotify.com/playlist/3YQJ5n0WWufygNc2zq8It6?si=XDDK8VZAQMikc6h9FCc_-w&pi=P4lO5AenRXqr_",
-        artworkUrl: "/natty-playlist-cover.jpg",
+        artworkUrl: "/natty-playlist-cover-v2.jpg",
         youtubeUrl: null
       },
       {
