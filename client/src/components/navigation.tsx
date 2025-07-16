@@ -30,7 +30,7 @@ export default function Navigation() {
       isScrolled ? 'bg-dark-primary/95 backdrop-blur-sm' : 'bg-dark-primary/95'
     }`}>
       <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between w-full">
           <button 
             onClick={() => handleNavigation('/')}
             className="text-2xl font-bold text-blue-200 flex items-center hover:text-spotify-green transition-colors"
@@ -39,7 +39,7 @@ export default function Navigation() {
             chnl301
           </button>
           
-          <div className="hidden md:flex space-x-10 items-center">
+          <div className="hidden md:flex space-x-10 items-center justify-center">
             <button 
               onClick={() => handleNavigation('/')}
               className={`transition-colors text-lg font-medium px-4 py-3 rounded-lg hover:bg-dark-tertiary nav-transition ${
@@ -74,9 +74,10 @@ export default function Navigation() {
             </button>
             <button 
               onClick={() => handleNavigation('/about')}
-              className={`transition-colors text-lg font-medium px-4 py-3 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-colors text-lg font-medium px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
                 location === '/about' ? 'text-spotify-green' : 'text-blue-200 hover:text-spotify-green'
               }`}
+              style={{ position: 'relative', zIndex: 1 }}
             >
               About
             </button>
