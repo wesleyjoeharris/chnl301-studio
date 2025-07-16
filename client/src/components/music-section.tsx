@@ -29,7 +29,7 @@ export default function MusicSection() {
 
   if (isLoading) {
     return (
-      <section id="music" className="py-20 bg-dark-primary">
+      <section id="music" className="pt-32 pb-20 bg-dark-primary">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <Skeleton className="h-12 w-64 mx-auto mb-4" />
@@ -61,7 +61,7 @@ export default function MusicSection() {
   }
 
   return (
-    <section id="music" className="py-20 bg-dark-primary">
+    <section id="music" className="pt-32 pb-20 bg-dark-primary">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Our Music</h2>

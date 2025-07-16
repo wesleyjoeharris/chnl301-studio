@@ -1,6 +1,6 @@
 export default function AboutSection() {
   return (
-    <section id="about-us" className="py-20 bg-dark-tertiary">
+    <section id="about-us" className="pt-32 pb-20 bg-dark-tertiary">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">About Chnl301</h2>

@@ -63,7 +63,7 @@ export default function EventRecapSection() {
   };
 
   return (
-    <section id="events" className="py-20 bg-dark-primary">
+    <section id="events" className="pt-32 pb-20 bg-dark-primary">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">Press</h2>

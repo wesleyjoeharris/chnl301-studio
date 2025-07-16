@@ -10,7 +10,7 @@ export default function ArtistsSection() {
 
   if (error) {
     return (
-      <section id="about" className="py-20 bg-dark-secondary">
+      <section id="about" className="pt-32 pb-20 bg-dark-secondary">
         <div className="container mx-auto px-6">
           <div className="text-center">
             <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">Artists</h2>
@@ -23,7 +23,7 @@ export default function ArtistsSection() {
   }
 
   return (
-    <section id="about" className="py-20 bg-dark-secondary">
+    <section id="about" className="pt-32 pb-20 bg-dark-secondary">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">Artists</h2>
