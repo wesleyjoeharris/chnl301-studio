@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="bg-dark-primary py-12 border-t border-dark-tertiary">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           <div>
             <div className="text-2xl font-bold text-spotify-green mb-4">Chnl301</div>
             <p className="text-muted mb-4">
@@ -44,25 +44,7 @@ export default function Footer() {
             </div>
           </div>
           
-          <div>
-            <h4 className="font-semibold mb-4">Music</h4>
-            <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Latest Releases</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">All Albums</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Singles</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Collaborations</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="font-semibold mb-4">Beats</h4>
-            <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Beat Store</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Exclusive Beats</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Custom Orders</a></li>
-              <li><a href="#" className="hover:text-blue-200 transition-colors">Licensing</a></li>
-            </ul>
-          </div>
+
           
           <div>
             <h4 className="font-semibold mb-4">Contact</h4>
