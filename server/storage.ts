@@ -148,7 +148,7 @@ export class MemStorage implements IStorage {
         youtubeUrl: "https://youtu.be/eUr5pWT3LPU"
       },
       {
-        title: "Ronnie On The Weekend/Who's Fault",
+        title: "Ronnie On The Weekend",
         artistId: 1,
         duration: "3:45",
         spotifyUrl: null,
