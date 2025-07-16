@@ -1,5 +1,5 @@
 import { Instagram } from "lucide-react";
-import { SiSpotify } from "react-icons/si";
+import { SiSpotify, SiX } from "react-icons/si";
 import type { Artist } from "@shared/schema";
 
 interface ArtistCardProps {
@@ -56,6 +56,17 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
             >
               <Instagram className="mr-2 text-lg transition-all duration-300 ease-out hover:scale-110 hover:rotate-12" />
               {artist.instagramHandle || `@${artist.instagramUrl?.split('/').pop()?.replace(/\?.*/, '') || 'instagram'}`}
+            </a>
+          )}
+          {artist.name === "Colocho" && (
+            <a 
+              href="https://x.com/_colochox" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-spotify-green hover:underline flex items-center transition-all duration-300 ease-out hover:transform hover:translate-x-1 hover:text-spotify-green hover:drop-shadow-lg hover:drop-shadow-spotify-green/50 group-hover:transform group-hover:scale-105 w-fit"
+            >
+              <SiX className="mr-2 text-lg transition-all duration-300 ease-out hover:scale-110 hover:rotate-12" />
+              @_colochox
             </a>
           )}
         </div>
