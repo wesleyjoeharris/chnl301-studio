@@ -29,13 +29,13 @@ export default function ArtistsSection() {
           <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">Artists</h2>
           <p className="text-gray-400 text-xl mb-4">The unique voices</p>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Four unique voices, one collective vision. Discover the stories behind Chnl301.
+            Five unique voices, one collective vision. Discover the stories behind Chnl301.
           </p>
         </div>
 
         <div className="max-w-6xl mx-auto">
           {isLoading ? (
-            Array.from({ length: 4 }).map((_, i) => (
+            Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="flex flex-col lg:flex-row gap-8 mb-16 last:mb-0">
                 <div className="lg:w-1/3 flex-shrink-0">
                   <Skeleton className="w-full aspect-square rounded-lg" />
