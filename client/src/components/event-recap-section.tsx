@@ -38,7 +38,7 @@ const pressItems: EventVideo[] = [
     location: "Last Day Deaf Feature",
     thumbnailUrl: "https://lastdaydeaf.com/wp-content/uploads/2024/11/Isaiah-Bradshaw-Rebirth.jpg",
     videoUrl: "https://lastdaydeaf.com/listening-now-isaiah-bradshaw-rebirth/",
-    description: "Feature article highlighting Isaiah Bradshaw's latest project 'Rebirth' and his evolving sound as an artist"
+    description: "Feature article highlighting Isaiah Bradshaw's latest song 'Rebirth' and his evolving sound as an artist"
   },
   {
     id: 4,
