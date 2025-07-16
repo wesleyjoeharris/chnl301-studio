@@ -27,7 +27,7 @@ const pressItems: EventVideo[] = [
     title: "Life & Work with Isaiah Bradshaw of Mid City",
     date: "",
     location: "VoyageLA Interview",
-    thumbnailUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450",
+    thumbnailUrl: "https://cdn.voyagela.com/wp-content/uploads/2023/11/c-PersonalIsaiahBradshaw__isah004053_1698731332356-1000x600.jpg",
     videoUrl: "https://voyagela.com/interview/life-work-with-isaiah-bradshaw-of-mid-city/",
     description: "In-depth interview exploring Isaiah Bradshaw's creative journey, artistic process, and the story behind his work in Mid City"
   },
@@ -36,7 +36,7 @@ const pressItems: EventVideo[] = [
     title: "Listening Now: Isaiah Bradshaw - Rebirth",
     date: "",
     location: "Last Day Deaf Feature",
-    thumbnailUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450",
+    thumbnailUrl: "https://lastdaydeaf.com/wp-content/uploads/2024/11/Isaiah-Bradshaw-Rebirth.jpg",
     videoUrl: "https://lastdaydeaf.com/listening-now-isaiah-bradshaw-rebirth/",
     description: "Feature article highlighting Isaiah Bradshaw's latest project 'Rebirth' and his evolving sound as an artist"
   },
