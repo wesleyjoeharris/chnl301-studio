@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Play, Pause } from "lucide-react";
+import { Globe, Pause } from "lucide-react";
 
 interface EventVideo {
   id: number;
@@ -101,10 +101,10 @@ export default function EventRecapSection() {
                   className="w-full h-48 sm:h-56 lg:h-64 object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 
-                {/* Play button overlay for videos, article icon for articles */}
+                {/* Global signal overlay for press articles */}
                 <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <button className="bg-spotify-green text-black rounded-full p-3 sm:p-4 hover:bg-yellow-300 transition-colors duration-200">
-                    <Play className="h-6 w-6 sm:h-8 sm:w-8" />
+                    <Globe className="h-6 w-6 sm:h-8 sm:w-8" />
                   </button>
                 </div>
               </div>
