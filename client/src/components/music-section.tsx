@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import SongCard from "@/components/song-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SiSpotify } from "react-icons/si";
+import { SiSpotify, SiX } from "react-icons/si";
 import { Instagram, Youtube } from "lucide-react";
 import type { Artist, Song } from "@shared/schema";
 
@@ -205,6 +205,16 @@ export default function MusicSection() {
                       className="text-muted hover:text-white transition-colors"
                     >
                       <Instagram className="text-xl" />
+                    </a>
+                  )}
+                  {artist.name === "Colocho" && (
+                    <a 
+                      href="https://x.com/_colochox" 
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted hover:text-white transition-colors"
+                    >
+                      <SiX className="text-xl" />
                     </a>
                   )}
                 </div>

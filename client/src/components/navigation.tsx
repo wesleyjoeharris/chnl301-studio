@@ -29,7 +29,7 @@ export default function Navigation() {
     <nav className={`fixed top-0 w-full z-50 border-b border-dark-tertiary transition-all duration-300 ${
       isScrolled ? 'bg-dark-primary/95 backdrop-blur-sm' : 'bg-dark-primary/95'
     }`}>
-      <div className="container mx-auto px-6 py-4">
+      <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4">
         <div className="flex items-center justify-between w-full">
           <button 
             onClick={() => handleNavigation('/')}
@@ -39,49 +39,49 @@ export default function Navigation() {
             chnl301
           </button>
           
-          <div className="hidden md:flex space-x-8 items-center">
+          <div className="hidden md:flex space-x-2 lg:space-x-8 items-center">
             <button 
               onClick={() => handleNavigation('/')}
-              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-all duration-300 text-sm lg:text-lg font-semibold px-3 lg:px-6 py-2 lg:py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
-              style={{ minWidth: '80px', display: 'block' }}
+              style={{ minWidth: '60px', display: 'block' }}
             >
               Home
             </button>
             <button 
               onClick={() => handleNavigation('/artists')}
-              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-all duration-300 text-sm lg:text-lg font-semibold px-3 lg:px-6 py-2 lg:py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/artists' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
-              style={{ minWidth: '80px', display: 'block' }}
+              style={{ minWidth: '60px', display: 'block' }}
             >
               Artists
             </button>
             <button 
               onClick={() => handleNavigation('/music')}
-              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-all duration-300 text-sm lg:text-lg font-semibold px-3 lg:px-6 py-2 lg:py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/music' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
-              style={{ minWidth: '80px', display: 'block' }}
+              style={{ minWidth: '60px', display: 'block' }}
             >
               Music
             </button>
             <button 
               onClick={() => handleNavigation('/press')}
-              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-all duration-300 text-sm lg:text-lg font-semibold px-3 lg:px-6 py-2 lg:py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/press' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
-              style={{ minWidth: '80px', display: 'block' }}
+              style={{ minWidth: '60px', display: 'block' }}
             >
               Press
             </button>
             <button 
               onClick={() => handleNavigation('/about')}
-              className={`transition-all duration-300 text-lg font-semibold px-6 py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
+              className={`transition-all duration-300 text-sm lg:text-lg font-semibold px-3 lg:px-6 py-2 lg:py-4 rounded-lg hover:bg-dark-tertiary nav-transition ${
                 location === '/about' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
               }`}
-              style={{ minWidth: '80px', display: 'block' }}
+              style={{ minWidth: '60px', display: 'block' }}
             >
               About
             </button>
