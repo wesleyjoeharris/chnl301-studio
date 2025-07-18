@@ -205,6 +205,14 @@ export class MemStorage implements IStorage {
         artworkUrl: "https://img.youtube.com/vi/ITvU5D82Yws/maxresdefault.jpg",
         youtubeUrl: "https://youtu.be/ITvU5D82Yws?si=Svoc3Ny9z0exGBkD"
       },
+      {
+        title: "New Video",
+        artistId: 3,
+        duration: "TBD",
+        spotifyUrl: null,
+        artworkUrl: "https://img.youtube.com/vi/pt_nb3SssIc/maxresdefault.jpg",
+        youtubeUrl: "https://www.youtube.com/watch?v=pt_nb3SssIc"
+      },
 
     ];
 
