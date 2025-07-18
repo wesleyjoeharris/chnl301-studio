@@ -161,32 +161,53 @@ export default function HeroSection() {
 
       {/* Action buttons positioned strategically over video without blocking content */}
       <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-        {/* Left side button - positioned to avoid video text */}
-        <div 
-          className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto"
-          onMouseEnter={() => setLeftHover(true)}
-          onMouseLeave={() => setLeftHover(false)}
-        >
-          <Button 
-            className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-125 hover:shadow-3xl active:scale-110 shadow-2xl backdrop-blur-md"
-            onClick={() => handleNavigation('/artists')}
+        {/* Desktop buttons */}
+        <div className="hidden md:contents">
+          {/* Left side button - positioned to avoid video text */}
+          <div 
+            className="absolute left-8 top-1/2 transform -translate-y-1/2 pointer-events-auto"
+            onMouseEnter={() => setLeftHover(true)}
+            onMouseLeave={() => setLeftHover(false)}
           >
-            Meet the Artists
-          </Button>
+            <Button 
+              className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-125 hover:shadow-3xl active:scale-110 shadow-2xl backdrop-blur-md"
+              onClick={() => handleNavigation('/artists')}
+            >
+              Meet the Artists
+            </Button>
+          </div>
+          
+          {/* Right side button - positioned to avoid video text */}
+          <div 
+            className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto"
+            onMouseEnter={() => setRightHover(true)}
+            onMouseLeave={() => setRightHover(false)}
+          >
+            <Button 
+              className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-125 hover:shadow-3xl active:scale-110 shadow-2xl backdrop-blur-md"
+              onClick={() => handleNavigation('/music')}
+            >
+              Discover the Music
+            </Button>
+          </div>
         </div>
         
-        {/* Right side button - positioned to avoid video text */}
-        <div 
-          className="absolute right-8 top-1/2 transform -translate-y-1/2 pointer-events-auto"
-          onMouseEnter={() => setRightHover(true)}
-          onMouseLeave={() => setRightHover(false)}
-        >
-          <Button 
-            className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-125 hover:shadow-3xl active:scale-110 shadow-2xl backdrop-blur-md"
-            onClick={() => handleNavigation('/music')}
-          >
-            Discover the Music
-          </Button>
+        {/* Mobile buttons - stacked vertically at bottom */}
+        <div className="md:hidden absolute bottom-20 left-1/2 transform -translate-x-1/2 pointer-events-auto">
+          <div className="flex flex-col space-y-4 items-center">
+            <Button 
+              className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-110 shadow-2xl backdrop-blur-md text-sm"
+              onClick={() => handleNavigation('/artists')}
+            >
+              Meet the Artists
+            </Button>
+            <Button 
+              className="border-2 border-white bg-black/60 hover:bg-white hover:text-black text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-110 shadow-2xl backdrop-blur-md text-sm"
+              onClick={() => handleNavigation('/music')}
+            >
+              Discover the Music
+            </Button>
+          </div>
         </div>
       </div>
 

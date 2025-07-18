@@ -8,7 +8,7 @@ export default function AboutSection() {
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
             <div className="space-y-6">
               <h3 className="text-2xl font-bold text-white mb-4">
                 A Collective Vision
@@ -34,21 +34,21 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div className="mt-16 text-center">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-dark-secondary p-8 rounded-xl">
+          <div className="mt-12 md:mt-16 text-center">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+              <div className="bg-dark-secondary p-6 md:p-8 rounded-xl">
                 <h4 className="text-xl font-bold text-white mb-4">Innovation</h4>
                 <p className="text-gray-300">
                   Pushing creative boundaries and exploring new sonic territories through collaborative artistry.
                 </p>
               </div>
-              <div className="bg-dark-secondary p-8 rounded-xl">
+              <div className="bg-dark-secondary p-6 md:p-8 rounded-xl">
                 <h4 className="text-xl font-bold text-white mb-4">Authenticity</h4>
                 <p className="text-gray-300">
                   Staying true to our individual voices while creating something greater together.
                 </p>
               </div>
-              <div className="bg-dark-secondary p-8 rounded-xl">
+              <div className="bg-dark-secondary p-6 md:p-8 rounded-xl">
                 <h4 className="text-xl font-bold text-white mb-4">Connection</h4>
                 <p className="text-gray-300">
                   Building bridges across cultures and communities through the universal language of music.

@@ -6,6 +6,7 @@ import { useTVChannel } from "@/context/tv-channel-context";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location, setLocation] = useLocation();
   const { triggerChannelSwitch } = useTVChannel();
 
@@ -20,6 +21,7 @@ export default function Navigation() {
 
   const handleNavigation = (path: string) => {
     triggerChannelSwitch(path);
+    setIsMobileMenuOpen(false); // Close mobile menu when navigating
     setTimeout(() => {
       setLocation(path);
     }, 300); // Delay to allow channel switch animation
@@ -87,11 +89,66 @@ export default function Navigation() {
             </button>
           </div>
           
-          <Button variant="ghost" size="sm" className="md:hidden text-blue-200">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="md:hidden text-blue-200"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
             <Menu className="h-6 w-6" />
           </Button>
         </div>
       </div>
+      
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-dark-primary/98 backdrop-blur-sm border-t border-dark-tertiary">
+          <div className="container mx-auto px-4 py-4">
+            <div className="flex flex-col space-y-2">
+              <button 
+                onClick={() => handleNavigation('/')}
+                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                  location === '/' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
+                }`}
+              >
+                Home
+              </button>
+              <button 
+                onClick={() => handleNavigation('/artists')}
+                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                  location === '/artists' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
+                }`}
+              >
+                Artists
+              </button>
+              <button 
+                onClick={() => handleNavigation('/music')}
+                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                  location === '/music' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
+                }`}
+              >
+                Music
+              </button>
+              <button 
+                onClick={() => handleNavigation('/press')}
+                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                  location === '/press' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
+                }`}
+              >
+                Press
+              </button>
+              <button 
+                onClick={() => handleNavigation('/about')}
+                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                  location === '/about' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
+                }`}
+              >
+                About
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

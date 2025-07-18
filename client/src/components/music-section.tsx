@@ -165,7 +165,7 @@ export default function MusicSection() {
           {/* Artist Spotify Profiles */}
           <div className="max-w-5xl mx-auto">
             <h3 className="text-2xl font-bold mb-12 text-center">Follow Our Artists</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {artists?.map((artist) => (
               <div key={artist.id} className="bg-dark-secondary rounded-xl p-6 text-center hover:bg-dark-tertiary transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
                 <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden">
