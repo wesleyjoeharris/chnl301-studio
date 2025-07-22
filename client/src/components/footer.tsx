@@ -12,9 +12,11 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <a 
-                href="#" 
+                href="https://www.instagram.com/chnl301/" 
                 className="text-muted hover:text-spotify-green transition-colors"
                 aria-label="Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Instagram className="text-xl" />
               </a>
