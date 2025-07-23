@@ -104,6 +104,27 @@ export default function Navigation() {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-dark-primary/98 backdrop-blur-sm border-t border-dark-tertiary">
           <div className="container mx-auto px-4 py-4">
+            {/* Featured tabs - Artists and Music side by side */}
+            <div className="flex justify-between mb-4 gap-2">
+              <button 
+                onClick={() => handleNavigation('/artists')}
+                className={`flex-1 text-center transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                  location === '/artists' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
+                }`}
+              >
+                Meet the Artists
+              </button>
+              <button 
+                onClick={() => handleNavigation('/music')}
+                className={`flex-1 text-center transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                  location === '/music' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
+                }`}
+              >
+                Discover the Music
+              </button>
+            </div>
+            
+            {/* Other navigation items */}
             <div className="flex flex-col space-y-2">
               <button 
                 onClick={() => handleNavigation('/')}
@@ -112,22 +133,6 @@ export default function Navigation() {
                 }`}
               >
                 Home
-              </button>
-              <button 
-                onClick={() => handleNavigation('/artists')}
-                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
-                  location === '/artists' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
-                }`}
-              >
-                Artists
-              </button>
-              <button 
-                onClick={() => handleNavigation('/music')}
-                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
-                  location === '/music' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
-                }`}
-              >
-                Music
               </button>
               <button 
                 onClick={() => handleNavigation('/press')}
