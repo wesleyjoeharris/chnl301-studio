@@ -118,15 +118,26 @@ export default function HeroSection() {
         onLoadedMetadata={() => {
           if (videoRef.current) {
             videoRef.current.style.opacity = '1';
+            videoRef.current.style.display = 'block';
+          }
+          // Hide fallback when video loads successfully
+          const fallback = document.getElementById('fallback-bg');
+          if (fallback) {
+            fallback.style.display = 'none';
           }
         }}
         onError={(e) => {
           console.error('Video failed to load:', e);
           console.error('Video error code:', e.currentTarget.error?.code);
           console.error('Video error message:', e.currentTarget.error?.message);
+          // Show fallback immediately if video fails
           const fallback = document.getElementById('fallback-bg');
           if (fallback) {
             fallback.style.display = 'block';
+          }
+          // Hide the video element if it fails
+          if (videoRef.current) {
+            videoRef.current.style.display = 'none';
           }
         }}
         onPlay={() => {
