@@ -45,7 +45,7 @@ function TVContent() {
             </TVTransition>
           </div>
         </div>
-        <div className="tv-brand">CHNL301</div>
+        <div className="tv-brand">chnl301</div>
       </div>
     </div>
   );

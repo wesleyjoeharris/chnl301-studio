@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-8">
           <div>
-            <div className="text-2xl font-bold text-spotify-green mb-4">Chnl301</div>
+            <div className="text-2xl font-bold text-spotify-green mb-4">chnl301</div>
             <p className="text-muted mb-4">
               A collective pushing the boundaries of modern music
             </p>

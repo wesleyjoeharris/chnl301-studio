@@ -79,7 +79,7 @@ export default function EventRecapSection() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 text-gray-400">Press</h2>
           <p className="text-gray-400 text-lg sm:text-xl mb-3 sm:mb-4">Media Coverage & Features</p>
           <p className="text-gray-400 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto px-4 sm:px-0">
-            Discover where CHNL301 artists have been featured in documentaries, interviews, and media showcases highlighting their creative journeys and musical contributions.
+            Discover where chnl301 artists have been featured in documentaries, interviews, and media showcases highlighting their creative journeys and musical contributions.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export default function EventRecapSection() {
         {/* Coming Soon message */}
         <div className="text-center mt-8 sm:mt-12 px-4 sm:px-0">
           <p className="text-gray-400 text-sm sm:text-base lg:text-lg">
-            Follow us on social media to stay updated on everything Chnl301.
+            Follow us on social media to stay updated on everything chnl301.
           </p>
         </div>
       </div>

@@ -3,7 +3,7 @@ export default function AboutSection() {
     <section id="about-us" className="pt-32 pb-20 bg-dark-tertiary">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">About Chnl301</h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">About chnl301</h2>
           <p className="text-gray-400 text-xl mb-4">Our Story</p>
         </div>
 
@@ -14,7 +14,7 @@ export default function AboutSection() {
                 A Collective Vision
               </h3>
               <p className="text-gray-300 text-lg leading-relaxed">
-                Chnl301 is more than a music collective—it's a creative movement that brings together diverse voices and innovative sounds. Born from the shared vision of artists who believe in pushing boundaries and creating authentic connections through music.
+                chnl301 is more than a music collective—it's a creative movement that brings together diverse voices and innovative sounds. Born from the shared vision of artists who believe in pushing boundaries and creating authentic connections through music.
               </p>
               <p className="text-gray-300 text-lg leading-relaxed">
                 Our collective represents the convergence of different musical traditions, cultural backgrounds, and artistic perspectives, creating a unique sonic landscape that resonates across communities and generations.
