@@ -6,15 +6,16 @@ import EmergencyVideo from "@/components/emergency-video";
 export default function Home() {
   return (
     <div className="min-h-screen bg-dark-primary text-white relative">
-      {/* DIRECT VIDEO BACKGROUND - NO COMPONENTS */}
-      <div className="fixed inset-0 w-full h-full">
+      {/* DIRECT VIDEO BACKGROUND - MOBILE OPTIMIZED */}
+      <div className="fixed inset-0 w-screen h-screen overflow-hidden">
         <video
-          className="w-full h-full object-cover"
+          className="w-screen h-screen object-cover object-center"
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
+          style={{ minWidth: '100vw', minHeight: '100vh' }}
           onError={() => console.log('Video failed to load')}
           onLoadStart={() => console.log('Video starting to load')}
           onCanPlay={() => console.log('Video can play')}
@@ -25,11 +26,21 @@ export default function Home() {
       </div>
       
       <Navigation />
-      <main className="relative z-20">
-        <section className="min-h-screen flex items-center justify-center">
-          <div className="text-center text-white px-4 sm:px-6 lg:px-8">
-            <h1 className="text-4xl sm:text-6xl lg:text-8xl font-bold mb-2 sm:mb-4">chnl301</h1>
-            <p className="text-lg sm:text-xl lg:text-2xl opacity-90">Music Collective</p>
+      <main className="relative z-20 min-h-screen">
+        <section className="min-h-screen flex items-center justify-center px-4 py-safe">
+          <div className="text-center text-white w-full max-w-sm sm:max-w-md lg:max-w-4xl">
+            <h1 className="text-3xl xs:text-4xl sm:text-6xl lg:text-8xl font-bold mb-1 sm:mb-2 lg:mb-4 leading-tight">chnl301</h1>
+            <p className="text-base sm:text-lg lg:text-2xl opacity-90 mb-6 sm:mb-8">Music Collective</p>
+            
+            {/* Mobile-friendly touch targets */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
+              <button className="w-full sm:w-auto bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full text-white font-medium hover:bg-opacity-30 transition-all touch-manipulation min-h-[48px]">
+                Meet the Artists
+              </button>
+              <button className="w-full sm:w-auto bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full text-white font-medium hover:bg-opacity-30 transition-all touch-manipulation min-h-[48px]">
+                Discover Music
+              </button>
+            </div>
           </div>
         </section>
       </main>

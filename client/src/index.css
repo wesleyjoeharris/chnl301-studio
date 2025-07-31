@@ -64,6 +64,14 @@
   body {
     @apply font-sans antialiased bg-[--dark-primary] text-white;
     font-family: 'Inter', sans-serif;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   .font-monoton {
@@ -73,6 +81,29 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* iPhone and mobile optimizations */
+@supports (padding: max(0px)) {
+  .py-safe {
+    padding-top: max(env(safe-area-inset-top), 1rem);
+    padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+  }
+}
+
+/* Extra small screens (iPhone SE, etc.) */
+@media (max-width: 375px) {
+  .xs\:text-4xl {
+    font-size: 2rem !important;
+    line-height: 1 !important;
+  }
+}
+
+/* Touch improvements for mobile */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 
   /* Video Game Style Button Hover Effects */
   .shadow-3xl {
@@ -500,7 +531,6 @@
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
-}
 
 @layer utilities {
   .text-spotify-green {
