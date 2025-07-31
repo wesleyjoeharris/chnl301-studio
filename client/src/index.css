@@ -575,3 +575,54 @@
 .hero-overlay {
   background: linear-gradient(90deg, rgba(29, 185, 84, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);
 }
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .tv-bezel {
+    margin: 0.5rem;
+    padding: 0.5rem;
+  }
+  
+  .tv-screen {
+    border-radius: 8px;
+  }
+  
+  /* Reduce complex animations on mobile */
+  .tv-static,
+  .tv-glow {
+    opacity: 0.3;
+  }
+  
+  /* Ensure touch targets are large enough */
+  button, .button, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Better text readability on mobile */
+  h1 {
+    font-size: 2.5rem !important;
+  }
+  
+  /* Make video more mobile-friendly */
+  video {
+    object-position: center center;
+  }
+}
+
+@media (max-width: 480px) {
+  .tv-bezel {
+    margin: 0.25rem;
+    padding: 0.25rem;
+  }
+  
+  h1 {
+    font-size: 2rem !important;
+  }
+  
+  /* Stack navigation vertically on very small screens */
+  .navigation-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
