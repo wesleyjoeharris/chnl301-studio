@@ -32,7 +32,7 @@ export default function HeroSection() {
         }
       };
 
-      // Timeout fallback - if video doesn't load in 10 seconds, show gradient
+      // Timeout fallback - if video doesn't load in 5 seconds, show gradient
       const videoTimeout = setTimeout(() => {
         console.log('Video loading timeout - showing fallback');
         const fallback = document.getElementById('fallback-bg');
@@ -42,7 +42,7 @@ export default function HeroSection() {
         if (video) {
           video.style.display = 'none';
         }
-      }, 10000);
+      }, 5000);
 
       const handleLoadedData = () => {
         console.log('Video loaded successfully');
@@ -109,11 +109,6 @@ export default function HeroSection() {
         }}
         onLoadStart={() => {
           console.log('Video loading started');
-          // Show fallback while loading
-          const fallback = document.getElementById('fallback-bg');
-          if (fallback) {
-            fallback.style.display = 'block';
-          }
         }}
         onCanPlay={() => {
           console.log('Video can play');
@@ -173,7 +168,7 @@ export default function HeroSection() {
       {/* Fallback background */}
       <div 
         className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black" 
-        style={{ display: 'block', zIndex: 1 }} 
+        style={{ display: 'none', zIndex: 1 }} 
         id="fallback-bg"
       ></div>
       
