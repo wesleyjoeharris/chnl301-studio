@@ -107,7 +107,7 @@ export default function HeroSection() {
           zIndex: 2 // Above fallback background
         }}
         onLoadStart={() => {
-          console.log('Video loading started');
+          console.log('Video loading started - v2');
         }}
         onCanPlay={() => {
           console.log('Video can play');

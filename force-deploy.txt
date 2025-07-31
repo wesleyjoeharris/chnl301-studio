@@ -1,0 +1,3 @@
+Force deployment update - July 31, 2025 at 4:20 AM
+Video loading fixes applied
+Build hash: index-BzOqPFl0.js
