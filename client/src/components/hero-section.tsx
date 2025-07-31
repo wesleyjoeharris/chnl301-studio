@@ -19,72 +19,13 @@ export default function HeroSection() {
     }, 300); // Delay to allow channel switch animation
   };
 
+  // EMERGENCY FIX - ULTRA SIMPLE VIDEO
   useEffect(() => {
     const video = videoRef.current;
     if (video) {
-      // Set initial state - video visible by default
-      video.style.opacity = '1';
-      
-      // Handle seamless looping
-      const handleTimeUpdate = () => {
-        if (video.duration && video.currentTime >= video.duration - 0.5) {
-          video.currentTime = 0;
-        }
-      };
-
-      // Timeout fallback - if video doesn't load in 10 seconds, show gradient
-      const videoTimeout = setTimeout(() => {
-        console.log('Video loading timeout - showing fallback');
-        const fallback = document.getElementById('fallback-bg');
-        if (fallback) {
-          fallback.style.display = 'block';
-        }
-        if (video) {
-          video.style.display = 'none';
-        }
-      }, 10000);
-
-      const handleLoadedData = () => {
-        console.log('Video loaded successfully');
-        clearTimeout(videoTimeout);
-        
-        // Hide fallback when video loads
-        const fallback = document.getElementById('fallback-bg');
-        if (fallback) {
-          fallback.style.display = 'none';
-        }
-        
-        video.style.opacity = '1';
-        video.style.display = 'block';
-        
-        // Try to play
-        video.play().catch(e => {
-          console.log('Autoplay blocked:', e);
-          video.controls = true;
-        });
-      };
-
-      // Handle video ending for seamless loop
-      const handleEnded = (e: Event) => {
-        e.preventDefault();
-        const target = e.target as HTMLVideoElement;
-        target.currentTime = 0;
-        target.play();
-      };
-
-      video.addEventListener('timeupdate', handleTimeUpdate);
-      video.addEventListener('loadeddata', handleLoadedData);
-      video.addEventListener('ended', handleEnded);
-
-      // Load the video
-      video.load();
-
-      return () => {
-        clearTimeout(videoTimeout);
-        video.removeEventListener('timeupdate', handleTimeUpdate);
-        video.removeEventListener('loadeddata', handleLoadedData);
-        video.removeEventListener('ended', handleEnded);
-      };
+      video.play().catch(() => {
+        console.log('Autoplay failed');
+      });
     }
   }, []);
 
@@ -98,67 +39,10 @@ export default function HeroSection() {
         muted
         loop
         playsInline
-        preload="none"
+        preload="auto"
         style={{ 
-          animationPlayState: 'running',
-          transform: 'translateZ(0)', // Hardware acceleration
-          willChange: 'transform',
-          opacity: 1, // Show video by default
-          zIndex: 2 // Above fallback background
+          zIndex: 10
         }}
-        onLoadStart={() => {
-          console.log('Video loading started - v2');
-        }}
-        onCanPlay={() => {
-          console.log('Video can play');
-          if (videoRef.current) {
-            videoRef.current.style.opacity = '1';
-            videoRef.current.style.display = 'block';
-            // Try to play after it can play
-            videoRef.current.play().catch(e => {
-              console.log('Autoplay blocked, showing controls');
-              if (videoRef.current) {
-                videoRef.current.controls = true;
-              }
-            });
-          }
-          // Hide fallback when video is ready
-          const fallback = document.getElementById('fallback-bg');
-          if (fallback) {
-            fallback.style.display = 'none';
-          }
-        }}
-        onLoadedData={() => {
-          console.log('Video data loaded');
-          if (videoRef.current) {
-            videoRef.current.style.opacity = '1';
-          }
-        }}
-        onError={(e) => {
-          console.error('Video failed to load:', e);
-          console.error('Video error code:', e.currentTarget.error?.code);
-          console.error('Video error message:', e.currentTarget.error?.message);
-          console.log('Falling back to gradient background');
-          
-          // Show fallback immediately if video fails
-          const fallback = document.getElementById('fallback-bg');
-          if (fallback) {
-            fallback.style.display = 'block';
-          }
-          // Hide the video element if it fails
-          if (videoRef.current) {
-            videoRef.current.style.display = 'none';
-            videoRef.current.style.opacity = '0';
-          }
-        }}
-        onPlay={() => {
-          console.log('Video playing');
-          const fallback = document.getElementById('fallback-bg');
-          if (fallback) {
-            fallback.style.display = 'none';
-          }
-        }}
-        onPause={() => console.log('Video paused')}
       >
         <source src="/hero-video.mp4" type="video/mp4" />
         Your browser does not support the video tag.
@@ -167,7 +51,7 @@ export default function HeroSection() {
       {/* Fallback background */}
       <div 
         className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black" 
-        style={{ display: 'none', zIndex: 1 }} 
+        style={{ display: 'block', zIndex: 1 }} 
         id="fallback-bg"
       ></div>
       
