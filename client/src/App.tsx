@@ -45,7 +45,10 @@ function TVContent() {
             </TVTransition>
           </div>
         </div>
-        <div className="tv-brand">chnl301</div>
+        <div className="tv-brand microscope-trigger">
+          chnl301
+          <div className="microscope-flow"></div>
+        </div>
       </div>
     </div>
   );
