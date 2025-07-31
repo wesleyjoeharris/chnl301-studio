@@ -103,8 +103,7 @@ export default function HeroSection() {
           animationPlayState: 'running',
           transform: 'translateZ(0)', // Hardware acceleration
           willChange: 'transform',
-          opacity: 0, // Start hidden until loaded
-          transition: 'opacity 0.5s ease-in-out',
+          opacity: 1, // Show video by default
           zIndex: 2 // Above fallback background
         }}
         onLoadStart={() => {
