@@ -104,7 +104,7 @@ export class MemStorage implements IStorage {
       {
         name: "Colocho",
         role: "",
-        bio: "A songwriter at heart and creative technologist by practice, Justin Leonard, known as Colocho, navigates the space where cultural storytelling meets systems design. Raised in the DMV, a crossroads of language, lineage, and lived experience, his approach draws from diasporic memory Sunday hymns, street-corner jazz, and ancestral rhythm translated into both sonic expression and strategic frameworks. Now based in Los Angeles, he works at the intersection of business development and creative production, shaping initiatives across proptech, media, entertainment, and consumer goods. With fluency in generative AI, IoT, and immersive design, he builds and advises on experiences that are as culturally intuitive as they are technologically advanced. He is one of the minds behind Connecting.xyz, a cultural futures lab and visual ethnology platform exploring lost media, underground movements, and the subtle signals reshaping how we create, connect, and imagine what's next.",
+        bio: "Justin Leonard, known as Colocho, works where rhythm becomes structure; Shaping ideas that speak in both feeling and form. Raised in the DMV and based in Los Angeles, he draws from memory, music, and movement to build experiences that bridge culture and technology. Through Connecting.xyz, he traces the hidden lines between what's been lost and what's quietly emerging.",
         imageUrl: "/IMG_1283_1751851934510.jpeg",
         instagramUrl: "https://www.instagram.com/_colocho/",
         instagramHandle: "@_colocho",
