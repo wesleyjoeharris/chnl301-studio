@@ -1,12 +1,47 @@
-// Emergency deployment script
-const fs = require('fs');
-const path = require('path');
+// Force deployment with timestamp
+const timestamp = Date.now();
+console.log(`Emergency deployment: ${timestamp}`);
 
-console.log('Emergency deployment - forcing video fixes');
-console.log('Timestamp:', new Date().toISOString());
+// Video implementation for immediate deployment
+window.addEventListener('DOMContentLoaded', function() {
+  console.log('Emergency video loader active');
+  
+  // Find the main container
+  const main = document.querySelector('main') || document.body;
+  
+  // Create video background
+  const videoContainer = document.createElement('div');
+  videoContainer.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  `;
+  
+  const video = document.createElement('video');
+  video.style.cssText = `
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  `;
+  video.autoplay = true;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  
+  const source = document.createElement('source');
+  source.src = '/hero-video.mp4';
+  source.type = 'video/mp4';
+  
+  video.appendChild(source);
+  videoContainer.appendChild(video);
+  
+  // Insert at the beginning of body
+  document.body.insertBefore(videoContainer, document.body.firstChild);
+  
+  console.log('Emergency video injected');
+});
 
-// Force a new build hash by touching files
-const heroPath = path.join(__dirname, 'client/src/components/hero-section.tsx');
-fs.utimesSync(heroPath, new Date(), new Date());
-
-console.log('Files touched for deployment');
+export default timestamp;
