@@ -22,8 +22,8 @@ export default function HeroSection() {
   useEffect(() => {
     const video = videoRef.current;
     if (video) {
-      // Set initial state
-      video.style.opacity = '0';
+      // Set initial state - video visible by default
+      video.style.opacity = '1';
       
       // Handle seamless looping
       const handleTimeUpdate = () => {
@@ -32,7 +32,7 @@ export default function HeroSection() {
         }
       };
 
-      // Timeout fallback - if video doesn't load in 5 seconds, show gradient
+      // Timeout fallback - if video doesn't load in 10 seconds, show gradient
       const videoTimeout = setTimeout(() => {
         console.log('Video loading timeout - showing fallback');
         const fallback = document.getElementById('fallback-bg');
@@ -42,7 +42,7 @@ export default function HeroSection() {
         if (video) {
           video.style.display = 'none';
         }
-      }, 5000);
+      }, 10000);
 
       const handleLoadedData = () => {
         console.log('Video loaded successfully');
