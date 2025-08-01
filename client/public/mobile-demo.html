@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>iPhone Optimization Demo - chnl301</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh; /* Dynamic viewport height for mobile */
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+            background: #111;
+            color: white;
+        }
+        
+        /* Video background container */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #6b46c1, #3b82f6, #1e40af);
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+        }
+        
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Content overlay */
+        .content {
+            position: relative;
+            z-index: 20;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            padding-top: max(env(safe-area-inset-top), 1rem);
+            padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+        }
+        
+        .hero-content {
+            text-align: center;
+            width: 100%;
+            max-width: 320px;
+        }
+        
+        /* Typography scaling */
+        .hero-title {
+            font-size: 3rem; /* Default for mobile */
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        /* Button styling */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .demo-button {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            color: white;
+            font-weight: 500;
+            min-height: 48px; /* Touch-friendly */
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .demo-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive breakpoints */
+        @media (max-width: 375px) {
+            .hero-title {
+                font-size: 2rem; /* Smaller for iPhone SE */
+            }
+        }
+        
+        @media (min-width: 640px) {
+            .hero-content {
+                max-width: 768px;
+            }
+            
+            .hero-title {
+                font-size: 6rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+            
+            .button-group {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .demo-button {
+                width: auto;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 8rem;
+                margin-bottom: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Debug info */
+        .debug-info {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 12px;
+            padding: 8px;
+            border-radius: 4px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <!-- Video background placeholder -->
+    <div class="video-background">
+        <div class="video-placeholder"></div>
+    </div>
+    
+    <!-- Debug info -->
+    <div class="debug-info">
+        Screen: <span id="screen-size"></span><br>
+        Viewport: <span id="viewport-size"></span><br>
+        Device: <span id="device-info"></span>
+    </div>
+    
+    <!-- Main content -->
+    <div class="content">
+        <div class="hero-content">
+            <h1 class="hero-title">chnl301</h1>
+            <p class="hero-subtitle">Music Collective</p>
+            
+            <div class="button-group">
+                <button class="demo-button" onclick="showAlert('Artists')">
+                    Meet the Artists
+                </button>
+                <button class="demo-button" onclick="showAlert('Music')">
+                    Discover Music
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Update debug info
+        function updateDebugInfo() {
+            document.getElementById('screen-size').textContent = 
+                `${screen.width}x${screen.height}`;
+            document.getElementById('viewport-size').textContent = 
+                `${window.innerWidth}x${window.innerHeight}`;
+            document.getElementById('device-info').textContent = 
+                /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'iOS' : 
+                /Android/.test(navigator.userAgent) ? 'Android' : 'Desktop';
+        }
+        
+        function showAlert(section) {
+            alert(`Mobile optimization demo: ${section} section would open here.`);
+        }
+        
+        // Update on load and resize
+        updateDebugInfo();
+        window.addEventListener('resize', updateDebugInfo);
+        
+        console.log('Mobile demo loaded - optimized for iPhone display');
+    </script>
+</body>
+</html>
