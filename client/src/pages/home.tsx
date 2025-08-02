@@ -52,6 +52,9 @@ export default function Home() {
       </main>
       <Footer />
       <AudioControls />
+      
+      {/* Fixed bottom border */}
+      <div className="fixed bottom-0 left-0 right-0 h-1 bg-white bg-opacity-20 backdrop-blur-sm z-30"></div>
     </div>
   );
 }
