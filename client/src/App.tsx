@@ -26,30 +26,18 @@ function Router() {
   );
 }
 
-function TVContent() {
+function AppContent() {
   const { currentChannel, isTransitioning } = useTVChannel();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-800 to-gray-900 p-4">
-      <div className="tv-bezel relative max-w-7xl mx-auto">
-        <div className="tv-glow"></div>
-        <div className="tv-screen">
-          <div className="tv-static"></div>
-          <div className="tv-content tv-curvature tv-turn-on">
-            <TVTransition 
-              isTransitioning={isTransitioning} 
-              channelNumber={currentChannel}
-            >
-              <Toaster />
-              <Router />
-            </TVTransition>
-          </div>
-        </div>
-        <div className="tv-brand microscope-trigger">
-          chnl301
-          <div className="microscope-flow"></div>
-        </div>
-      </div>
+    <div className="min-h-screen">
+      <TVTransition 
+        isTransitioning={isTransitioning} 
+        channelNumber={currentChannel}
+      >
+        <Toaster />
+        <Router />
+      </TVTransition>
     </div>
   );
 }
@@ -60,7 +48,7 @@ function App() {
       <AudioProvider>
         <TVChannelProvider>
           <TooltipProvider>
-            <TVContent />
+            <AppContent />
           </TooltipProvider>
         </TVChannelProvider>
       </AudioProvider>

@@ -32,12 +32,18 @@ export default function Home() {
             <h1 className="text-3xl xs:text-4xl sm:text-6xl lg:text-8xl font-bold mb-1 sm:mb-2 lg:mb-4 leading-tight">chnl301</h1>
             <p className="text-base sm:text-lg lg:text-2xl opacity-90 mb-6 sm:mb-8">Music Collective</p>
             
-            {/* Mobile-friendly touch targets */}
+            {/* Navigation buttons */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-              <button className="w-full sm:w-auto bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full text-white font-medium hover:bg-opacity-30 transition-all touch-manipulation min-h-[48px]">
+              <button 
+                onClick={() => window.location.href = '/artists'}
+                className="w-full sm:w-auto bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full text-white font-medium hover:bg-opacity-30 transition-all touch-manipulation min-h-[48px]"
+              >
                 Meet the Artists
               </button>
-              <button className="w-full sm:w-auto bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full text-white font-medium hover:bg-opacity-30 transition-all touch-manipulation min-h-[48px]">
+              <button 
+                onClick={() => window.location.href = '/music'}
+                className="w-full sm:w-auto bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full text-white font-medium hover:bg-opacity-30 transition-all touch-manipulation min-h-[48px]"
+              >
                 Discover Music
               </button>
             </div>
