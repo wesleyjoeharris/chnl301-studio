@@ -92,8 +92,13 @@ export default function Navigation() {
           <Button 
             variant="ghost" 
             size="sm" 
-            className="md:hidden text-blue-200"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden text-blue-200 hover:bg-dark-tertiary hover:text-white p-2 rounded-lg transition-all duration-200 touch-manipulation"
+            onClick={() => {
+              console.log('Burger menu clicked, current state:', isMobileMenuOpen);
+              setIsMobileMenuOpen(!isMobileMenuOpen);
+            }}
+            aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
           >
             <Menu className="h-6 w-6" />
           </Button>
@@ -102,13 +107,13 @@ export default function Navigation() {
       
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-dark-primary/98 backdrop-blur-sm border-t border-dark-tertiary">
+        <div className="md:hidden bg-dark-primary/98 backdrop-blur-sm border-t border-dark-tertiary animate-in slide-in-from-top-2 duration-300">
           <div className="container mx-auto px-4 py-4">
             {/* Featured tabs - Artists and Music side by side */}
             <div className="flex justify-between mb-4 gap-2">
               <button 
                 onClick={() => handleNavigation('/artists')}
-                className={`flex-1 text-center transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                className={`flex-1 text-center transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary touch-manipulation ${
                   location === '/artists' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
                 }`}
               >
@@ -116,7 +121,7 @@ export default function Navigation() {
               </button>
               <button 
                 onClick={() => handleNavigation('/music')}
-                className={`flex-1 text-center transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                className={`flex-1 text-center transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary touch-manipulation ${
                   location === '/music' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
                 }`}
               >
@@ -128,7 +133,7 @@ export default function Navigation() {
             <div className="flex flex-col space-y-2">
               <button 
                 onClick={() => handleNavigation('/')}
-                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary touch-manipulation ${
                   location === '/' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
                 }`}
               >
@@ -136,7 +141,7 @@ export default function Navigation() {
               </button>
               <button 
                 onClick={() => handleNavigation('/press')}
-                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary touch-manipulation ${
                   location === '/press' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
                 }`}
               >
@@ -144,7 +149,7 @@ export default function Navigation() {
               </button>
               <button 
                 onClick={() => handleNavigation('/about')}
-                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary ${
+                className={`text-left transition-all duration-300 text-lg font-semibold px-4 py-3 rounded-lg hover:bg-dark-tertiary touch-manipulation ${
                   location === '/about' ? 'text-spotify-green bg-dark-tertiary' : 'text-white hover:text-spotify-green'
                 }`}
               >
