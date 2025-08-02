@@ -1,8 +1,8 @@
-# chnl301 Music Collective Website
+# Chnl301 Music Collective Website
 
 ## Overview
 
-This is a full-stack web application for chnl301, a music collective that showcases artists, songs, beats, and subscription plans. The application is built with React on the frontend, Express.js on the backend, and uses PostgreSQL with Drizzle ORM for data management.
+This is a full-stack web application for Chnl301, a music collective that showcases artists, songs, beats, and subscription plans. The application is built with React on the frontend, Express.js on the backend, and uses PostgreSQL with Drizzle ORM for data management.
 
 ## System Architecture
 
@@ -98,19 +98,18 @@ The application defines four main entities:
 
 Changelog:
 - June 16, 2025. Initial setup
-- June 17, 2025. Updated Ronnie Quest's profile with new photo and Lyrical Lemonade quote, linked YouTube to @chnl301
-- June 18, 2025. Added Spotify playlist section under "Our Music" with centered layout, linked to official chnl301 playlist
+- June 17, 2025. Updated Ronnie Quest's profile with new photo and Lyrical Lemonade quote, linked YouTube to @CHNL301
+- June 18, 2025. Added Spotify playlist section under "Our Music" with centered layout, linked to official CHNL301 playlist
 - June 18, 2025. Changed artist layout to 3 columns, reverted bios to original versions, added YouTube video integration with hover-to-play functionality, renamed song to "Coffee In The Hills" with album cover integration
 - June 22, 2025. Added fourth artist "Colocho" with detailed multicultural bio, expanded to 4-column artist layout, updated Isaiah's bio with genre-blending artist description, replaced beats section with comprehensive About section highlighting collective's mission and values
 - January 15, 2026. Added Event Recap section with 4 video spaces for showcasing performances, studio sessions, and community events with hover effects and video thumbnails
 - January 15, 2026. Restructured Artists section to magazine-style layout inspired by Salt Lick Incubator's design - horizontal layout with image on left, bio on right, artist names linked to Spotify, integrated Instagram handles
 - January 15, 2026. Restructured "Our Music" section to unified content layout inspired by Salt Lick Sessions - integrated all videos/shorts/Spotify profiles together instead of artist-separated sections, added artist attribution to each track, included compact artist profile cards with social links
 - January 15, 2026. Reorganized "Our Music" section into separate YouTube Videos and Spotify Playlists sections with consistent video sizing, fixed Coffee In The Hills aspect ratio to match other videos, improved spacing and visual hierarchy with section headers
-- January 16, 2026. Implemented complete old TV aesthetic with animated scan lines, static overlay, TV bezel frame, and "chnl301" branding on the television set
+- January 16, 2026. Implemented complete old TV aesthetic with animated scan lines, static overlay, TV bezel frame, and "CHNL301" branding on the television set
 - January 16, 2026. Added retro channel switching transition animations with authentic TV channel-changing effects, including static overlay, brightness/contrast transitions, channel number display, and section-based channel mapping
 - January 16, 2026. Changed "Event Recap" section to "Press" and updated navigation button accordingly
 - January 16, 2026. Converted single-page application to multi-page application with separate routes for each section (Home, Artists, Music, Press, About) while maintaining all TV transition animations
-- July 28, 2025. Updated branding from "Chnl301/CHNL301" to lowercase "chnl301" throughout application including TV display, footer, headers, and all text references
 
 ## User Preferences
 

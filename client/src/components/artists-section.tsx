@@ -29,7 +29,7 @@ export default function ArtistsSection() {
           <h2 className="text-4xl md:text-5xl font-bold mb-2 text-gray-400">Artists</h2>
           <p className="text-gray-400 text-xl mb-4">The unique voices</p>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Five unique voices, one collective vision. Discover the stories behind chnl301.
+            Five unique voices, one collective vision. Discover the stories behind Chnl301.
           </p>
         </div>
 

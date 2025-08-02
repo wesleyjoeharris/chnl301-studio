@@ -104,7 +104,7 @@ export class MemStorage implements IStorage {
       {
         name: "Colocho",
         role: "",
-        bio: "Justin Leonard, known as Colocho, works where rhythm becomes structure; Shaping ideas that speak in both feeling and form. Raised in the DMV and based in Los Angeles, he draws from memory, music, and movement to build experiences that bridge culture and technology. Through Connecting.xyz, he traces the hidden lines between what's been lost and what's quietly emerging.",
+        bio: "'Colocho', a Guatemalan and South Sudanese American, hailing from Silver Spring, Maryland; a cultural epicenter a street away from Washington D.C. Taking inspiration from 'alabanzas', gospel music from Latin American, Jazz & Hip Hop from D.Cs chocolate city, and African diaspora music, such as dancehall, afrobeat, and reggaeton. The visionary collides these musical virtues to build cross cultural bridges throughout the capital region of  DC, Maryland, and Virginia. Making impact for next generation through his sonics, melodies & art, he wills this vision forward by creating dialogue on issues regarding classism, colorism, & culture, with the hopes of creating consensus in our shared human experience.",
         imageUrl: "/IMG_1283_1751851934510.jpeg",
         instagramUrl: "https://www.instagram.com/_colocho/",
         instagramHandle: "@_colocho",
@@ -148,20 +148,12 @@ export class MemStorage implements IStorage {
         youtubeUrl: "https://youtu.be/eUr5pWT3LPU"
       },
       {
-        title: "Ronnie On The Weekend",
+        title: "Ronnie On The Weekend/Who's Fault",
         artistId: 1,
         duration: "3:45",
         spotifyUrl: null,
         artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
         youtubeUrl: "https://www.youtube.com/watch?v=w65xitpKUjk"
-      },
-      {
-        title: "Who's Fault",
-        artistId: 1,
-        duration: "1:14",
-        spotifyUrl: null,
-        artworkUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-        youtubeUrl: "https://www.youtube.com/watch?v=w65xitpKUjk&t=151s"
       },
       {
         title: "Heavy Handed",
@@ -196,22 +188,6 @@ export class MemStorage implements IStorage {
         spotifyUrl: "https://open.spotify.com/artist/2VeS7YVgy4AIxQakPwe9Ff",
         artworkUrl: "https://img.youtube.com/vi/cql-b95kvpk/maxresdefault.jpg",
         youtubeUrl: "https://www.youtube.com/watch?v=cql-b95kvpk&list=RDcql-b95kvpk&start_radio=1&ab_channel=Colocho"
-      },
-      {
-        title: "Sled Team - Nostalgic Trap Type Beat",
-        artistId: 3,
-        duration: "3:35",
-        spotifyUrl: null,
-        artworkUrl: "https://img.youtube.com/vi/ITvU5D82Yws/maxresdefault.jpg",
-        youtubeUrl: "https://youtu.be/ITvU5D82Yws?si=Svoc3Ny9z0exGBkD"
-      },
-      {
-        title: "Chnl301 Intro Video",
-        artistId: 3,
-        duration: "TBD",
-        spotifyUrl: null,
-        artworkUrl: "https://img.youtube.com/vi/pt_nb3SssIc/maxresdefault.jpg",
-        youtubeUrl: "https://www.youtube.com/watch?v=pt_nb3SssIc"
       },
 
     ];

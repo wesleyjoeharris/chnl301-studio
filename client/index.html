@@ -2,84 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    
-    <!-- SEO Meta Tags -->
-    <title>chnl301 - Music Collective | Artists, Beats & Creative Community</title>
-    <meta name="description" content="Discover chnl301, a dynamic music collective featuring artists like Ronnie Quest, Isaiah Bradshaw, Natty Clxssic, and Colocho. Explore our music, beats, and creative community." />
-    <meta name="keywords" content="chnl301, music collective, hip hop, R&B, beats, artists, Ronnie Quest, Isaiah Bradshaw, Natty Clxssic, Colocho" />
-    <meta name="author" content="chnl301" />
-    
-    <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="chnl301 - Music Collective" />
-    <meta property="og:description" content="A creative movement bringing together diverse voices and innovative sounds. Featuring artists who push boundaries and create authentic connections through music." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://chnl301.com" />
-    <meta property="og:site_name" content="chnl301" />
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="chnl301 - Music Collective" />
-    <meta name="twitter:description" content="A creative movement bringing together diverse voices and innovative sounds through music." />
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    
-    <!-- Fonts -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      // EMERGENCY VIDEO LOADER - Direct injection
-      console.log('Emergency video script loading...');
-      
-      document.addEventListener('DOMContentLoaded', function() {
-        console.log('DOM loaded, injecting video...');
-        
-        // Create video background immediately
-        const videoContainer = document.createElement('div');
-        videoContainer.style.cssText = `
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100vw;
-          height: 100vh;
-          z-index: 1;
-          overflow: hidden;
-        `;
-        
-        const video = document.createElement('video');
-        video.style.cssText = `
-          width: 100vw;
-          height: 100vh;
-          object-fit: cover;
-          object-position: center;
-        `;
-        video.autoplay = true;
-        video.muted = true;
-        video.loop = true;
-        video.playsInline = true;
-        
-        video.onloadstart = () => console.log('Emergency video loading...');
-        video.oncanplay = () => console.log('Emergency video ready!');
-        video.onerror = () => console.log('Emergency video error');
-        
-        const source = document.createElement('source');
-        source.src = '/hero-video.mp4';
-        source.type = 'video/mp4';
-        
-        video.appendChild(source);
-        videoContainer.appendChild(video);
-        
-        // Insert immediately
-        document.body.insertBefore(videoContainer, document.body.firstChild);
-        
-        console.log('Emergency video injected successfully');
-      });
-    </script>
     <script type="module" src="/src/main.tsx"></script>
     <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
     <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>

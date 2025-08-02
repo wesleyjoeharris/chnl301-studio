@@ -1,4 +1,0 @@
-Force deployment update - $(date)
-Direct video implementation in home page
-Cache busting attempt #5
-Build timestamp: $(date +%s)

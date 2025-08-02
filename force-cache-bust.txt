@@ -1,5 +1,0 @@
-FORCE CACHE BUST - $(date +%s)
-Emergency deployment required
-Deployment cache serving stale files from days ago
-Current build timestamp: $(date)
-Cache busting attempt: #FINAL

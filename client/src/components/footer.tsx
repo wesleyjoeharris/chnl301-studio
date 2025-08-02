@@ -6,17 +6,15 @@ export default function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-8">
           <div>
-            <div className="text-2xl font-bold text-spotify-green mb-4">chnl301</div>
+            <div className="text-2xl font-bold text-spotify-green mb-4">Chnl301</div>
             <p className="text-muted mb-4">
               A collective pushing the boundaries of modern music
             </p>
             <div className="flex space-x-4">
               <a 
-                href="https://www.instagram.com/chnl301/" 
+                href="#" 
                 className="text-muted hover:text-spotify-green transition-colors"
                 aria-label="Instagram"
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 <Instagram className="text-xl" />
               </a>
@@ -58,9 +56,6 @@ export default function Footer() {
           <p>&copy; 2025 Chnl301. All rights reserved.</p>
         </div>
       </div>
-      
-      {/* Bottom footer border */}
-      <div className="w-full h-px bg-white bg-opacity-20"></div>
     </footer>
   );
 }
