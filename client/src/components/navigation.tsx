@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, Music2, Music } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { useTVChannel } from "@/context/tv-channel-context";
+
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location, setLocation] = useLocation();
-  const { triggerChannelSwitch } = useTVChannel();
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,11 +20,8 @@ export default function Navigation() {
   }, []);
 
   const handleNavigation = (path: string) => {
-    triggerChannelSwitch(path);
     setIsMobileMenuOpen(false); // Close mobile menu when navigating
-    setTimeout(() => {
-      setLocation(path);
-    }, 300); // Delay to allow channel switch animation
+    setLocation(path);
   };
 
   return (
