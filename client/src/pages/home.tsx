@@ -29,7 +29,7 @@ export default function Home() {
       <main className="relative z-20 min-h-screen">
         <section className="min-h-screen flex items-center justify-center px-4 py-safe">
           <div className="text-center text-white w-full max-w-sm sm:max-w-md lg:max-w-4xl">
-            <h1 className="text-3xl xs:text-4xl sm:text-6xl lg:text-8xl font-bold mb-1 sm:mb-2 lg:mb-4 leading-tight">chnl301</h1>
+            <h1 className="text-3xl xs:text-4xl sm:text-6xl lg:text-8xl font-light mb-1 sm:mb-2 lg:mb-4 leading-tight tracking-wide">chnl301</h1>
             <p className="text-base sm:text-lg lg:text-2xl opacity-90 mb-6 sm:mb-8">Music Collective</p>
             
             {/* Navigation buttons */}
