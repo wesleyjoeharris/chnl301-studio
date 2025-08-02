@@ -2,8 +2,15 @@ import Navigation from "@/components/navigation";
 import AudioControls from "@/components/audio-controls";
 import Footer from "@/components/footer";
 import EmergencyVideo from "@/components/emergency-video";
+import { useLocation } from "wouter";
 
 export default function Home() {
+  const [location, setLocation] = useLocation();
+
+  const handleNavigation = (path: string) => {
+    setLocation(path);
+  };
+
   return (
     <div className="min-h-screen bg-dark-primary text-white relative">
       {/* DIRECT VIDEO BACKGROUND - MOBILE OPTIMIZED */}
@@ -35,13 +42,13 @@ export default function Home() {
             {/* Navigation buttons */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
               <button 
-                onClick={() => window.location.href = '/artists'}
+                onClick={() => handleNavigation('/artists')}
                 className="w-full sm:w-auto bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full text-white font-medium hover:bg-opacity-30 transition-all touch-manipulation min-h-[48px]"
               >
                 Meet the Artists
               </button>
               <button 
-                onClick={() => window.location.href = '/music'}
+                onClick={() => handleNavigation('/music')}
                 className="w-full sm:w-auto bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full text-white font-medium hover:bg-opacity-30 transition-all touch-manipulation min-h-[48px]"
               >
                 Discover Music
