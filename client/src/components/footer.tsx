@@ -58,6 +58,9 @@ export default function Footer() {
           <p>&copy; 2025 Chnl301. All rights reserved.</p>
         </div>
       </div>
+      
+      {/* Bottom footer border */}
+      <div className="w-full h-px bg-white bg-opacity-20"></div>
     </footer>
   );
 }

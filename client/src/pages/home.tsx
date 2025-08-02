@@ -53,8 +53,7 @@ export default function Home() {
       <Footer />
       <AudioControls />
       
-      {/* Bottom border - visible when scrolling */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-white bg-opacity-20 backdrop-blur-sm z-30"></div>
+
     </div>
   );
 }
