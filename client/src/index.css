@@ -110,16 +110,17 @@
     box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1);
   }
 
-  /* Old TV Aesthetic Styles */
+  /* Old TV Aesthetic Styles - Properly contained */
   .tv-screen {
     position: relative;
     background: #000;
-    border: 20px solid #333;
-    border-radius: 20px;
+    border-radius: 12px;
     box-shadow: 
       inset 0 0 50px rgba(0, 0, 0, 0.8),
       0 0 30px rgba(0, 0, 0, 0.5);
     overflow: hidden;
+    width: 100%;
+    height: 100%;
   }
 
   .tv-screen::before {
@@ -226,25 +227,28 @@
     overflow: hidden;
   }
 
-  /* TV Bezel styling */
+  /* TV Bezel styling - Fixed proportions */
   .tv-bezel {
     background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
     border: 3px solid #444;
     border-radius: 25px;
-    padding: 25px;
+    padding: 40px 50px 60px 50px; /* Top, Right, Bottom, Left */
     box-shadow: 
       inset 0 0 20px rgba(0, 0, 0, 0.5),
       0 10px 30px rgba(0, 0, 0, 0.3);
     position: relative;
+    aspect-ratio: 16/10; /* Proper TV aspect ratio */
+    max-width: 90vw;
+    max-height: 85vh;
   }
 
   .tv-bezel::before {
     content: '';
     position: absolute;
-    top: 15px;
-    left: 15px;
-    right: 15px;
-    bottom: 15px;
+    top: 20px;
+    left: 25px;
+    right: 25px;
+    bottom: 35px;
     border: 2px solid #555;
     border-radius: 15px;
     pointer-events: none;
@@ -254,15 +258,16 @@
   /* TV brand/logo styling */
   .tv-brand {
     position: absolute;
-    bottom: 10px;
-    right: 20px;
+    bottom: 15px;
+    right: 30px;
     color: #666;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: bold;
     letter-spacing: 1px;
     z-index: 2;
     cursor: pointer;
     transition: color 0.3s ease;
+    font-family: 'Courier New', monospace;
   }
 
   .tv-brand:hover {
@@ -610,11 +615,27 @@
 @media (max-width: 768px) {
   .tv-bezel {
     margin: 0.5rem;
-    padding: 0.5rem;
+    padding: 20px 25px 30px 25px;
+    aspect-ratio: 16/10;
+    max-width: 95vw;
+    max-height: 80vh;
+  }
+  
+  .tv-bezel::before {
+    top: 10px;
+    left: 15px;
+    right: 15px;
+    bottom: 20px;
   }
   
   .tv-screen {
     border-radius: 8px;
+  }
+  
+  .tv-brand {
+    bottom: 8px;
+    right: 15px;
+    font-size: 12px;
   }
   
   /* Reduce complex animations on mobile */
@@ -643,7 +664,22 @@
 @media (max-width: 480px) {
   .tv-bezel {
     margin: 0.25rem;
-    padding: 0.25rem;
+    padding: 15px 20px 25px 20px;
+    max-width: 98vw;
+    max-height: 75vh;
+  }
+  
+  .tv-bezel::before {
+    top: 8px;
+    left: 12px;
+    right: 12px;
+    bottom: 18px;
+  }
+  
+  .tv-brand {
+    bottom: 5px;
+    right: 12px;
+    font-size: 10px;
   }
   
   h1 {
